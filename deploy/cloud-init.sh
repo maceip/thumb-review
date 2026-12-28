@@ -3,9 +3,8 @@
 # The droplet installs the site by itself on first boot; the two links land in /root/thumb-review-links.txt.
 FQDN=review.example.com
 exec > /root/thumb-review-setup.log 2>&1
-set -euxo pipefail
+set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o DPkg::Lock::Timeout=600 -y -qq update
-apt-get -o DPkg::Lock::Timeout=600 -y -qq install git
-git clone --depth 1 https://github.com/maceip/thumb-review /opt/thumb-review
-FQDN="$FQDN" IN_CLOUD_INIT=1 bash /opt/thumb-review/deploy/remote-setup.sh
+apt-get -o DPkg::Lock::Timeout=600 -y -qq install git curl
+curl -fsSL https://raw.githubusercontent.com/maceip/thumb-review/main/deploy/install.sh | FQDN="$FQDN" IN_CLOUD_INIT=1 bash

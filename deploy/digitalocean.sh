@@ -111,15 +111,9 @@ printf 'Waiting for SSH on %s' "$IP"
 for _ in $(seq 1 40); do ssh "${SSH_OPTS[@]}" "root@$IP" true 2>/dev/null && { OKSSH=1; break; }; printf '.'; sleep 5; done; echo
 [ "${OKSSH:-}" = 1 ] || die "could not SSH to root@$IP"
 COPYFILE_DISABLE=1 tar -C "$ROOT" -czf - server.js package.json public | ssh "${SSH_OPTS[@]}" "root@$IP" 'mkdir -p /opt/thumb-review && tar --warning=no-unknown-keyword -xzf - -C /opt/thumb-review'
-KEYS="$(ssh "${SSH_OPTS[@]}" "root@$IP" "FQDN=$(printf %q "$FQDN") NOTIFY=$(printf %q "${NOTIFY_WEBHOOK:-}") bash -s" < "$ROOT/deploy/remote-setup.sh")"
-RK="$(printf '%s\n' "$KEYS" | sed -n 's/^REVIEW_KEY=//p')"; AK="$(printf '%s\n' "$KEYS" | sed -n 's/^AGENT_KEY=//p')"
-printf '%s\n' "$KEYS" | grep -v -E '^(REVIEW_KEY|AGENT_KEY)=' || true
+ssh "${SSH_OPTS[@]}" "root@$IP" "FQDN=$(printf %q "$FQDN") NOTIFY=$(printf %q "${NOTIFY_WEBHOOK:-}") bash -s" < "$ROOT/deploy/remote-setup.sh"
 
 printf 'Waiting for https://%s' "$FQDN"
 for _ in $(seq 1 36); do curl -fsS -m 8 "https://$FQDN/healthz" >/dev/null 2>&1 && { UP=1; break; }; printf '.'; sleep 5; done; echo
 [ "${UP:-}" = 1 ] || echo "Not answering over HTTPS yet. DNS or the certificate may need a few more minutes; the service itself is running."
-cat <<DONE
-
-Reviewers:  https://$FQDN/?k=$RK
-Agent:      https://$FQDN/inbox?a=$AK     (give this one to Claude only)
-DONE
+echo "The Agent link is for Claude only. Both links are also in /root/thumb-review-links.txt on the server."
