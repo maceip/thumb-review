@@ -49,8 +49,8 @@ chown -R root:root /opt/thumb-review
 
 umask 077
 [ -f "$ENVF" ] || printf 'REVIEW_KEY=%s\nAGENT_KEY=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 24)" > "$ENVF"
-if [ -n "${NOTIFY:-}" ]; then DROP='^(PORT|DATA_DIR|PUBLIC_URL|NOTIFY_WEBHOOK)='; else DROP='^(PORT|DATA_DIR|PUBLIC_URL)='; fi
-{ grep -v -E "$DROP" "$ENVF" || true; printf 'PORT=%s\nDATA_DIR=/var/lib/thumb-review\nPUBLIC_URL=https://%s\n' "$PORT" "$FQDN"; [ -z "${NOTIFY:-}" ] || printf 'NOTIFY_WEBHOOK=%s\n' "$NOTIFY"; } > "$ENVF.new"
+if [ -n "${NOTIFY:-}" ]; then DROP='^(PORT|HOST|DATA_DIR|PUBLIC_URL|NOTIFY_WEBHOOK)='; else DROP='^(PORT|HOST|DATA_DIR|PUBLIC_URL)='; fi
+{ grep -v -E "$DROP" "$ENVF" || true; printf 'PORT=%s\nHOST=127.0.0.1\nDATA_DIR=/var/lib/thumb-review\nPUBLIC_URL=https://%s\n' "$PORT" "$FQDN"; [ -z "${NOTIFY:-}" ] || printf 'NOTIFY_WEBHOOK=%s\n' "$NOTIFY"; } > "$ENVF.new"
 mv "$ENVF.new" "$ENVF"; chmod 600 "$ENVF"
 umask 022
 
@@ -76,6 +76,16 @@ ReadWritePaths=/var/lib/thumb-review
 [Install]
 WantedBy=multi-user.target
 UNIT
+# A daily copy of the comments, kept for 30 days.
+cat > /etc/cron.daily/thumb-review <<'CRON'
+#!/bin/sh
+[ -f /var/lib/thumb-review/comments.json ] || exit 0
+install -d -m 700 /var/backups/thumb-review
+cp -p /var/lib/thumb-review/comments.json "/var/backups/thumb-review/comments-$(date +%F).json"
+find /var/backups/thumb-review -name 'comments-*.json' -mtime +30 -delete
+CRON
+chmod 755 /etc/cron.daily/thumb-review
+
 systemctl daemon-reload
 systemctl enable -q thumb-review
 systemctl restart thumb-review

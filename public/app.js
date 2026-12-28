@@ -47,6 +47,8 @@
       if (name === 'style') { props.style = styleObj(a.value); continue; }
       if (name === 'class') { props.className = a.value; continue; }
       if (isImport && !/^(aria|data)-/.test(name)) name = camel(name);
+      // Boards link to each other's first screen by file name; here that is the page the screen is on.
+      if (tag === 'a' && name === 'href' && /^[\w-]+\.dc\.html$/.test(a.value)) { props.href = '#/page:' + a.value.split('-')[0]; continue; }
       props[name] = value(a.value);
     }
     var kids = [], c;
@@ -57,17 +59,20 @@
     }
     return h.apply(null, [tag, props].concat(kids));
   }
-  var boardCache = {}, cssSeen = {};
+  var boardCache = {}, cssSeen = {}, cssN = 0;
   function loadBoard(file) {
     if (!boardCache[file]) boardCache[file] = fetch('boards/' + file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html'), root = doc.querySelector('x-dc');
       if (!root) throw new Error('no board markup');
-      Array.prototype.forEach.call(root.querySelectorAll('helmet style'), function (s) {
-        var css = s.textContent; if (cssSeen[css]) return; cssSeen[css] = 1;
-        var el = document.createElement('style'); el.textContent = css; document.head.appendChild(el);
-      });
+      // Boards reuse class names with different sizes, so each board's styles apply only inside that board.
+      // :where() keeps the specificity the styles had in their own page.
+      var css = Array.prototype.map.call(root.querySelectorAll('helmet style'), function (s) { return s.textContent; }).join('\n');
+      if (!cssSeen[css]) {
+        cssSeen[css] = 'c' + (++cssN);
+        var el = document.createElement('style'); el.textContent = ':where([data-css="' + cssSeen[css] + '"]){' + css + '}'; document.head.appendChild(el);
+      }
       var kids = []; Array.prototype.forEach.call(root.childNodes, function (n, i) { var e = toReact(n, i); if (e !== null && (typeof e !== 'string' || e.trim())) kids.push(e); });
-      return kids;
+      return h.apply(null, ['div', { 'data-css': cssSeen[css] }].concat(kids));
     });
     return boardCache[file];
   }
@@ -155,6 +160,7 @@
       p.focus ? (open[0]
         ? h(Composer, { me: p.me, rows: 2, autoFocus: true, placeholder: 'Reply', label: 'Reply', onCancel: function () { open[1](false); }, onSend: function (text, name) { return p.onReply(t.id, text, name).then(function () { open[1](false); }); } })
         : h('div', { className: 'rv-row' },
+            h('span', { className: 'rv-close' }, h(T.Button, { variant: 'ghost', size: 'sm', onClick: function (e) { e.stopPropagation(); p.onFocus(null); } }, 'Close')),
             h(T.Button, { variant: 'ghost', size: 'sm', onClick: function () { open[1](true); } }, 'Reply'),
             h(T.Button, { variant: 'ghost', size: 'sm', icon: t.resolved ? 'undo' : 'check', onClick: function () { p.onResolve(t.id, !t.resolved); } }, t.resolved ? 'Reopen' : 'Resolve'))) : null);
   }
@@ -172,7 +178,13 @@
   }
 
   // ---------- app
+  function useWidth() {
+    var w = useState(document.documentElement.clientWidth);
+    useEffect(function () { function f() { w[1](document.documentElement.clientWidth); } window.addEventListener('resize', f); return function () { window.removeEventListener('resize', f); }; }, []);
+    return w[0];
+  }
   function App() {
+    var width = useWidth(), small = width <= 980, avail = Math.max(240, width - (small ? 48 : 584));
     var cv = useState(null), comments = useState([]), view = useState(location.hash.slice(2) || 'page:start');
     var commenting = useState(false), draft = useState(null), focus = useState(null), showDone = useState(false);
     var zoom = useState(Number(store('rv-zoom')) || 0.7), me = useState(store('rv-name') || '');
@@ -200,7 +212,7 @@
     if (kind === 'page') {
       canvas.order.forEach(function (f) {
         var b = canvas.boards[f]; if (b.page !== id) return;
-        var stem = f.replace(/\.dc\.html$/, ''), s = Math.min(zoom[0], 900 / b.w);
+        var stem = f.replace(/\.dc\.html$/, ''), s = Math.min(zoom[0], avail / b.w);
         var note = canvas.notes['n_' + stem.replace(/-/g, '_')];
         items.push({ item: 'board:' + stem, title: b.title, note: note && note.text, noteW: b.w * s,
           boxStyle: { width: b.w * s, height: b.h * s },
@@ -208,12 +220,12 @@
       });
     } else if (kind === 'components') {
       Object.keys(PREVIEWS).forEach(function (name) {
-        var pv = PREVIEWS[name], w = /tb-stage-col/.test(pv.cls) ? 390 : 640;
-        items.push({ item: 'comp:' + name, title: name, group: pv.group, boxStyle: { width: w, minHeight: pv.height },
-          node: h(Guard, null, h('div', { className: pv.cls, style: { minHeight: pv.height, width: w, boxSizing: 'border-box' } }, pv.render(T, h, F))) });
+        var pv = PREVIEWS[name], w = /tb-stage-col/.test(pv.cls) ? 390 : 640, s = Math.min(1, avail / w);
+        items.push({ item: 'comp:' + name, title: name, group: pv.group, boxStyle: { width: w * s, minHeight: pv.height * s },
+          node: h(Guard, null, h('div', { className: pv.cls, style: { minHeight: pv.height, width: w, boxSizing: 'border-box', zoom: s } }, pv.render(T, h, F))) });
       });
     } else if (kind === 'notes' && notes) {
-      notes.forEach(function (n) { items.push({ item: 'note:' + n.id, title: n.title, boxStyle: { width: 760 }, node: h('div', { className: 'rv-prose', dangerouslySetInnerHTML: { __html: n.html } }) }); });
+      notes.forEach(function (n) { items.push({ item: 'note:' + n.id, title: n.title, boxStyle: { width: Math.min(760, avail) }, node: h('div', { className: 'rv-prose', dangerouslySetInnerHTML: { __html: n.html } }) }); });
     }
     var here = {}; items.forEach(function (it) { here[it.item] = it.title; });
     var threads = roots.filter(function (t) { return t.item in here; }).map(function (t) { return Object.assign({ where: here[t.item] }, t); });
@@ -222,10 +234,10 @@
     var pageOf = {}; canvas.order.forEach(function (f) { pageOf['board:' + f.replace(/\.dc\.html$/, '')] = canvas.boards[f].page; });
 
     function focusThread(tid) {
-      focus[1](tid); draft[1](null);
+      focus[1](tid); draft[1](null); if (tid == null) return;
       var t = roots.filter(function (r) { return r.id === tid; })[0]; if (!t) return;
       var el = document.getElementById('s-' + t.item.replace(/[^\w-]/g, '_')); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      var card = document.getElementById('t-' + tid); if (card) card.scrollIntoView({ block: 'nearest' });
+      var card = document.getElementById('t-' + tid); if (card && !small) card.scrollIntoView({ block: 'nearest' });
     }
     function send(body, name) { if (name !== me[0]) { me[1](name); store('rv-name', name); } body.author = name; return api('api/comments', body).then(refresh); }
 

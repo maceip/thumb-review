@@ -1,11 +1,12 @@
 'use strict';
 // Thumb review: a static site plus a small comments API. No dependencies. Node 18+.
-// Env: PORT (8787), DATA_DIR (./data, must persist), REVIEW_KEY (reviewers' share secret),
+// Env: PORT (8787), HOST (all interfaces; 127.0.0.1 behind a proxy), DATA_DIR (./data, must persist), REVIEW_KEY (reviewers' share secret),
 //      AGENT_KEY (the agent's secret: replies as Claude, uses /inbox), PUBLIC_URL (https://host, for links),
 //      NOTIFY_WEBHOOK (Slack-style webhook hit on every new reviewer comment).
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 8787;
+const HOST = process.env.HOST || undefined;
 const KEY = process.env.REVIEW_KEY || '';
 const AGENT_KEY = process.env.AGENT_KEY || '';
 const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/+$/, '');
@@ -242,4 +243,4 @@ http.createServer((req, res) => {
   if (p.startsWith('/api/')) return api(req, res, url, isAgent).catch(fail);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'no', 'text/plain');
   serveStatic(req, res, url);
-}).listen(PORT, () => console.log(`Thumb review on :${PORT}${KEY ? ' (review key required)' : ' (open: set REVIEW_KEY to restrict)'}${AGENT_KEY ? ', agent inbox on' : ''}${HOOK ? ', webhook on' : ''}`));
+}).listen(PORT, HOST, () => console.log(`Thumb review on :${PORT}${KEY ? ' (review key required)' : ' (open: set REVIEW_KEY to restrict)'}${AGENT_KEY ? ', agent inbox on' : ''}${HOOK ? ', webhook on' : ''}`));

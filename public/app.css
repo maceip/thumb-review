@@ -1,6 +1,6 @@
 html,body{margin:0;height:100%}
 body{background:var(--wash);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
-.rv-app{display:grid;grid-template-columns:200px minmax(0,1fr) 340px;height:100vh}
+.rv-app{display:grid;grid-template-columns:200px minmax(0,1fr) 320px;height:100vh}
 .rv-loading,.rv-empty{color:var(--ink-3);padding:var(--space-6)}
 
 .rv-nav{display:flex;flex-direction:column;gap:2px;padding:var(--space-5) var(--space-3);overflow:auto;background:var(--ground);border-right:1px solid var(--line)}
@@ -14,7 +14,7 @@ body{background:var(--wash);color:var(--ink);font-family:var(--font-sans);font-s
 .rv-main{position:relative;overflow:auto}
 .rv-bar{position:sticky;top:var(--space-4);z-index:20;display:inline-flex;align-items:center;gap:var(--space-3);margin:var(--space-4) var(--space-6) 0;padding:6px;border-radius:var(--radius-full)}
 .rv-zoom{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
-.rv-flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-8) var(--space-6);padding:var(--space-5) var(--space-6) 120px}
+.rv-flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-8) var(--space-4);padding:var(--space-5) var(--space-6) 120px}
 .rv-flow-notes{flex-direction:column;flex-wrap:nowrap}
 
 .rv-surface{margin:0;display:flex;flex-direction:column;gap:var(--space-2)}
@@ -31,7 +31,7 @@ body{background:var(--wash);color:var(--ink);font-family:var(--font-sans);font-s
 .rv-fail,.rv-missing{color:var(--critical);padding:var(--space-4);font-size:13px}
 
 .rv-pin{all:unset;box-sizing:border-box;position:absolute;z-index:6;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 6px;border-radius:var(--radius-full) var(--radius-full) var(--radius-full) 4px;background:var(--ink);color:var(--ground);font-family:var(--font-mono);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 2px var(--ground),var(--shadow-knob)}
-.rv-pin.is-focus,.rv-pin.is-draft{background:var(--sun-solid);color:var(--sun-ink)}
+.rv-pin.is-focus,.rv-pin.is-draft{background:var(--sun-tint);color:var(--sun-ink);z-index:7}
 .rv-pin:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 
 .rv-panel{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-5) var(--space-4);overflow:auto;background:var(--ground);border-left:1px solid var(--line)}
@@ -49,6 +49,7 @@ body{background:var(--wash);color:var(--ink);font-family:var(--font-sans);font-s
 .rv-msg b{font-size:13px}
 .rv-msg.is-agent{background:var(--ground);border-radius:var(--radius-sm);padding:8px 10px}
 .rv-msg p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-close{display:none;margin-right:auto}
 .rv-composer{display:flex;flex-direction:column;gap:var(--space-2)}
 .rv-input{font:inherit;color:inherit;background:var(--ground);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:10px 12px;resize:vertical;box-sizing:border-box;width:100%}
 .rv-input:focus{outline:2px solid var(--focus);outline-offset:1px}
@@ -73,4 +74,10 @@ body{background:var(--wash);color:var(--ink);font-family:var(--font-sans);font-s
   .rv-nav{flex-direction:row;overflow-x:auto;padding:var(--space-3);border-right:0;border-bottom:1px solid var(--line)}
   .rv-brand{display:none}.rv-nav a{flex:0 0 auto}.rv-nav a.has-gap{margin-top:0}
   .rv-main{overflow:visible}.rv-panel{border-left:0;border-top:1px solid var(--line)}
+  /* On a phone the open thread or new comment is a sheet over the screens, not a card far below them. */
+  .rv-new,.rv-thread.is-focus{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-height:60vh;overflow:auto;box-shadow:0 0 0 1px var(--line),0 12px 40px rgb(0 0 0/.22)}
+  .rv-thread.is-focus.is-done{opacity:1}
+  .rv-input{font-size:16px}
+  .rv-close{display:block}
+  .rv-surface{max-width:100%}.rv-flow{padding-left:var(--space-6);padding-right:var(--space-6)}.rv-prose{padding:var(--space-5)}.rv-prose table{display:block;overflow-x:auto}
 }
