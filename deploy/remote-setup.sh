@@ -10,9 +10,10 @@ export DEBIAN_FRONTEND=noninteractive
 FOREIGN=""
 if ss -ltnpH 'sport = :80' 2>/dev/null | grep -q . && ! ss -ltnpH 'sport = :80' 2>/dev/null | grep -q caddy; then FOREIGN=1; fi
 
-apt-get update -qq
-apt-get install -y -qq nodejs openssl >/dev/null
-[ -n "$FOREIGN" ] || apt-get install -y -qq caddy >/dev/null
+APT=(apt-get -o DPkg::Lock::Timeout=600 -y -qq)
+"${APT[@]}" update
+"${APT[@]}" install nodejs openssl curl >/dev/null
+[ -n "$FOREIGN" ] || "${APT[@]}" install caddy >/dev/null
 node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 18 ? 0 : 1)' || { echo "Node 18 or later is needed on the server" >&2; exit 1; }
 
 id review >/dev/null 2>&1 || useradd --system --home-dir /var/lib/thumb-review --shell /usr/sbin/nologin review
@@ -66,4 +67,6 @@ fi
 
 sleep 1
 curl -fsS -m 5 http://127.0.0.1:8787/healthz >/dev/null || { echo "The service did not start: journalctl -u thumb-review" >&2; exit 1; }
+# The two links, kept on the server for whoever set it up.
+( . "$ENVF"; umask 077; printf 'Reviewers:  https://%s/?k=%s\nAgent:      https://%s/inbox?a=%s\n' "$FQDN" "$REVIEW_KEY" "$FQDN" "$AGENT_KEY" > /root/thumb-review-links.txt )
 grep -E '^(REVIEW_KEY|AGENT_KEY)=' "$ENVF"
