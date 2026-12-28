@@ -35,16 +35,16 @@ TONES = {"outline": {}, "neutral": {}, "acid": {"tone": "hue"}, "hue": {"tone": 
          "mint": {"tone": "glass"}, "glass": {"tone": "glass"}, "ink": {"tone": "ink"}, "critical": {"tone": "critical"}, "live": {"tone": "hue", "dot": YES}}
 def tag(t, tone="outline"): return X("Tag", t, **TONES[tone])
 
-def chp(t, selected=False, suggest=False, sm=False, icon_name=None):
-    return X("Chip", t, selected=YES if selected else None, suggest=YES if suggest else None, size="sm" if sm else None, icon=icon_name)
+def chp(t, selected=False, suggest=False, sm=False, icon_name=None, single=False):
+    return X("Chip", t, single=YES if single else None, selected=YES if selected else None, suggest=YES if suggest else None, size="sm" if sm else None, icon=icon_name)
 
 VAR = {"primary": "primary", "solid": "primary", "inverse": "secondary", "ghost": "secondary", "secondary": "secondary", "critical": "critical", "text": "ghost"}
-def btn(t, variant="solid", size="md", arrow=False, ic=None, grow=False):
-    b = X("Button", t, variant=VAR[variant], size=size, block=YES, icon=ic, trailing_icon="arrow-right" if arrow else None)
+def btn(t, variant="solid", size="md", arrow=False, ic=None, grow=False, sync=None):
+    b = X("Button", t, sync=sync, variant=VAR[variant], size=size, block=YES, icon=ic, trailing_icon="arrow-right" if arrow else None)
     return f'<div class="g-btn{" g-grow" if grow or VAR[variant] == "primary" else ""}">{b}</div>'
 
-def ibtn(ic, name, variant="secondary", size="md"):
-    return X("Button", variant=variant, size=size, icon=ic, icon_only=YES, aria_label=name)
+def ibtn(ic, name, variant="secondary", size="md", sync=None):
+    return X("Button", sync=sync, variant=variant, size=size, icon=ic, icon_only=YES, aria_label=name)
 
 def lab(t, color=None): return f'<div class="tb-eyebrow">{t}</div>'
 
@@ -102,8 +102,8 @@ def prog(pct, on_dark=False): return X("Progress", value=pct, tone="hue")
 def pv(h=180, flag="Preview", tone="green", inner=""):
     return f'<div style="flex-shrink: 0">{X("Media", inner, height=h, label=flag, play=YES, tone="hue")}</div>'
 
-def wave(hs=(14, 30, 44, 22, 38, 16, 28, 40, 18, 32, 12), color="var(--ink)", h=48, live=False):
-    return f'<div style="color: {COL.get(color, color)}">{X("Waveform", bars=len(hs) + 6, height=h, live=YES if live else None)}</div>'
+def wave(hs=(14, 30, 44, 22, 38, 16, 28, 40, 18, 32, 12), color="var(--ink)", h=48, live=False, sync=None):
+    return f'<div style="color: {COL.get(color, color)}">{X("Waveform", fill=YES, height=h, live=YES if live else None, sync=sync)}</div>'
 
 def bars(hs, sel=None, h=130):
     return X("MiniBars", values=",".join(str(x) for x in hs), selected=sel, height=h, tone="hue")

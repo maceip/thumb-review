@@ -62,10 +62,10 @@ add("video-3-voice.dc.html", P, 0, 2, "3 Voice", screen("Voice", E, "03",
     stage(2) +
     row("Hook", tag("8 s", "done"), left=n(1)) +
     card(rowx(rowx(n(2), tx("Context", "title")), tag("Recording", "live"), extra="justify-content: space-between;"),
-         wave(color="inherit", h=44, live=True), tone="hue") +
+         wave(color="inherit", h=44, live=True, sync="beat"), tone="hue") +
     row("Insight", tag("Not yet"), left=n(3), dashed=True) + row("Takeaway", tag("Not yet"), left=n(4), dashed=True) +
     lab("Voice") + seg(["Mine", "Generated"], 0),
-    foot(rowx(btn("Stop", "primary", ic="stop"), btn("Redo beat", "ghost", ic="undo")))),
+    foot(rowx(btn("Stop", "primary", ic="stop", sync="beat"), btn("Redo beat", "ghost", ic="undo")))),
     "SOURCE  Your plan: the voice sets each beat's length, so re-voicing one beat moves nothing in the others.\n"
     "SIZES  Beat rows 56 px. The live beat grows to show its waveform.\n"
     "GESTURES  Tap a beat to record it. Tap again to stop.\n"

@@ -1,9 +1,9 @@
 import type * as React from 'react';
 export type Hue = 'sky' | 'mint' | 'sun' | 'lilac' | 'clay' | 'rose';
 export type IconName = 'plus' | 'minus' | 'check' | 'close' | 'chevron-right' | 'chevron-left' | 'chevron-down' | 'arrow-up' | 'arrow-right' | 'arrow-left' | 'arrow-down' | 'shield' | 'terminal' | 'mic' | 'stop' | 'play' | 'pause' | 'search' | 'spark' | 'undo' | 'more' | 'clock' | 'lock' | 'bell' | 'edit' | 'trash' | 'link' | 'doc' | 'code' | 'inbox' | 'video' | 'chart' | 'chat' | 'camera' | 'home' | 'user' | 'scissors' | 'swap' | 'share' | 'alert' | 'grip';
-export interface ButtonProps { variant?: 'primary' | 'secondary' | 'ghost' | 'glass' | 'critical'; size?: 'sm' | 'md' | 'lg' | 'xl'; block?: boolean; icon?: IconName; trailingIcon?: IconName; iconOnly?: boolean; disabled?: boolean; onClick?: () => void; children?: React.ReactNode }
+export interface ButtonProps { variant?: 'primary' | 'secondary' | 'ghost' | 'glass' | 'critical'; size?: 'sm' | 'md' | 'lg' | 'xl'; block?: boolean; icon?: IconName; trailingIcon?: IconName; iconOnly?: boolean; done?: string; sync?: string; disabled?: boolean; onClick?: () => void; children?: React.ReactNode }
 export declare function Button(props: ButtonProps): React.ReactElement;
-export interface ChipProps { selected?: boolean; suggest?: boolean; size?: 'sm' | 'md'; icon?: IconName; onClick?: () => void; children?: React.ReactNode }
+export interface ChipProps { selected?: boolean; single?: boolean; suggest?: boolean; size?: 'sm' | 'md'; icon?: IconName; onClick?: () => void; children?: React.ReactNode }
 export declare function Chip(props: ChipProps): React.ReactElement;
 export interface TagProps { tone?: 'neutral' | 'hue' | Hue | 'ink' | 'critical' | 'veil'; dot?: boolean; icon?: IconName; children?: React.ReactNode }
 export declare function Tag(props: TagProps): React.ReactElement;
@@ -29,7 +29,7 @@ export interface ProgressProps { value: number; tone?: 'hue' | Hue; label?: stri
 export declare function Progress(props: ProgressProps): React.ReactElement;
 export interface BubbleProps { tone?: 'hue' | Hue; children?: React.ReactNode }
 export declare function Bubble(props: BubbleProps): React.ReactElement;
-export interface ComposerProps { placeholder?: string; value?: string; listening?: boolean; busy?: boolean }
+export interface ComposerProps { placeholder?: string; value?: string; listening?: boolean; busy?: boolean; onSend?: (text: string) => void }
 export declare function Composer(props: ComposerProps): React.ReactElement;
 export interface TabBarProps { items: string | { icon?: IconName; label: string }[]; active?: string; rail?: boolean }
 export declare function TabBar(props: TabBarProps): React.ReactElement;
@@ -43,7 +43,7 @@ export interface StatProps { value: string | number; unit?: string; label?: stri
 export declare function Stat(props: StatProps): React.ReactElement;
 export interface SkeletonProps { lines?: string | number[] }
 export declare function Skeleton(props: SkeletonProps): React.ReactElement;
-export interface WaveformProps { bars?: number; height?: number; live?: boolean }
+export interface WaveformProps { fill?: boolean; paused?: boolean; sync?: string; bars?: number; height?: number; live?: boolean }
 export declare function Waveform(props: WaveformProps): React.ReactElement;
 export interface MiniBarsProps { values: string | number[]; selected?: number; height?: number; tone?: 'hue' | Hue; label?: string }
 export declare function MiniBars(props: MiniBarsProps): React.ReactElement;
@@ -51,7 +51,7 @@ export interface SparklineProps { values: string | number[]; width?: number; hei
 export declare function Sparkline(props: SparklineProps): React.ReactElement;
 export interface MediaProps { ratio?: string; height?: number; label?: string; play?: boolean; tone?: 'hue' | Hue | 'none'; children?: React.ReactNode }
 export declare function Media(props: MediaProps): React.ReactElement;
-export interface LiveActivityProps { title: string; detail?: string; material?: 'ink' | 'glass'; tone?: 'hue' | Hue; children?: React.ReactNode }
+export interface LiveActivityProps { wave?: boolean; control?: 'stop' | 'pause'; time?: number; size?: 'lg'; pausedTitle?: string; sync?: string; onToggle?: (running: boolean) => void; title: string; detail?: string; material?: 'ink' | 'glass'; tone?: 'hue' | Hue; children?: React.ReactNode }
 export declare function LiveActivity(props: LiveActivityProps): React.ReactElement;
 export interface FieldProps { label?: string; value?: string; placeholder?: string; multiline?: boolean }
 export declare function Field(props: FieldProps): React.ReactElement;

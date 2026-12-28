@@ -113,13 +113,19 @@
       var r = box.current.getBoundingClientRect();
       p.onPlace({ item: p.item, title: p.title, target: describe(box.current, ev.clientX, ev.clientY), x: Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height)) });
     }
+    // An arrow button in a flow moves on to the screen that follows it.
+    function next(e) {
+      if (p.commenting || !/^board:/.test(p.item) || !e.target.closest || !e.target.closest('button[data-next]')) return;
+      var n = ref.current.nextElementSibling;
+      setTimeout(function () { if (n && n.classList.contains('rv-surface')) { n.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); n.classList.add('is-next'); setTimeout(function () { n.classList.remove('is-next'); }, 1400); } }, 500);
+    }
     var pins = p.threads.filter(function (t) { return t.x != null; });
     var draft = p.draft && p.draft.item === p.item && p.draft.x != null ? p.draft : null;
     return h('figure', { className: 'rv-surface' + (p.active ? ' is-active' : ''), ref: ref, id: 's-' + p.item.replace(/[^\w-]/g, '_') },
       h('figcaption', null, h('span', { className: 'rv-name' }, p.title),
         h('button', { className: 'rv-count' + (p.threads.length ? ' has' : ''), onClick: function () { p.onPlace({ item: p.item, title: p.title, x: null, y: null }); }, title: 'Comment on the whole thing' },
           h(T.Icon, { name: 'chat', size: 14 }), p.threads.length ? String(p.threads.length) : '')),
-      h('div', { className: 'rv-box', ref: box, style: p.boxStyle },
+      h('div', { className: 'rv-box', ref: box, style: p.boxStyle, onClick: next },
         seen[0] ? p.children : null,
         p.commenting ? h('div', { className: 'rv-catch', onClick: place }) : null,
         pins.map(function (t, i) {
@@ -185,7 +191,7 @@
   }
   function App() {
     var width = useWidth(), small = width <= 980, avail = Math.max(240, width - (small ? 48 : 584));
-    var cv = useState(null), comments = useState([]), view = useState(location.hash.slice(2) || 'page:start');
+    var cv = useState(null), comments = useState([]), view = useState(location.hash.slice(2) || 'all');
     var commenting = useState(false), draft = useState(null), focus = useState(null), showDone = useState(false);
     var zoom = useState(Number(store('rv-zoom')) || 0.7), me = useState(store('rv-name') || '');
     var notes = useNotes();
@@ -194,7 +200,7 @@
     useEffect(function () {
       fetch('boards/canvas.json').then(function (r) { return r.json(); }).then(cv[1]);
       refresh(); var id = setInterval(refresh, 20000);
-      function onHash() { view[1](location.hash.slice(2) || 'page:start'); draft[1](null); focus[1](null); }
+      function onHash() { view[1](location.hash.slice(2) || 'all'); draft[1](null); focus[1](null); }
       window.addEventListener('hashchange', onHash);
       return function () { clearInterval(id); window.removeEventListener('hashchange', onHash); };
     }, []);
@@ -209,12 +215,19 @@
 
     var kind = view[0].split(':')[0], id = view[0].split(':')[1];
     var items = [];   // {item, title, node, boxStyle, note}
-    if (kind === 'page') {
-      canvas.order.forEach(function (f) {
-        var b = canvas.boards[f]; if (b.page !== id) return;
-        var stem = f.replace(/\.dc\.html$/, ''), s = Math.min(zoom[0], avail / b.w);
+    if (kind === 'page' || kind === 'all') {
+      var all = kind === 'all', cols = small ? 2 : Math.max(3, Math.floor((avail + 16) / 216)), fit = ((avail - 16 * (cols - 1)) / cols - 0.5) / 390;
+      // Everything on one page, category by category; the two index boards go last.
+      var rank = {}; canvas.pages.forEach(function (pg, i) { rank[pg.id] = pg.id === 'start' ? 99 : i; });
+      var names = {}; canvas.pages.forEach(function (pg) { names[pg.id] = pg.name; });
+      var files = all ? canvas.order.map(function (f, i) { return [f, i]; }).sort(function (a, b) { return rank[canvas.boards[a[0]].page] - rank[canvas.boards[b[0]].page] || a[1] - b[1]; }).map(function (x) { return x[0]; }) : canvas.order;
+      var last = null;
+      files.forEach(function (f) {
+        var b = canvas.boards[f]; if (!all && b.page !== id) return;
+        if (all && b.page !== last) { last = b.page; items.push({ item: 'head:' + b.page, head: names[b.page] }); }
+        var stem = f.replace(/\.dc\.html$/, ''), s = Math.min(all ? fit : zoom[0], avail / b.w);
         var note = canvas.notes['n_' + stem.replace(/-/g, '_')];
-        items.push({ item: 'board:' + stem, title: b.title, note: note && note.text, noteW: b.w * s,
+        items.push({ item: 'board:' + stem, title: b.title, note: all ? null : note && note.text, noteW: b.w * s,
           boxStyle: { width: b.w * s, height: b.h * s },
           node: h('div', { className: 'rv-scale', style: { width: b.w, height: b.h, transform: 'scale(' + s + ')' } }, h(BoardContent, { file: f })) });
       });
@@ -227,7 +240,7 @@
     } else if (kind === 'notes' && notes) {
       notes.forEach(function (n) { items.push({ item: 'note:' + n.id, title: n.title, boxStyle: { width: Math.min(760, avail) }, node: h('div', { className: 'rv-prose', dangerouslySetInnerHTML: { __html: n.html } }) }); });
     }
-    var here = {}; items.forEach(function (it) { here[it.item] = it.title; });
+    var here = {}; items.forEach(function (it) { if (!it.head) here[it.item] = it.title; });
     var threads = roots.filter(function (t) { return t.item in here; }).map(function (t) { return Object.assign({ where: here[t.item] }, t); });
     var shown = threads.filter(function (t) { return showDone[0] || !t.resolved; });
     var openCount = function (pred) { return roots.filter(function (t) { return !t.resolved && pred(t); }).length; };
@@ -241,7 +254,7 @@
     }
     function send(body, name) { if (name !== me[0]) { me[1](name); store('rv-name', name); } body.author = name; return api('api/comments', body).then(refresh); }
 
-    var nav = canvas.pages.map(function (pg) { return { id: 'page:' + pg.id, name: pg.name, n: openCount(function (t) { return pageOf[t.item] === pg.id; }) }; })
+    var nav = [{ id: 'all', name: 'All screens', n: 0 }].concat(canvas.pages).map(function (pg) { return pg.id === 'all' ? pg : { id: 'page:' + pg.id, name: pg.name, n: openCount(function (t) { return pageOf[t.item] === pg.id; }) }; })
       .concat([{ id: 'components', name: 'Components', n: openCount(function (t) { return /^comp:/.test(t.item); }), gap: true },
                { id: 'notes', name: 'Notes', n: openCount(function (t) { return /^note:/.test(t.item); }) }]);
 
@@ -259,6 +272,7 @@
             h(T.Button, { variant: 'ghost', size: 'sm', iconOnly: true, icon: 'plus', 'aria-label': 'Larger', onClick: function () { zoom[1](Math.min(1, Math.round((zoom[0] + 0.1) * 10) / 10)); } })) : null),
         h('div', { className: 'rv-flow rv-flow-' + kind },
           items.length ? items.map(function (it) {
+            if (it.head) return h('h2', { key: it.item, className: 'rv-head' }, h('a', { href: '#/page:' + it.item.slice(5) }, it.head));
             var mine = threads.filter(function (t) { return t.item === it.item && (showDone[0] || !t.resolved); });
             return h(Surface, { key: it.item, item: it.item, title: it.title, boxStyle: it.boxStyle, note: it.note, threads: mine, commenting: commenting[0], draft: draft[0], focus: focus[0],
               active: draft[0] && draft[0].item === it.item, onPlace: function (d) { draft[1](d); focus[1](null); }, onFocus: focusThread }, it.node);

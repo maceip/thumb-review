@@ -168,25 +168,78 @@
   }
   Icon.names = Object.keys(ICONS);
 
-  /* ---------- Button ---------- */
+  /* ---------- Button ----------
+     A button always answers a tap. Transport icons and words swap (stop and play, play and pause, mic and stop);
+     anything else says what happened for two seconds ("Send" becomes "Sent"). Pass onClick to take over: then the
+     button only shows what it is given. `done` sets the words; `sync` ties a button to a LiveActivity with the same id. */
+  var SWAP = { stop: ["play", "Resume"], pause: ["play", "Resume"], play: ["pause", "Pause"], mic: ["stop", "Stop"] };
+  var WORDS = { Stop: "Resume", Pause: "Resume", Resume: "Pause", Play: "Pause", Start: "Stop", Record: "Stop" };
+  var PAST = { Send: "Sent", Later: "Saved", Edit: "Editing", Retry: "Retrying", Revise: "Revising", Reject: "Rejected", Keep: "Kept", "Try again": "Trying", Share: "Shared",
+    "New task": "Added", "Not now": "Skipped", "You pick": "Picking", "Re-voice it": "Voicing", Close: "Closed", "Check daily": "Checking daily", Cancel: "Cancelled", Redo: "Redone",
+    "Redo beat": "Redoing", "Make it a rule": "Rule made", "They agreed": "Agreed", "Use it": "Used", "Looks right": "Confirmed", "Keep the rest": "Kept", Confirm: "Confirmed",
+    "Ask again": "Asking", Undo: "Undone", Approve: "Approved", Deny: "Denied", Open: "Opening", Delete: "Deleted", Discard: "Discarded", Export: "Exported",
+    "Create pull request": "Created", "Keep them": "Kept", Rename: "Renamed", "Copy link": "Copied", Replace: "Replaced" };
+  function past(t) { return PAST[t] || t; }
+  var bus = {};
+  function useSync(id, init) {   // true while running; shared by everything with the same id
+    var st = React.useState(id && bus[id] ? bus[id].v : init), v = st[0], set = st[1];
+    React.useEffect(function () {
+      if (!id) return;
+      var b = bus[id] || (bus[id] = { v: init, subs: [] }); b.subs.push(set); set(b.v);
+      return function () { b.subs = b.subs.filter(function (f) { return f !== set; }); };
+    }, [id]);
+    return [v, function (n) { if (!id) { set(n); return; } bus[id].v = n; bus[id].subs.forEach(function (f) { f(n); }); }];
+  }
+  function useFlash(ms) {        // a value that clears itself
+    var st = React.useState(null), t = React.useRef(null);
+    React.useEffect(function () { return function () { clearTimeout(t.current); }; }, []);
+    return [st[0], function (v) { clearTimeout(t.current); st[1](v); t.current = setTimeout(function () { st[1](null); }, ms || 2000); }];
+  }
   function Button(p) {
     var variant = p.variant || "secondary", size = p.size || "md", iconOnly = bool(p.iconOnly);
     var isz = size === "sm" ? 16 : size === "xl" ? 28 : 20;
+    var text = typeof p.children === "string" ? p.children : Array.isArray(p.children) && p.children.every(function (c) { return typeof c === "string"; }) ? p.children.join("") : null;
+    var swap = !p.onClick && (SWAP[p.icon] || (!p.icon && WORDS[text] && [null, WORDS[text]])) || null;
+    var idle = p.icon === "mic";   // a mic waits; the others are already running
+    var sy = useSync(p.sync, !idle), on = sy[0] !== idle, fl = useFlash(), did = fl[0], w = React.useRef(0);
+    var icon = p.icon, kids = p.children, name = label(p);
+    if (swap && !on) { icon = swap[0]; kids = swap[1]; if (name) name = swap[1] + (/^Stop |^Pause /.test(name) ? name.replace(/^\w+/, "") : ""); }
+    if (did) { icon = "check"; kids = p.done || (text ? past(text) : kids); }
+    function click(e) {
+      if (p.onClick) { p.onClick(e); return; }
+      if (swap) { sy[1](!sy[0]); return; }
+      w.current = e.currentTarget.offsetWidth; fl[1](true);
+    }
     return h("button", {
       type: "button", className: cx("tb-btn", "tb-btn-" + variant, variant === "glass" && "tb-glass", "tb-btn-" + size, bool(p.block) && "tb-btn-block", iconOnly && "tb-btn-icon", p.className),
-      disabled: bool(p.disabled) || undefined, "aria-label": label(p), onClick: p.onClick
+      disabled: bool(p.disabled) || undefined, "aria-label": name, onClick: click, style: did && w.current && !iconOnly ? { minWidth: w.current + "px" } : undefined,
+      "data-next": p.trailingIcon === "arrow-right" ? "" : undefined
     },
-      p.icon ? h(Icon, { name: p.icon, size: isz }) : null,
-      !iconOnly && p.children != null ? h("span", null, p.children) : null,
-      p.trailingIcon ? h(Icon, { name: p.trailingIcon, size: isz }) : null);
+      icon ? h(Icon, { name: icon, size: isz }) : null,
+      !iconOnly && kids != null ? h("span", { "aria-live": "polite" }, kids) : null,
+      p.trailingIcon && !did ? h(Icon, { name: p.trailingIcon, size: isz }) : null);
   }
 
   /* ---------- Chip ---------- */
+  // Tap to pick, tap again to drop. `single` chips in one row clear each other. `suggest` chips act once and show a tick.
   function Chip(p) {
+    var st = React.useState(bool(p.selected)), on = p.onClick ? bool(p.selected) : st[0], set = st[1], ref = React.useRef(null), fl = useFlash(), suggest = bool(p.suggest), single = bool(p.single);
+    React.useEffect(function () {
+      var row = ref.current && ref.current.parentElement; if (!single || !row) return;
+      function f(e) { if (e.detail !== ref.current) set(false); }
+      row.addEventListener("tb-pick", f); return function () { row.removeEventListener("tb-pick", f); };
+    }, [single]);
+    function click(e) {
+      if (p.onClick) { p.onClick(e); return; }
+      if (suggest) { fl[1](true); return; }
+      if (single) { set(true); ref.current.parentElement.dispatchEvent(new CustomEvent("tb-pick", { detail: ref.current })); return; }
+      set(!on);
+    }
+    var icon = fl[0] ? "check" : p.icon;
     return h("button", {
-      type: "button", "aria-pressed": bool(p.selected),
-      className: cx("tb-chip", bool(p.selected) && "tb-chip-selected", bool(p.suggest) && "tb-chip-suggest", p.size === "sm" && "tb-chip-sm", p.className), onClick: p.onClick
-    }, p.icon ? h(Icon, { name: p.icon, size: 16 }) : null, p.children);
+      type: "button", ref: ref, "aria-pressed": suggest ? undefined : on,
+      className: cx("tb-chip", (on || fl[0]) && "tb-chip-selected", suggest && "tb-chip-suggest", p.size === "sm" && "tb-chip-sm", p.className), onClick: click
+    }, icon ? h(Icon, { name: icon, size: 16 }) : null, p.children);
   }
 
   /* ---------- Tag ---------- */
@@ -218,7 +271,8 @@
     else if (p.index) lead = h("span", { className: "mono", style: { opacity: .6 } }, p.index);
     return h("div", {
       role: "listitem", tabIndex: bool(p.static) ? undefined : 0,
-      className: cx("tb-row", selected && "tb-row-selected tb-on-tint", ink && "tb-row-ink tb-on-ink", bool(p.muted) && "tb-row-muted", bool(p.strike) && "tb-row-strike", p.className), onClick: p.onClick
+      className: cx("tb-row", selected && "tb-row-selected tb-on-tint", ink && "tb-row-ink tb-on-ink", bool(p.muted) && "tb-row-muted", bool(p.strike) && "tb-row-strike", p.className), onClick: p.onClick,
+      onKeyDown: bool(p.static) ? undefined : function (e) { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.currentTarget.click(); } }
     },
       lead ? h("span", { className: "tb-row-lead" }, lead) : null,
       h("span", { className: "tb-row-main" },
@@ -230,15 +284,26 @@
         bool(p.chevron) ? h(Icon, { name: "chevron-right", size: 18, className: "tb-row-chev" }) : null));
   }
 
+  // A row is one target: tapping it works the switch or tick inside it, and in a list with a selected row it moves the selection.
+  if (typeof document !== "undefined" && !window.__tbRows) {
+    window.__tbRows = true;
+    document.addEventListener("click", function (e) {
+      var row = e.target.closest && e.target.closest(".tb-row"); if (!row || e.target.closest("button, input, textarea, a") || row.closest(".tb-swipe")) return;
+      var ctl = row.querySelector('[role="switch"], [role="checkbox"]'); if (ctl) { ctl.click(); return; }
+      var was = row.parentElement.querySelector(":scope > .tb-row-selected"); if (!was || was === row || row.classList.contains("tb-row-ink")) return;
+      was.classList.remove("tb-row-selected", "tb-on-tint"); row.classList.add("tb-row-selected", "tb-on-tint");
+    });
+  }
+
   /* ---------- Stepper ---------- */
   function Stepper(p) {
     var min = p.min != null ? Number(p.min) : 0, max = p.max != null ? Number(p.max) : 99;
     var st = React.useState(p.value != null ? Number(p.value) : 1), v = st[0], set = st[1];
     function step(d) { var n = Math.max(min, Math.min(max, v + d)); set(n); if (p.onChange) p.onChange(n); }
     return h("div", { className: cx("tb-stepper", p.className), role: "group", "aria-label": label(p) || p.label },
-      h("button", { type: "button", className: "tb-stepper-btn", "aria-label": "Fewer", onClick: function () { step(-1); } }, h(Icon, { name: "minus", size: 20 })),
+      h("button", { type: "button", className: "tb-stepper-btn", "aria-label": "Fewer", disabled: v <= min, onClick: function () { step(-1); } }, h(Icon, { name: "minus", size: 20 })),
       h("div", { className: "tb-stepper-val", "aria-live": "polite" }, h("span", { className: "tb-stepper-num" }, v), p.label ? h("span", { className: "tb-stepper-label" }, p.label) : null),
-      h("button", { type: "button", className: "tb-stepper-btn", "aria-label": "More", onClick: function () { step(1); } }, h(Icon, { name: "plus", size: 20 })));
+      h("button", { type: "button", className: "tb-stepper-btn", "aria-label": "More", disabled: v >= max, onClick: function () { step(1); } }, h(Icon, { name: "plus", size: 20 })));
   }
 
   /* ---------- Check ---------- */
@@ -281,6 +346,8 @@
   function Slider(p) {
     var st = React.useState(p.value != null ? Number(p.value) : 50), v = st[0], set = st[1];
     function at(e) {
+      if (e.type === "pointermove" && !e.buttons) return;
+      if (e.type === "pointerdown" && e.currentTarget.setPointerCapture) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} }
       var r = e.currentTarget.getBoundingClientRect();
       var n = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100);
       set(n); if (p.onChange) p.onChange(n);
@@ -291,7 +358,7 @@
     }
     return h("div", {
       role: "slider", tabIndex: 0, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": v, "aria-label": label(p) || p.label,
-      className: cx("tb-slider", toneClass(p.tone), p.className), onPointerDown: at, onKeyDown: key
+      className: cx("tb-slider", toneClass(p.tone), p.className), onPointerDown: at, onPointerMove: at, onKeyDown: key
     }, h("div", { className: "tb-slider-fill", style: { width: "max(28px, " + v + "%)" } }));
   }
 
@@ -306,23 +373,37 @@
   function Bubble(p) { return h("div", { className: cx("tb-bubble", toneClass(p.tone), p.className) }, p.children); }
 
   /* ---------- Waveform ---------- */
-  var WAVE = [8, 18, 26, 12, 22, 10, 16, 28, 9, 20, 14, 24, 11, 19, 7, 23, 13, 17];
+  // `fill` runs edge to edge: as many bars as the width holds. `live` moves; `paused` holds it still.
+  function waveAt(i) { return .16 + .84 * Math.abs(Math.sin(i * .42) * .55 + Math.sin(i * 1.13 + 1) * .3 + Math.sin(i * 2.7) * .15); }
   function Waveform(p) {
-    var n = Number(p.bars) || 11, height = Number(p.height) || 40, out = [];
-    for (var i = 0; i < n; i++) out.push(h("i", { key: i, style: { height: Math.round(WAVE[i % WAVE.length] / 28 * height) + "px" } }));
-    return h("div", { "aria-hidden": true, className: cx("tb-wave", bool(p.live) && "tb-wave-live", p.className), style: { height: height + "px" } }, out);
+    var fill = bool(p.fill), height = Number(p.height) || 40, ref = React.useRef(null), st = React.useState(Number(p.bars) || (fill ? 32 : 11)), n = fill ? st[0] : Number(p.bars) || 11, out = [], sy = useSync(p.sync, bool(p.live)), held = p.sync ? !sy[0] : bool(p.paused);
+    React.useEffect(function () {
+      var el = ref.current; if (!fill || !el) return;
+      function m() { if (el.offsetWidth) st[1](Math.max(6, Math.floor((el.offsetWidth + 3) / 6))); }
+      m(); if (typeof ResizeObserver === "undefined") return;
+      var ro = new ResizeObserver(m); ro.observe(el); return function () { ro.disconnect(); };
+    }, [fill]);
+    for (var i = 0; i < n; i++) out.push(h("i", { key: i, style: { height: Math.max(3, Math.round(waveAt(i) * height)) + "px", animationDelay: -(i * 137 % 900) + "ms", animationDuration: 620 + i * 71 % 520 + "ms" } }));
+    return h("div", { ref: ref, "aria-hidden": true, className: cx("tb-wave", fill && "tb-wave-fill", (bool(p.live) || p.sync) && "tb-wave-live", held && "tb-wave-paused", p.className), style: { height: height + "px" } }, out);
   }
 
   /* ---------- Composer ---------- */
+  // Type and send, or tap the mic to dictate. While listening or busy the round button is Stop.
   function Composer(p) {
-    var listening = bool(p.listening), busy = bool(p.busy);
+    var ts = React.useState(p.value || ""), text = ts[0], ls = React.useState(bool(p.listening)), listening = ls[0], bs = React.useState(bool(p.busy)), busy = bs[0], as = React.useState(false), att = as[0], fl = useFlash(1400), inp = React.useRef(null);
+    function act() {
+      if (listening) { ls[1](false); return; } if (busy) { bs[1](false); return; }
+      if (!text.trim() && !att) { if (inp.current) inp.current.focus(); return; }
+      if (p.onSend) p.onSend(text); ts[1](""); as[1](false); fl[1](true);
+    }
+    var stop = busy || listening;
     return h(GlassBox, { strong: true, className: cx("tb-composer", p.className) },
-      h("button", { type: "button", className: "tb-composer-btn", "aria-label": "Attach" }, h(Icon, { name: "plus", size: 22 })),
+      h("button", { type: "button", className: cx("tb-composer-btn", att && "tb-composer-att"), "aria-label": att ? "Remove attachment" : "Attach", onClick: function () { as[1](!att); } }, h(Icon, { name: att ? "doc" : "plus", size: 22 })),
       listening
-        ? h("div", { className: "tb-composer-wave" }, h(Waveform, { bars: 24, height: 28, live: true }))
-        : h("div", { className: cx("tb-composer-text", !p.value && "tb-composer-ph") }, p.value || p.placeholder || "Ask anything"),
-      !p.value && !listening && !busy ? h("button", { type: "button", className: "tb-composer-btn", "aria-label": "Dictate" }, h(Icon, { name: "mic", size: 22 })) : null,
-      h("button", { type: "button", className: "tb-composer-btn tb-composer-send", "aria-label": busy || listening ? "Stop" : "Send" }, h(Icon, { name: busy || listening ? "stop" : "arrow-up", size: 20, strokeWidth: 2.2 })));
+        ? h("div", { className: "tb-composer-wave" }, h(Waveform, { fill: true, height: 28, live: true }))
+        : h("input", { ref: inp, className: "tb-composer-text", value: text, placeholder: fl[0] ? "Sent" : att ? "1 file attached" : p.placeholder || "Ask anything", "aria-label": p.placeholder || "Message", onChange: function (e) { ts[1](e.target.value); }, onKeyDown: function (e) { if (e.key === "Enter") act(); } }),
+      !text && !stop ? h("button", { type: "button", className: "tb-composer-btn", "aria-label": "Dictate", onClick: function () { ls[1](true); } }, h(Icon, { name: "mic", size: 22 })) : null,
+      h("button", { type: "button", className: cx("tb-composer-btn tb-composer-send", !text.trim() && !att && !stop && !fl[0] && "tb-composer-off"), "aria-label": stop ? "Stop" : "Send", onClick: act }, h(Icon, { name: stop ? "stop" : fl[0] ? "check" : "arrow-up", size: 20, strokeWidth: 2.2 })));
   }
 
   /* ---------- TabBar ---------- */
@@ -337,7 +418,7 @@
     return h(GlassBox, { tag: "nav", className: cx("tb-tabbar", rail && "tb-tabbar-rail", p.className), attrs: { "aria-label": label(p) || "Sections" } },
       items.map(function (it) {
         var on = it.label === act;
-        return h("button", { key: it.label, type: "button", "aria-current": on ? "page" : undefined, "aria-label": it.label, className: cx("tb-tab", on && "tb-tab-on"), onClick: function () { set(it.label); } },
+        return h("button", { key: it.label, type: "button", "aria-current": on ? "page" : undefined, "aria-label": it.label, className: cx("tb-tab", on && "tb-tab-on"), onClick: function () { set(it.label); if (p.onChange) p.onChange(it.label); } },
           it.icon ? h(Icon, { name: it.icon, size: 22 }) : null, (on && !rail) || !it.icon ? h("span", null, it.label) : null);
       }));
   }
@@ -370,10 +451,11 @@
   }
 
   /* ---------- MiniBars ---------- */
+  // Tap a bar to pick it.
   function MiniBars(p) {
-    var vs = nums(p.values), max = Math.max.apply(null, vs.concat([1])), sel = p.selected != null && p.selected !== "" ? Number(p.selected) : -1;
-    return h("div", { role: "img", "aria-label": label(p) || p.label || "Bar chart", className: cx("tb-bars", toneClass(p.tone), p.className), style: { height: (Number(p.height) || 120) + "px" } },
-      vs.map(function (v, i) { return h("i", { key: i, className: i === sel ? "tb-bars-on" : undefined, style: { height: Math.max(3, v / max * 100) + "%" } }); }));
+    var vs = nums(p.values), max = Math.max.apply(null, vs.concat([1])), st = React.useState(p.selected != null && p.selected !== "" ? Number(p.selected) : -1), sel = st[0];
+    return h("div", { role: "group", "aria-label": label(p) || p.label || "Bar chart", className: cx("tb-bars", toneClass(p.tone), p.className), style: { height: (Number(p.height) || 120) + "px" } },
+      vs.map(function (v, i) { return h("button", { key: i, type: "button", "aria-label": String(v), "aria-pressed": i === sel, className: i === sel ? "tb-bars-on" : undefined, onClick: function () { st[1](i); if (p.onSelect) p.onSelect(i); } }, h("i", { style: { height: Math.max(3, v / max * 100) + "%" } })); }));
   }
 
   /* ---------- Sparkline ---------- */
@@ -386,47 +468,79 @@
   }
 
   /* ---------- Media ---------- */
+  // With `play`, the control swaps between play and pause and the bar along the bottom moves while it runs.
   function Media(p) {
-    var style = Object.assign({}, p.style);
+    var style = Object.assign({}, p.style), can = bool(p.play), st = React.useState(null), run = st[0];
     if (p.ratio) style.aspectRatio = String(p.ratio).replace(":", " / ");
     if (p.height) { style.height = Number(p.height) + "px"; style.aspectRatio = "auto"; }
-    return h("div", { className: cx("tb-media", toneClass(p.tone), p.tone === "none" && "tb-media-plain", p.className), style: style, role: "img", "aria-label": label(p) || p.label || "Preview" },
+    return h("div", { className: cx("tb-media", toneClass(p.tone), p.tone === "none" && "tb-media-plain", p.className), style: style, role: can ? "group" : "img", "aria-label": label(p) || p.label || "Preview" },
       p.label ? h("span", { className: "tb-media-tag" }, h(Tag, { tone: "veil" }, p.label)) : null,
-      bool(p.play) ? h("span", { className: "tb-media-play tb-glass" }, h(Icon, { name: "play", size: 22 })) : null, p.children);
+      can ? h("button", { type: "button", className: "tb-media-play tb-glass", "aria-label": run ? "Pause" : "Play", onClick: function () { st[1](!run); } }, h(Icon, { name: run ? "pause" : "play", size: 22 })) : null,
+      can && run !== null ? h("span", { className: cx("tb-media-bar", !run && "tb-media-held"), "aria-hidden": true }, h("i", { onAnimationEnd: function () { st[1](null); } })) : null, p.children);
   }
 
   /* ---------- LiveActivity ---------- */
+  function clock(s) { return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  // `wave` runs a waveform across the row. `control` adds the one button: stop while it runs, play once stopped, and
+  // the wave, the dot, the clock and the title follow it. `size="lg"` gives the wave a line of its own.
   function LiveActivity(p) {
-    var glass = p.material === "glass";
+    var glass = p.material === "glass", lg = p.size === "lg", wave = bool(p.wave), timed = p.time != null && p.time !== "";
+    var sy = useSync(p.sync, true), on = sy[0], ts = React.useState(Number(p.time) || 0), t = ts[0];
+    React.useEffect(function () { if (!timed || !on) return; var id = setInterval(function () { ts[1](function (x) { return x + 1; }); }, 1000); return function () { clearInterval(id); }; }, [timed, on]);
+    var w = wave ? h(Waveform, { key: "w", fill: true, live: true, paused: !on, height: lg ? 56 : 26 }) : null;
+    var noun = String(p.title || "").toLowerCase();
+    var ctl = p.control ? h(Button, { key: "c", size: lg ? "md" : "sm", icon: on ? (p.control === "pause" ? "pause" : "stop") : "play", iconOnly: true, "aria-label": (on ? (p.control === "pause" ? "Pause " : "Stop ") : "Resume ") + noun, onClick: function () { sy[1](!on); if (p.onToggle) p.onToggle(!on); } }) : null;
     var kids = [h("span", { key: "d", className: "tb-live-dot", "aria-hidden": true }),
-      h("span", { key: "m", className: "tb-live-main" }, h("span", { className: "tb-live-title" }, p.title), p.detail ? h("span", { className: "tb-live-detail" }, p.detail) : null),
-      p.children ? h("span", { key: "t", className: "tb-live-trail" }, p.children) : null];
-    var cls = cx("tb-live", glass && "tb-live-glass", toneClass(p.tone), p.className);
-    return glass ? h(GlassBox, { strong: true, className: cls, attrs: { role: "status" } }, kids) : h("div", { role: "status", className: cls }, kids);
+      h("span", { key: "m", className: "tb-live-main" }, h("span", { className: "tb-live-title" }, on ? p.title : p.pausedTitle || "Paused"), p.detail ? h("span", { className: "tb-live-detail" }, p.detail) : null),
+      !lg ? w : null, timed ? h("span", { key: "k", className: "tb-live-time" }, clock(t)) : null,
+      p.children || ctl ? h("span", { key: "t", className: "tb-live-trail" }, p.children, ctl) : null];
+    if (lg) kids = [h("div", { key: "r", className: "tb-live-row" }, kids), w];
+    var cls = cx("tb-live", glass && "tb-live-glass", lg && "tb-live-lg", wave && "tb-live-waved", !on && "tb-live-held", toneClass(p.tone), p.className);
+    return glass ? h(GlassBox, { strong: true, className: cls, attrs: { role: "group", "aria-label": p.title } }, kids) : h("div", { role: "group", "aria-label": p.title, className: cls }, kids);
   }
 
   /* ---------- Field ---------- */
   function Field(p) {
+    var st = React.useState(p.value || "");
     return h("label", { className: cx("tb-field", bool(p.multiline) && "tb-field-multi", p.className) },
       p.label ? h("span", { className: "tb-field-label" }, p.label) : null,
-      h("span", { className: cx("tb-field-box", !p.value && "tb-field-ph") }, p.value || p.placeholder || ""));
+      h(bool(p.multiline) ? "textarea" : "input", { className: "tb-field-box", value: st[0], placeholder: p.placeholder || "", onChange: function (e) { st[1](e.target.value); if (p.onChange) p.onChange(e.target.value); } }));
   }
 
   /* ---------- Toast ---------- */
   function Toast(p) {
-    return h("div", { role: "status", className: cx("tb-toast", p.className) }, h("span", null, p.children),
-      p.action ? h("button", { type: "button", className: "tb-toast-action", onClick: p.onAction }, p.action) : null);
+    var st = React.useState(false), did = st[0];
+    return h("div", { role: "status", className: cx("tb-toast", !p.action && "tb-toast-plain", p.className) }, h("span", null, did ? past(p.action) : p.children),
+      p.action ? h("button", { type: "button", className: "tb-toast-action", onClick: p.onAction || function () { st[1](!did); } }, did ? (p.action === "Undo" ? "Redo" : "Undo") : p.action) : null);
+  }
+
+  /* ---------- Tool (internal) ---------- */
+  // One icon button in a bar. "more" opens a menu; one-shot tools show a tick; `sticky` tools stay on until tapped again.
+  var ONCE = ["undo", "trash", "share", "link", "arrow-up"];
+  function Tool(p) {
+    var fl = useFlash(1400), st = React.useState(false), open = st[0], ref = React.useRef(null);
+    React.useEffect(function () {
+      if (!open) return;
+      function off(e) { if (e.key === "Escape" || (e.type === "pointerdown" && !ref.current.contains(e.target))) st[1](false); }
+      document.addEventListener("pointerdown", off); document.addEventListener("keydown", off);
+      return function () { document.removeEventListener("pointerdown", off); document.removeEventListener("keydown", off); };
+    }, [open]);
+    var more = p.icon === "more", once = ONCE.indexOf(p.icon) >= 0;
+    var b = h("button", { type: "button", "aria-label": p.label, "aria-pressed": more || once ? undefined : !!p.on, "aria-expanded": more ? open : undefined, className: cx("tb-tool", (p.on || open) && "tb-tool-on"),
+      onClick: function () { if (more) st[1](!open); else if (once) { fl[1](true); if (p.onOnce) p.onOnce(); } else p.onToggle(); } }, h(Icon, { name: fl[0] ? "check" : p.icon, size: 22 }));
+    return more ? h("span", { ref: ref, className: "tb-tool-wrap" }, b, open ? h("div", { className: cx("tb-pop", p.up && "tb-pop-up") }, h(Menu, { items: p.menu || "edit:Rename|link:Copy link|-|trash:Delete!", onSelect: function () { setTimeout(function () { st[1](false); }, 700); } })) : null) : b;
   }
 
   /* ---------- TopBar ---------- */
   function TopBar(p) {
-    var float = bool(p.floating), large = bool(p.large);
+    var float = bool(p.floating), large = bool(p.large), as = React.useState(""), act = as[0], finding = act === "search";
     var kids = [
       p.back !== "none" ? h("button", { key: "b", type: "button", className: "tb-tool", "aria-label": p.backLabel || "Back", onClick: p.onBack }, h(Icon, { name: p.back || "arrow-left", size: 22 })) : null,
-      h("div", { key: "m", className: "tb-topbar-main" }, h("span", { className: "tb-topbar-title", role: "heading", "aria-level": 1 }, p.title), p.subtitle ? h("span", { className: "tb-topbar-sub" }, p.subtitle) : null),
+      finding ? h("div", { key: "q", className: "tb-topbar-main" }, h("input", { className: "tb-topbar-find", type: "search", autoFocus: true, placeholder: "Search", "aria-label": "Search " + p.title, onKeyDown: function (e) { if (e.key === "Escape") as[1](""); } })) : h("div", { key: "m", className: "tb-topbar-main" }, h("span", { className: "tb-topbar-title", role: "heading", "aria-level": 1 }, p.title), p.subtitle ? h("span", { className: "tb-topbar-sub" }, p.subtitle) : null),
       h("div", { key: "t", className: "tb-topbar-trail" }, list(p.actions).map(function (a) {
         var i = a.indexOf(":"), icon = i < 0 ? a : a.slice(0, i), lab = i < 0 ? a : a.slice(i + 1);
-        return h("button", { key: a, type: "button", className: "tb-tool", "aria-label": lab }, h(Icon, { name: icon, size: 22 }));
+        var on = act === icon;
+        return h(Tool, { key: a, icon: on && icon === "search" ? "close" : icon, label: on && icon === "search" ? "Close search" : lab, on: on, menu: p.menu, onToggle: function () { as[1](on ? "" : icon); } });
       }), p.children)];
     var cls = cx("tb-topbar", large && "tb-topbar-large", float && "tb-topbar-float", p.className);
     return float ? h(GlassBox, { tag: "header", className: cls }, kids) : h("header", { className: cls }, kids);
@@ -435,14 +549,14 @@
   /* ---------- Toolbar ---------- */
   function Toolbar(p) {
     // items: "icon:Label|icon:Label|-" ; "-" is a divider
-    var st = React.useState(p.active != null ? String(p.active) : ""), act = st[0], set = st[1];
+    var st = React.useState(p.active != null ? String(p.active) : ""), act = st[0], set = st[1], fl = useFlash();
     return h(GlassBox, { className: cx("tb-toolbar", p.className), attrs: { role: "toolbar", "aria-label": label(p) || "Tools" } },
       list(p.items).map(function (it, n) {
         if (it === "-") return h("span", { key: n, className: "tb-toolbar-sep", "aria-hidden": true });
         var i = it.indexOf(":"), icon = i < 0 ? it : it.slice(0, i), lab = i < 0 ? it : it.slice(i + 1), on = lab === act;
-        return h("button", { key: n, type: "button", "aria-label": lab, "aria-pressed": on, className: cx("tb-tool", on && "tb-tool-on"), onClick: function () { set(on ? "" : lab); if (p.onSelect) p.onSelect(lab); } }, h(Icon, { name: icon, size: 22 }));
+        return h(Tool, { key: n, icon: icon, label: lab, on: on, up: true, menu: p.menu, onOnce: function () { if (p.onSelect) p.onSelect(lab); }, onToggle: function () { set(on ? "" : lab); if (p.onSelect) p.onSelect(lab); } });
       }),
-      p.primary ? h("button", { type: "button", className: "tb-tool tb-tool-primary", onClick: p.onPrimary }, p.primaryIcon ? h(Icon, { name: p.primaryIcon, size: 20 }) : null, h("span", null, p.primary)) : null, p.children);
+      p.primary ? h("button", { type: "button", className: "tb-tool tb-tool-primary", onClick: p.onPrimary || function () { fl[1](true); } }, fl[0] || p.primaryIcon ? h(Icon, { name: fl[0] ? "check" : p.primaryIcon, size: 20 }) : null, h("span", null, fl[0] ? past(p.primary) : p.primary)) : null, p.children);
   }
 
   /* ---------- ApprovalCard ---------- */
@@ -509,25 +623,27 @@
 
   /* ---------- Dialog ---------- */
   function Dialog(p) {
-    var critical = p.tone === "critical";
+    var critical = p.tone === "critical", st = React.useState(null), did = st[0];
+    function choose(v, cb) { return function () { if (cb) cb(); else st[1](v); }; }
     return h("div", { role: "alertdialog", "aria-modal": true, "aria-label": p.title, className: cx("tb-dialog", critical && "tb-dialog-critical", p.className) },
       p.icon ? h("span", { className: "tb-dialog-icon" }, h(Icon, { name: p.icon, size: 22 })) : null,
       h("span", { className: "tb-dialog-title" }, p.title), p.children ? h("div", { className: "tb-dialog-body" }, p.children) : null,
-      h("div", { className: "tb-dialog-actions" },
-        p.confirm ? h(Button, { variant: critical ? "critical" : "primary", block: true, onClick: p.onConfirm }, p.confirm) : null,
-        p.cancel ? h(Button, { variant: "ghost", block: true, onClick: p.onCancel }, p.cancel) : null));
+      did ? h("div", { className: "tb-approval-done", role: "status" }, h(Icon, { name: did === p.confirm ? "check" : "close", size: 18 }), past(did), h(Button, { variant: "ghost", size: "sm", onClick: function () { st[1](null); } }, "Undo")) : h("div", { className: "tb-dialog-actions" },
+        p.confirm ? h(Button, { variant: critical ? "critical" : "primary", block: true, onClick: choose(p.confirm, p.onConfirm) }, p.confirm) : null,
+        p.cancel ? h(Button, { variant: "ghost", block: true, onClick: choose(p.cancel, p.onCancel) }, p.cancel) : null));
   }
 
   /* ---------- Menu ---------- */
   function Menu(p) {
     // items: "icon:Label|-|icon:Label!" ; "-" is a divider, a trailing "!" marks a destructive item
+    var fl = useFlash(1400);
     return h("div", { role: "menu", "aria-label": label(p) || "Actions", className: cx("tb-menu", p.className) },
       list(p.items).map(function (it, n) {
         if (it === "-") return h("div", { key: n, className: "tb-menu-sep", role: "separator" });
         var danger = it.slice(-1) === "!"; if (danger) it = it.slice(0, -1);
         var i = it.indexOf(":"), icon = i < 0 ? null : it.slice(0, i), lab = i < 0 ? it : it.slice(i + 1);
-        return h("button", { key: n, type: "button", role: "menuitem", className: cx("tb-menu-item", danger && "tb-menu-item-danger"), onClick: function () { if (p.onSelect) p.onSelect(lab); } },
-          icon ? h(Icon, { name: icon, size: 20 }) : null, h("span", null, lab));
+        return h("button", { key: n, type: "button", role: "menuitem", className: cx("tb-menu-item", danger && "tb-menu-item-danger"), onClick: function () { fl[1](lab); if (p.onSelect) p.onSelect(lab); } },
+          icon ? h(Icon, { name: fl[0] === lab ? "check" : icon, size: 20 }) : null, h("span", null, fl[0] === lab ? past(lab) : lab));
       }));
   }
 
@@ -536,18 +652,19 @@
     function parse(v) { if (!v) return null; var i = v.indexOf(":"); return i < 0 ? { label: v } : { icon: v.slice(0, i), label: v.slice(i + 1) }; }
     var lead = parse(p.leading), trail = parse(p.trailing), OPEN = 112;
     var st = React.useState(p.open === "leading" ? OPEN : p.open === "trailing" ? -OPEN : 0), dx = st[0], set = st[1];
-    var ds = React.useState(false), drag = ds[0], setDrag = ds[1], from = React.useRef(null);
+    var ds = React.useState(false), drag = ds[0], setDrag = ds[1], from = React.useRef(null), ds2 = React.useState(null), did = ds2[0];
+    function act(side) { return function () { ds2[1](past(side.label)); set(0); if (p.onAct) p.onAct(side.label); }; }
     function down(e) { from.current = { x: e.clientX, dx: dx }; setDrag(true); if (e.currentTarget.setPointerCapture) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} } }
     function move(e) { if (!from.current) return; var v = from.current.dx + e.clientX - from.current.x; set(Math.max(trail ? -OPEN * 1.4 : 0, Math.min(lead ? OPEN * 1.4 : 0, v))); }
     function up() { if (!from.current) return; from.current = null; setDrag(false); var v = dx > OPEN / 2 ? OPEN : dx < -OPEN / 2 ? -OPEN : 0; set(v); if (v && p.onSwipe) p.onSwipe(v > 0 ? "leading" : "trailing"); }
     function key(e) { if (e.key === "ArrowRight" && lead) set(dx < 0 ? 0 : OPEN); else if (e.key === "ArrowLeft" && trail) set(dx > 0 ? 0 : -OPEN); else if (e.key === "Escape") set(0); }
     return h("div", { className: cx("tb-swipe", dx < 0 && "tb-swipe-trailing", drag && "tb-swipe-drag", p.className) },
-      h("div", { className: "tb-swipe-under", "aria-hidden": true },
-        h("span", null, lead && dx >= 0 ? [lead.icon ? h(Icon, { key: "i", name: lead.icon, size: 18 }) : null, lead.label] : null),
-        h("span", null, trail && dx < 0 ? [trail.label, trail.icon ? h(Icon, { key: "i", name: trail.icon, size: 18 }) : null] : null)),
+      h("div", { className: "tb-swipe-under" },
+        h("button", { type: "button", tabIndex: dx > 0 ? 0 : -1, "aria-hidden": dx <= 0, onClick: lead ? act(lead) : undefined }, lead && dx >= 0 ? [lead.icon ? h(Icon, { key: "i", name: lead.icon, size: 18 }) : null, lead.label] : null),
+        h("button", { type: "button", tabIndex: dx < 0 ? 0 : -1, "aria-hidden": dx >= 0, onClick: trail ? act(trail) : undefined }, trail && dx < 0 ? [trail.label, trail.icon ? h(Icon, { key: "i", name: trail.icon, size: 18 }) : null] : null)),
       h("div", { className: "tb-swipe-top", style: { transform: "translateX(" + dx + "px)" }, onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, onKeyDown: key,
         "aria-description": [lead && "Right arrow: " + lead.label, trail && "Left arrow: " + trail.label].filter(Boolean).join(". ") || undefined },
-        h(ListRow, { title: p.title, subtitle: p.subtitle, icon: p.icon, avatar: p.avatar, value: p.value }, p.children)));
+        h(ListRow, { title: p.title, subtitle: did || p.subtitle, icon: p.icon, avatar: p.avatar, value: p.value }, p.children)));
   }
 
   /* ---------- Screen ---------- */
@@ -570,15 +687,16 @@
 
   /* ---------- LiveUpdate ---------- */
   function LiveUpdate(p) {
+    var hs = React.useState(false), held = hs[0];
     if (p.variant === "chip") return h("span", { className: cx("tb-livechip", toneClass(p.tone), p.className) }, h(Icon, { name: p.icon || "spark", size: 14, strokeWidth: 2.2 }), String(p.text || "").slice(0, 7));
     var segs = nums(p.segments); if (!segs.length) segs = [1];
     var total = segs.reduce(function (a, b) { return a + b; }, 0), done = Math.max(0, Math.min(100, Number(p.progress) || 0)) / 100 * total, seen = 0;
     return h("div", { className: cx("tb-liveup", toneClass(p.tone), p.className), role: "status" },
       h("div", { className: "tb-liveup-top" }, h("span", { className: "tb-liveup-app" }, h(Icon, { name: p.icon || "spark", size: 12, strokeWidth: 2.4 })), h("span", null, [p.app || "Thumb", p.time || "now"].join(" \u00b7 "))),
-      h("div", null, h("div", { className: "tb-liveup-title" }, p.title), p.text ? h("div", { className: "tb-liveup-text" }, p.text) : null),
+      h("div", null, h("div", { className: "tb-liveup-title" }, p.title), p.text ? h("div", { className: "tb-liveup-text" }, held ? (/Stop/.test(p.actions) ? "Stopped" : "Paused") : p.text) : null),
       h("div", { className: "tb-liveup-track", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Number(p.progress) || 0, "aria-label": p.title },
         segs.map(function (s, i) { var f = Math.max(0, Math.min(1, (done - seen) / s)); seen += s; return h("i", { key: i, style: { flex: s + " 1 0" } }, h("b", { style: { width: (f * 100) + "%" } })); })),
-      p.actions ? h("div", { className: "tb-liveup-actions" }, list(p.actions).map(function (a) { return h(Button, { key: a, size: "sm" }, a); })) : null, p.children);
+      p.actions ? h("div", { className: "tb-liveup-actions" }, list(p.actions).map(function (a) { var run = a === "Pause" || a === "Stop"; return h(Button, { key: a, size: "sm", icon: run ? (held ? "play" : a.toLowerCase()) : undefined, onClick: run ? function () { hs[1](!held); } : undefined }, run && held ? "Resume" : a); })) : null, p.children);
   }
 
   /* ---------- Logo ---------- */
@@ -618,9 +736,10 @@
 
   /* ---------- Widget ---------- */
   function Widget(p) {
+    var ls = React.useState(false), hear = ls[0];
     var size = p.size || "4x2", tone = cx(toneClass(p.tone), p.tone === "system" && "tb-toned tb-hue-system");
     var top = h("div", { className: "tb-widget-top" }, h(Mark, { size: 16 }), h("span", null, p.app || "Thumb"));
-    if (size === "4x1") return h("div", { className: cx("tb-widget tb-widget-4x1", tone, p.className), style: p.style }, h(Mark, { size: 22 }), h("span", { className: "tb-widget-ask" }, p.ask || "Ask Thumb"), h(Button, { icon: "mic", iconOnly: true, "aria-label": "Dictate" }));
+    if (size === "4x1") return h("div", { className: cx("tb-widget tb-widget-4x1", tone, p.className), style: p.style }, h(Mark, { size: 22 }), hear ? h("span", { className: "tb-widget-ask" }, h(Waveform, { fill: true, live: true, height: 28 })) : h("span", { className: "tb-widget-ask" }, p.ask || "Ask Thumb"), h(Button, { icon: hear ? "stop" : "mic", iconOnly: true, "aria-label": hear ? "Stop" : "Dictate", onClick: function () { ls[1](!hear); } }));
     if (size === "2x2") return h("div", { className: cx("tb-widget tb-widget-2x2", tone, p.className), style: p.style }, top, h("div", { className: "tb-widget-value" }, p.value), h("div", { className: "tb-widget-text" }, p.label));
     return h("div", { className: cx("tb-widget", tone, p.className), style: p.style }, top,
       h("div", null, h("div", { className: "tb-widget-title" }, p.title), p.text ? h("div", { className: "tb-widget-text" }, p.text) : null),
@@ -630,10 +749,11 @@
 
   /* ---------- QuickTile ---------- */
   function QuickTile(p) {
-    var on = bool(p.on), small = bool(p.small);
-    return h("span", { role: "switch", "aria-checked": on, "aria-label": p.label, className: cx("tb-qstile", on && "tb-qstile-on", small && "tb-qstile-small", toneClass(p.tone), p.tone === "system" && "tb-hue-system", p.className) },
+    var st = React.useState(bool(p.on)), on = st[0], small = bool(p.small), was = bool(p.on);
+    var state = on === was ? p.state : on ? p.onState || "On" : p.offState || "Off";
+    return h("button", { type: "button", onClick: function () { st[1](!on); if (p.onChange) p.onChange(!on); }, role: "switch", "aria-checked": on, "aria-label": p.label, className: cx("tb-qstile", on && "tb-qstile-on", small && "tb-qstile-small", toneClass(p.tone), p.tone === "system" && "tb-hue-system", p.className) },
       p.icon ? h(Icon, { name: p.icon, size: 22 }) : h(Mark, { size: 24 }),
-      small ? null : h("span", { className: "tb-qstile-main" }, h("span", { className: "tb-qstile-label" }, p.label), p.state ? h("span", { className: "tb-qstile-state" }, p.state) : null));
+      small ? null : h("span", { className: "tb-qstile-main" }, h("span", { className: "tb-qstile-label" }, p.label), state ? h("span", { className: "tb-qstile-state" }, state) : null));
   }
 
   /* ---------- Transition ---------- */

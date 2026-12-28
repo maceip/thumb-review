@@ -1141,7 +1141,7 @@
    "x": 0,
    "y": 884,
    "w": 390,
-   "text": "SOURCE  Granola: start and stop notes from the Lock Screen, a Live Activity while recording, widgets, and an Apple Watch app.\nSIZES  Stop control 36 px drawn, 48 px to hit. The live row is one line: status, waveform, stop.\nGESTURES  One tap starts, one tap stops. No unlock needed to stop.\nPARTS  This is the system's surface, not the app's: one glass row and one control.",
+   "text": "SOURCE  Granola: start and stop notes from the Lock Screen, a Live Activity while recording, widgets, and an Apple Watch app.\nSIZES  Stop control 48 px. The waveform runs edge to edge on its own line.\nGESTURES  Tap the square to stop: it becomes play, the wave holds still and the clock waits. Tap play to carry on. No unlock needed.\nPARTS  This is the system's surface, not the app's: one glass card and one control.",
    "size": "s",
    "page": "talk",
    "fill": "green"

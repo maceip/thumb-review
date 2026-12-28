@@ -6,17 +6,20 @@ gen.page(P)
 
 def check(done=False): return X("Check", checked=YES if done else None, aria_label="Done")
 
-def jot(title, lines):
-    return col(tx(title, "body-strong"), card(sk(*lines), tone="soft"), gap=6)
+def jot(title, text, pending=()):
+    """Your words in bold; what the transcript adds sits quietly underneath."""
+    more = sk(*pending) if pending else ""
+    return col(tx(title, "title-2"), tx(text, "body", "var(--ink-2)") if text else "", more, gap=4)
 
 def field(name, old, new):
     was = f'{struck(old)} {icon("arrow-right", 14)} ' if old else ""
     return row(f'<span style="display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap">{was}'
                f'<span style="background: var(--hue-wash); color: var(--hue-ink); padding: 1px 8px; border-radius: 6px">{new}</span></span>', over=name)
 
-def live(material=None):
-    stop = ibtn("stop", "Stop recording", "secondary", "sm")
-    return X("LiveActivity", X("Waveform", bars=9, height=22, live=YES) + stop, title="Recording", detail="Acme renewal", tone="hue", material=material)
+def live(sync, material=None, control="stop", time=724):
+    return X("LiveActivity", title="Recording", detail="Acme renewal", tone="hue", material=material, size="lg", wave=YES, time=time, sync=sync, control=control)
+
+def heard(who, text): return f'<div style="display: flex; gap: 10px; align-items: flex-start">{av(who)}{tx(text, "callout", "var(--ink-2)", "padding-top: 4px;")}</div>'
 
 def people(*names): return f'<span class="tb-avatar-stack">{"".join(av(x) for x in names)}</span>'
 
@@ -25,7 +28,7 @@ LOCK = (f'<div class="g-screen tb-hue-rose" data-theme="dark" style="padding: 72
         f'<h1 class="display" style="margin: 0; font-size: 88px; line-height: 84px; font-weight: 500">9:41</h1>'
         f'{tx("Acme renewal at ten.", "body", "var(--ink-2)")}'
         f'<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">'
-        f'{live("glass")}'
+        f'{live("lock", "glass")}'
         f'<!--R:ghost--><div class="tb-row"><span class="tb-row-main"><span class="tb-row-title">New note</span></span>'
         f'<span class="tb-row-trail">{icon("plus", 20)}</span></div><!--/R-->'
         f'{rowx(tag("Watch"), tag("Widget"), tag("Action button"), extra="justify-content: center;")}</div></div>')
@@ -33,24 +36,25 @@ LOCK = (f'<div class="g-screen tb-hue-rose" data-theme="dark" style="padding: 72
 # ---- flow ----
 add("talk-1-lock.dc.html", P, 0, 0, "1 Lock screen", group_rows(LOCK),
     "SOURCE  Granola: start and stop notes from the Lock Screen, a Live Activity while recording, widgets, and an Apple Watch app.\n"
-    "SIZES  Stop control 36 px drawn, 48 px to hit. The live row is one line: status, waveform, stop.\n"
-    "GESTURES  One tap starts, one tap stops. No unlock needed to stop.\n"
-    "PARTS  This is the system's surface, not the app's: one glass row and one control.")
+    "SIZES  Stop control 48 px. The waveform runs edge to edge on its own line.\n"
+    "GESTURES  Tap the square to stop: it becomes play, the wave holds still and the clock waits. Tap play to carry on. No unlock needed.\n"
+    "PARTS  This is the system's surface, not the app's: one glass card and one control.")
 
 add("talk-2-record.dc.html", P, 0, 1, "2 Record", screen("Acme renewal", E, "02",
-    live() +
+    live("rec", control=None) +
+    lab("Hearing now") + heard("DW", "If we start in February, does the pilot price carry over?") + heard("RM", "Finance will ask. Send me the terms and I can take it to them.") +
     lab("Your notes") + tx("Pricing pushback", "title-2") + tx("Wants pilot in Feb", "title-2") +
     f'<div aria-hidden="true" style="width: 2px; height: 26px; border-radius: 1px; background: var(--hue-solid)"></div>' +
     f'<div style="flex-grow: 1"></div>' +
     rowx(people("DW", "RM", "+1"), tag("In person"), tag("Everyone agreed", "done")),
-    foot(btn("Stop", "primary", ic="stop"))),
+    foot(btn("Stop", "primary", ic="stop", sync="rec"))),
     "SOURCE  Granola: you jot what matters and it fills in the rest from the transcript. Phones cannot capture other apps' audio, so this is for in-person talk and calls placed from the app.\n"
     "SIZES  Your notes are 22 px bold. Nothing else competes with them.\n"
     "GESTURES  Type a few words. Do not make people format during a meeting.\n"
     "PARTS  The consent tag stays visible the whole time.")
 
 add("talk-3-notes.dc.html", P, 0, 2, "3 Notes", screen("Acme renewal", E, "03",
-    jot("Pricing pushback", (92, 78, 50)) + jot("Wants pilot in Feb", (88, 60)) +
+    jot("Pricing pushback", "12% is above their cap. Dana can sign up to 8% without finance.") + jot("Wants pilot in Feb", "Two teams, six weeks. Success is 30% fewer escalations.") +
     lab("Actions") + row("Send pilot terms", left=check()) + row("Loop in legal", left=check()) +
     row("What did they say about price?", ARR, dashed=True),
     composer("Ask about this meeting")),
@@ -82,7 +86,7 @@ add("talk-5-update.dc.html", P, 0, 4, "5 Update", screen("Update the deal", E, "
 
 add("talk-6-follow.dc.html", P, 0, 5, "6 Follow up", screen("Follow up", E, "06",
     rowx(people("DW", "RM"), tag("2 people")) +
-    card(rowx(lab("Draft 1 of 3"), tag("Your tone"), extra="justify-content: space-between;"), sk(94, 86, 70, 52), tone="hue") +
+    card(rowx(lab("Draft 1 of 3"), tag("Your tone"), extra="justify-content: space-between;"), tx("Hi Dana, thanks for this morning.", "body") + tx("Here are the pilot terms: two teams, six weeks from February 1, at the 8% rate. If escalations drop 30%, we roll the price into the renewal.", "body") + tx("Can Ravi confirm finance is fine with it by Friday?", "body"), tone="hue") +
     chips(chp("Shorter", suggest=True), chp("Add the pilot terms", suggest=True)) +
     lab("Attached") + row("Meeting summary", tag("1 page"), left=icon("doc", 20, "var(--ink)")),
     foot(rowx(btn("Send", "primary", ic="arrow-up"), btn("Later", "ghost")))),
@@ -100,7 +104,7 @@ add("talk-s1-empty.dc.html", P, 1, 0, "Empty", state_screen("EMPTY", "Talk state
 
 add("talk-s2-working.dc.html", P, 1, 1, "Working", state_screen("WORKING", "Talk state", "Writing it up.",
     "Your two notes, filled in.",
-    prog(60) + jot("Pricing pushback", (92, 78)) + jot("Wants pilot in Feb", (40,)), ""),
+    prog(60) + jot("Pricing pushback", "12% is above their cap. Dana can sign up to 8% without finance.") + jot("Wants pilot in Feb", "Two teams, six", (86, 54)), ""),
     "STATE  Working. Notes fill in under your own words as they are written.\nSIZES  Progress 6 px.\nUntested as drawn.", shipped=False)
 
 add("talk-s3-blocked.dc.html", P, 1, 2, "Blocked", state_screen("BLOCKED", "Talk state", "Tell the room.",
@@ -111,6 +115,6 @@ add("talk-s3-blocked.dc.html", P, 1, 2, "Blocked", state_screen("BLOCKED", "Talk
 
 add("talk-s4-failed.dc.html", P, 1, 3, "Failed", state_screen("FAILED", "Talk state", "Too quiet.",
     "Half the meeting was not clear enough. The audio is saved.",
-    card(lab("Heard clearly"), prog(50), tone="ink") + row("Write up what it heard", ARR) + row("Type the rest yourself", ARR, dashed=True),
+    card(lab("Heard clearly"), wave(color="inherit", h=40), prog(50), tone="ink") + row("Write up what it heard", ARR) + row("Type the rest yourself", ARR, dashed=True),
     foot(btn("Try again", "solid"))),
     "STATE  Failed in part. Say how much is usable before offering a fix.\nSIZES  Rows 56 px.\nUntested.", shipped=False)

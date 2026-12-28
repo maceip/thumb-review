@@ -1,4 +1,4 @@
-<!-- @dsCard group="Status" height=150 -->
+<!-- @dsCard group="Status" height=340 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>LiveActivity — preview</title>
@@ -8,8 +8,9 @@
 <script>
   var T = window.Thumb, h = React.createElement, F = React.Fragment;
   ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
-    h(T.LiveActivity, {title: 'Fix flaky login test', detail: 'Step 3 of 3', tone: 'sky'}, h(T.Button, {size: 'sm', icon: 'stop', iconOnly: true, 'aria-label': 'Stop'})),
-    h(T.LiveActivity, {title: 'Recording', detail: 'Acme renewal', tone: 'rose', material: 'glass'}, h(T.Waveform, {bars: 9, height: 24, live: true}))
+    h(T.LiveActivity, {title: 'Fix flaky login test', detail: 'Step 3 of 3', tone: 'sky', control: 'pause'}),
+    h(T.LiveActivity, {title: 'Recording', detail: 'Acme renewal', tone: 'rose', material: 'glass', wave: true, time: 724, control: 'stop'}),
+    h(T.LiveActivity, {title: 'Recording', detail: 'Acme renewal', tone: 'rose', size: 'lg', wave: true, time: 724, control: 'stop'})
   ));
 </script>
 </body>

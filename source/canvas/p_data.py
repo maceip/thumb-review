@@ -17,7 +17,7 @@ def hbar(name, pct, on=False):
     return (f'<div class="footnote" style="display: flex; align-items: center; gap: 10px; min-height: 48px"><span style="width: 56px; flex-shrink: 0; '
             f'font-weight: {600 if on else 400}">{name}</span><span aria-hidden="true" style="height: 16px; width: {pct}%; border-radius: var(--radius-full); background: {fill}"></span></div>')
 
-def mic(): return f'<div style="display: flex; justify-content: center">{ibtn("mic", "Ask by voice", "primary", "xl")}</div>'
+def mic(): return f'<div style="display: flex; justify-content: center">{ibtn("mic", "Ask by voice", "primary", "xl", sync="data-ask")}</div>'
 
 def chart(title, i, hs, sel, h):
     return card(rowx(tx(title, "title"), ref(i), extra="justify-content: space-between;"), bars(hs, sel, h))
@@ -39,7 +39,7 @@ add("data-1-questions.dc.html", P, 0, 0, "1 Questions", screen("Questions", E, "
 
 add("data-2-ask.dc.html", P, 0, 1, "2 Ask", screen("Ask", E, "02",
     rowx(tag("Sales", "done"), tag("Billing", "done")) +
-    f'<div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; color: var(--hue-solid)">{wave(h=72, color="inherit", live=True)}{mic()}'
+    f'<div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; color: var(--hue-solid)">{wave(h=72, color="inherit", sync="data-ask")}{mic()}'
     f'{tx("Ask out loud.", "body", "var(--ink-2)", "text-align: center;")}</div>' +
     row("Why did churn jump?", ARR, dashed=True) + row("Which accounts are at risk?", ARR, dashed=True),
     composer("Or type the question")),
@@ -61,7 +61,7 @@ add("data-3-answer.dc.html", P, 0, 2, "3 Answer", screen("Why did churn jump?", 
 add("data-4-chart.dc.html", P, 0, 3, "4 Chart", screen("Churn by week", E, "04",
     rowx(tag("Week 6 selected", "hue"), ref(1), extra="justify-content: space-between;") + bars(WEEKS, 5, 200) +
     col(line(90), line(62), gap=10) +
-    lab("Break it down") + chips(chp("By region"), chp("By plan"), chp("By signup month")),
+    lab("Break it down") + chips(chp("By region", single=True), chp("By plan", single=True), chp("By signup month", single=True)),
     composer("Ask about week 6")),
     "SOURCE  The focus view ships in Power BI mobile. Tapping a point to ask about it is mine, untested.\n"
     "SIZES  Each bar gets a 48 px wide hit column, even when drawn thinner.\n"
@@ -71,7 +71,7 @@ add("data-4-chart.dc.html", P, 0, 3, "4 Chart", screen("Churn by week", E, "04",
 add("data-5-drill.dc.html", P, 0, 4, "5 Drill", screen("Week 6, by region", E, "05",
     card(col(hbar("West", 82, True), hbar("South", 46), hbar("East", 38), hbar("North", 22), gap=0), gap=0) +
     col(line(88), line(58), gap=10) +
-    lab("Path") + rowx(chp("Churn", sm=True), icon("chevron-right", 16), chp("Week 6", sm=True), icon("chevron-right", 16), chp("West", selected=True, sm=True)) +
+    lab("Path") + rowx(chp("Churn", sm=True, single=True), icon("chevron-right", 16), chp("Week 6", sm=True, single=True), icon("chevron-right", 16), chp("West", selected=True, sm=True, single=True)) +
     row("Which West accounts left?", ARR, dashed=True),
     composer("Ask a follow-up")),
     "SOURCE  Follow-up questions ship in Power BI's chat. The breadcrumb path is mine, untested.\n"

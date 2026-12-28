@@ -11,3 +11,5 @@ The thing a screen is for. A pill, 48px tall. Pressed, it squares off to a round
 You provide: the label (verb first, sentence case, two words if you can), `variant`, `size`, optional `icon` and `trailing-icon` (names from Icon).
 
 Do not put two primary buttons on one screen. Do not write "Submit" or "OK": say what happens ("Send", "Create pull request").
+
+Every button answers a tap. Stop, play, pause and mic swap icon and name. Others show what happened for two seconds: Send becomes Sent. Set the words with `done`; pass `onClick` to take over.

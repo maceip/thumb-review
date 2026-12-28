@@ -7,7 +7,7 @@ gen.page(P)
 def grip(): return icon("grip")
 
 def rec_btn(ic="stop", name="Stop recording"):
-    return f'<div style="display: flex; justify-content: center">{ibtn(ic, name, "primary", "xl")}</div>'
+    return f'<div style="display: flex; justify-content: center">{ibtn(ic, name, "primary", "xl", sync="dictate" if ic == "stop" else None)}</div>'
 
 # ---- flow ----
 add("writing-1-drafts.dc.html", P, 0, 0, "1 Drafts", screen("Drafts", E, "01",
@@ -21,9 +21,9 @@ add("writing-1-drafts.dc.html", P, 0, 0, "1 Drafts", screen("Drafts", E, "01",
     "PARTS  Each draft carries where it is going, so the voice step can format for it.", shipped=False)
 
 add("writing-2-dictate.dc.html", P, 0, 1, "2 Dictate", screen("Dictate", E, "02",
-    chips(chp("Mail", selected=True), chp("Messages"), chp("Docs"), chp("Slack")) +
+    chips(chp("Mail", selected=True, single=True), chp("Messages", single=True), chp("Docs", single=True), chp("Slack", single=True)) +
     row("Dana Whitfield", left=av("DW")) +
-    f'<div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; color: var(--hue-solid)">{wave(h=72, color="inherit", live=True)}'
+    f'<div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; color: var(--hue-solid)">{wave(h=72, color="inherit", live=True, sync="dictate")}'
     f'{tx("Talk. It writes.", "body", "var(--ink-2)", "text-align: center;")}</div>',
     foot(rec_btn(), f'<div style="display: flex; justify-content: center; gap: 8px">{chp("Whisper mode", sm=True)}{chp("English + Spanish", sm=True)}</div>')),
     "SOURCE  Wispr Flow: a voice keyboard that works inside any app and adapts tone to the app.\n"

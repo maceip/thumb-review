@@ -10,10 +10,10 @@ window.THUMB_PREVIEWS = {
   "Bubble": {group: "Containers", height: 130, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
     h(T.Bubble, null, 'Give me a plan for a Sunday roast. Still figuring out numbers.'), h(T.Bubble, {tone: 'sky'}, 'Break down the design of a 7-speed bike')
   ); }},
-  "Button": {group: "Actions", height: 180, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
+  "Button": {group: "Actions", height: 230, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
     h('div', {style: {display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center'}},
       h(T.Button, {variant: 'primary'}, 'Send'), h(T.Button, null, 'Edit'), h(T.Button, {variant: 'ghost'}, 'Later'),
-      h(T.Button, {variant: 'critical', icon: 'trash'}, 'Delete'), h(T.Button, {icon: 'mic', iconOnly: true, 'aria-label': 'Dictate'})),
+      h(T.Button, {variant: 'critical', icon: 'trash'}, 'Delete'), h(T.Button, {icon: 'mic', iconOnly: true, 'aria-label': 'Dictate'}), h(T.Button, {icon: 'play', iconOnly: true, 'aria-label': 'Play'}), h(T.Button, {icon: 'stop', iconOnly: true, 'aria-label': 'Stop'})),
     h('div', {style: {display: 'flex', gap: 8, alignItems: 'center'}},
       h(T.Button, {size: 'sm', variant: 'primary'}, 'Keep'), h(T.Button, {size: 'sm'}, 'Revise'), h(T.Button, {size: 'sm'}, 'Reject')),
     h(T.Button, {variant: 'primary', size: 'lg', block: true, trailingIcon: 'arrow-right'}, 'Create pull request')
@@ -29,7 +29,7 @@ window.THUMB_PREVIEWS = {
     h(T.Check, {label: 'Loop in legal'})
   ); }},
   "Chip": {group: "Actions", height: 120, cls: "tb-stage", render: function (T, h, F) { return h(F, null,
-    h(T.Chip, {selected: true}, 'All'), h(T.Chip, null, 'Frame'), h(T.Chip, null, 'Wheels'), h(T.Chip, null, 'Drivetrain'),
+    h(T.Chip, {single: true, selected: true}, 'All'), h(T.Chip, {single: true}, 'Frame'), h(T.Chip, {single: true}, 'Wheels'), h(T.Chip, {single: true}, 'Drivetrain'),
     h(T.Chip, {suggest: true}, 'Shorter'), h(T.Chip, {suggest: true, icon: 'spark'}, 'Add a greeting')
   ); }},
   "Composer": {group: "Inputs", height: 230, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
@@ -76,9 +76,10 @@ window.THUMB_PREVIEWS = {
       h(T.ListRow, {title: 'auth.test.ts', mono: true}, h(T.Tag, null, 'New')),
       h(T.ListRow, {title: 'Bump node to 24', muted: true}, h(T.Tag, {icon: 'check'}, 'Merged')))
   ); }},
-  "LiveActivity": {group: "Status", height: 150, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
-    h(T.LiveActivity, {title: 'Fix flaky login test', detail: 'Step 3 of 3', tone: 'sky'}, h(T.Button, {size: 'sm', icon: 'stop', iconOnly: true, 'aria-label': 'Stop'})),
-    h(T.LiveActivity, {title: 'Recording', detail: 'Acme renewal', tone: 'rose', material: 'glass'}, h(T.Waveform, {bars: 9, height: 24, live: true}))
+  "LiveActivity": {group: "Status", height: 340, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
+    h(T.LiveActivity, {title: 'Fix flaky login test', detail: 'Step 3 of 3', tone: 'sky', control: 'pause'}),
+    h(T.LiveActivity, {title: 'Recording', detail: 'Acme renewal', tone: 'rose', material: 'glass', wave: true, time: 724, control: 'stop'}),
+    h(T.LiveActivity, {title: 'Recording', detail: 'Acme renewal', tone: 'rose', size: 'lg', wave: true, time: 724, control: 'stop'})
   ); }},
   "LiveUpdate": {group: "Android", height: 330, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
     h('div', {style: {display: 'flex', gap: 8, alignItems: 'center'}}, h(T.LiveUpdate, {variant: 'chip', tone: 'sky', icon: 'code', text: '41/60'}), h(T.LiveUpdate, {variant: 'chip', tone: 'clay', icon: 'video', text: '2 min'}), h(T.LiveUpdate, {variant: 'chip', tone: 'rose', icon: 'mic', text: '12:04'})),
@@ -160,13 +161,13 @@ window.THUMB_PREVIEWS = {
   "Toast": {group: "Actions", height: 96, cls: "tb-stage", render: function (T, h, F) { return h(F, null,
     h(T.Toast, {action: 'Undo'}, 'Sent to Dana'), h(T.Toast, null, 'Saved on this phone')
   ); }},
-  "Toolbar": {group: "Navigation", height: 230, cls: "tb-stage tb-stage-col tb-stage-busy", render: function (T, h, F) { return h(F, null,
+  "Toolbar": {group: "Navigation", height: 300, cls: "tb-stage tb-stage-col tb-stage-busy", render: function (T, h, F) { return h(F, null,
     h('div', {className: 'tb-busy', 'aria-hidden': true}, h('i', {style: {background: 'var(--sky-tint)'}}), h('i', {style: {background: 'var(--fill)'}}), h('i', {style: {background: 'var(--sun-tint)'}}), h('i', {style: {background: 'var(--rose-tint)'}})),
     h('div', {style: {display: 'flex', justifyContent: 'center'}}, h(T.Toolbar, {items: 'undo:Undo|scissors:Split|swap:Replace|trash:Delete|-', active: 'Split', primary: 'Export'})),
-    h('div', {style: {display: 'flex', justifyContent: 'center'}}, h(T.Toolbar, {items: 'edit:Edit|share:Share|more:More'}))
+    h('div', {style: {display: 'flex', justifyContent: 'center', marginTop: 'auto'}}, h(T.Toolbar, {items: "edit:Edit|share:Share|more:More"}))
   ); }},
   "TopBar": {group: "Navigation", height: 430, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
-    h('div', {className: 'tb-stage-busy', style: {padding: 16, borderRadius: 24, height: 128, boxSizing: 'border-box', display: 'flex', alignItems: 'center'}},
+    h('div', {className: 'tb-stage-busy', style: {overflow: 'visible', zIndex: 2, padding: 16, borderRadius: 24, height: 128, boxSizing: 'border-box', display: 'flex', alignItems: 'center'}},
       h('div', {className: 'tb-busy', 'aria-hidden': true}, h('i', {style: {background: 'var(--sky-tint)'}}), h('i', {style: {background: 'var(--fill)'}})),
       h('div', {style: {flex: 1, minWidth: 0}}, h(T.TopBar, {floating: true, title: 'Fix flaky login test', subtitle: 'api-server', actions: 'share:Share|more:More'}))),
     h(T.TopBar, {large: true, title: 'Inbox', back: 'none', actions: 'search:Search'}),
@@ -178,8 +179,8 @@ window.THUMB_PREVIEWS = {
       return h('div', {key: k, style: {width: 180, display: 'flex', flexDirection: 'column', gap: 6}}, h(T.Transition, {kind: k, height: 220}, pane('Tasks', 'sky'), pane('Run', 'mint')), h('span', {className: 'caption', style: {color: 'var(--ink-2)'}}, k));
     })
   ); }},
-  "Waveform": {group: "Media", height: 110, cls: "tb-stage", render: function (T, h, F) { return h(F, null,
-    h(T.Waveform, {bars: 18, height: 48}), h('span', {style: {color: 'var(--rose-solid)'}}, h(T.Waveform, {bars: 11, height: 32, live: true}))
+  "Waveform": {group: "Media", height: 170, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
+    h(T.Waveform, {fill: true, height: 48}), h('div', {style: {display: 'flex', gap: 16, alignItems: 'center', color: 'var(--rose-solid)'}}, h(T.Waveform, {fill: true, height: 40, live: true, sync: 'wave-demo'}), h(T.Button, {icon: 'stop', iconOnly: true, sync: 'wave-demo', 'aria-label': 'Stop'}))
   ); }},
   "Widget": {group: "Android", height: 400, cls: "tb-stage", render: function (T, h, F) { return h(F, null,
     h('span', {style: {display: 'contents', '--system-tint': '#f3d9c8', '--system-ink': '#5a2a10', '--system-wash': '#fbeee6', '--system-solid': '#a2491c'}},

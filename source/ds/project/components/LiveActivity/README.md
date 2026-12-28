@@ -7,3 +7,5 @@ It is the in-app twin of an Android Live Update (see LiveUpdate for what the sys
 `material="glass"` over a wallpaper or media; the default ink pill on ground. `tone` colours the dot.
 
 One per screen. If two things are running, the row says "2 running" and opens the list.
+
+`control="stop"` adds the button. Stopped, it turns into play, the title reads Paused, the clock waits and the wave holds still. `wave` runs a waveform across the free width; `size="lg"` gives it its own line. A Button or Waveform with the same `sync` id follows along.
