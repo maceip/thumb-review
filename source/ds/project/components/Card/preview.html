@@ -1,0 +1,17 @@
+<!-- @dsCard group="Containers" height=330 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Card — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Card, null, h(T.Eyebrow, null, 'Number of people'), h(T.Stepper, {value: 5, label: 'People'})),
+    h(T.Card, {tone: 'sky'}, h('span', {className: 'title-3'}, 'Mock the clock'), h('span', {className: 'callout'}, 'Small change. Hides the cause.'), h('div', {style: {display: 'flex', gap: 8}}, h(T.Tag, null, '1 file'), h(T.Tag, null, 'Low risk'))),
+    h(T.Card, {tone: 'ink'}, h(T.Stat, {value: '4.2', unit: '%', label: 'Churn, week 6'}))
+  ));
+</script>
+</body>
+</html>

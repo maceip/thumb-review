@@ -1,0 +1,53 @@
+<h2 class="sr-only">Field inspection on a phone: today's jobs on a map, a camera view that tags a defect it sees, and a checklist that fills in while a report drafts itself.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:340px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-secondary);text-align:center;margin-top:8px}
+.hd{font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rw{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;color:var(--text-primary);min-width:0}
+.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.cd{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.tg{background:var(--bg-tint-green,var(--bg-neutral));color:var(--text-tint-green,var(--text-secondary))}
+.to{background:var(--bg-tint-orange,var(--bg-neutral));color:var(--text-tint-orange,var(--text-secondary))}
+.cmp{margin-top:auto;display:flex;align-items:center;gap:8px;border:0.5px solid var(--border-strong);border-radius:20px;padding:8px 12px;color:var(--text-secondary)}
+.pb{height:4px;border-radius:2px;background:var(--border-accent)}
+.pb>div{height:4px;border-radius:2px;background:var(--fill-accent)}
+.cn{position:absolute;width:14px;height:14px;border:0 solid var(--text-secondary)}
+.tm{width:28px;height:20px;border-radius:4px;flex:none}
+.pill{font-size:12px;border-radius:12px;padding:3px 10px}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="hd"><span>Today</span><i class="ti ti-calendar ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="tg" style="position:relative;height:92px;border-radius:12px">
+<i class="ti ti-map-pin" style="position:absolute;left:18%;top:22%;font-size:20px" aria-hidden="true"></i>
+<i class="ti ti-map-pin" style="position:absolute;left:56%;top:44%;font-size:20px" aria-hidden="true"></i>
+<i class="ti ti-map-pin" style="position:absolute;left:76%;top:14%;font-size:20px" aria-hidden="true"></i>
+</div>
+<div class="rw"><i class="ti ti-check ic" style="color:var(--text-success)" aria-hidden="true"></i><span class="x" style="color:var(--text-secondary)">Boiler, Unit 3</span></div>
+<div class="rw"><span style="width:8px;height:8px;border-radius:50%;background:var(--fill-accent);flex:none;margin:0 4px"></span><span class="x">Roof, 14 Elm St</span></div>
+<div class="cmp"><i class="ti ti-plus ic" aria-hidden="true"></i><div class="sk" style="flex:1"></div><i class="ti ti-microphone ic" aria-hidden="true"></i></div>
+</div><div class="cap">Jobs</div></div>
+<div><div class="ph">
+<div class="hd"><span>Roof, 14 Elm St</span></div>
+<div style="position:relative;flex:1;border-radius:12px;background:var(--bg-neutral)">
+<div class="cn" style="left:8px;top:8px;border-top-width:2px;border-left-width:2px"></div>
+<div class="cn" style="right:8px;top:8px;border-top-width:2px;border-right-width:2px"></div>
+<div class="cn" style="left:8px;bottom:8px;border-bottom-width:2px;border-left-width:2px"></div>
+<div class="cn" style="right:8px;bottom:8px;border-bottom-width:2px;border-right-width:2px"></div>
+<div style="position:absolute;left:26%;top:26%;width:46%;height:34%;border:2px solid #D85A30;border-radius:6px"></div>
+<span class="pill to" style="position:absolute;left:26%;top:66%">Cracked tile</span>
+</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:22px;color:var(--text-secondary)"><i class="ti ti-microphone" style="font-size:20px" aria-hidden="true"></i><div style="width:48px;height:48px;border-radius:50%;border:3px solid var(--border-stronger);box-sizing:border-box"></div><i class="ti ti-ruler-measure" style="font-size:20px" aria-hidden="true"></i></div>
+</div><div class="cap">Point the camera</div></div>
+<div><div class="ph">
+<div class="hd"><span>Report</span><i class="ti ti-share ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="rw"><span class="tm to"></span><span class="x">Tiles</span><i class="ti ti-check ic" style="color:var(--text-success)" aria-hidden="true"></i></div>
+<div class="rw"><span class="tm tg"></span><span class="x">Gutters</span><i class="ti ti-check ic" style="color:var(--text-success)" aria-hidden="true"></i></div>
+<div class="rw" style="border-style:dashed"><span class="tm" style="background:var(--bg-neutral)"></span><span class="x" style="color:var(--text-secondary)">Flashing</span><i class="ti ti-camera ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="cd ac" style="margin-top:auto"><div style="display:flex;align-items:center;gap:6px;font-weight:500"><i class="ti ti-file-text ic" aria-hidden="true"></i>Draft report</div><div class="pb"><div style="width:66%"></div></div></div>
+</div><div class="cap">The report writes itself</div></div>
+</div>

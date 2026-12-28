@@ -1,0 +1,49 @@
+<h2 class="sr-only">Three rival designs for editing video on a phone: describing the edit in a chat, editing scene by scene on cards, and trimming on a timeline by thumb.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:330px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-primary);text-align:center;margin-top:8px}
+.src{font-size:11px;color:var(--text-secondary);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:5px}
+.dg{width:7px;height:7px;border-radius:50%;background:#1D9E75;flex:none}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.tv{background:var(--bg-tint-violet,var(--bg-neutral));color:var(--text-tint-violet,var(--text-secondary))}
+.to{background:var(--bg-tint-orange,var(--bg-neutral));color:var(--text-tint-orange,var(--text-secondary))}
+.ta{background:var(--bg-tint-aqua,var(--bg-neutral));color:var(--text-tint-aqua,var(--text-secondary))}
+.mu{color:var(--text-secondary)}
+.pv{aspect-ratio:16/9;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.bb{font-size:13px;border-radius:12px;padding:6px 10px;max-width:86%}
+.sc{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:12px;padding:8px}
+.tb{width:44px;height:30px;border-radius:6px;flex:none}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="pv tv"><i class="ti ti-player-play" style="font-size:24px" aria-hidden="true"></i></div>
+<div class="bb" style="align-self:flex-end;background:var(--bg-neutral);color:var(--text-primary)">Cut the pauses</div>
+<div class="bb ac" style="align-self:flex-start;display:flex;align-items:center;gap:6px"><i class="ti ti-check ic" aria-hidden="true"></i>Done</div>
+<div class="bb" style="align-self:flex-end;background:var(--bg-neutral);color:var(--text-primary)">Bigger captions</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:8px;border:0.5px solid var(--border-strong);border-radius:20px;padding:8px 12px" class="mu"><div class="sk" style="flex:1"></div><i class="ti ti-microphone ic" aria-hidden="true"></i></div>
+</div><div class="cap">Chat the edit</div><div class="src"><span class="dg"></span>Captions</div></div>
+<div><div class="ph">
+<div class="sc"><span class="tb tv"></span><div style="flex:1;display:flex;flex-direction:column;gap:5px"><div class="sk" style="width:85%"></div><div class="sk" style="width:55%"></div></div><i class="ti ti-refresh ic mu" aria-hidden="true"></i></div>
+<div class="sc ac" style="border-color:var(--border-accent);transform:translate(8px,-2px)"><i class="ti ti-grip-vertical ic" aria-hidden="true"></i><span class="tb to"></span><div style="flex:1;display:flex;flex-direction:column;gap:5px"><div style="height:8px;border-radius:4px;background:var(--border-accent);width:80%"></div><div style="height:8px;border-radius:4px;background:var(--border-accent);width:50%"></div></div></div>
+<div class="sc"><span class="tb ta"></span><div style="flex:1;display:flex;flex-direction:column;gap:5px"><div class="sk" style="width:75%"></div><div class="sk" style="width:60%"></div></div><i class="ti ti-refresh ic mu" aria-hidden="true"></i></div>
+<div class="sc" style="border-style:dashed;justify-content:center;color:var(--text-secondary)"><i class="ti ti-plus ic" aria-hidden="true"></i></div>
+</div><div class="cap">Scene cards</div><div class="src"><span class="dg"></span>CapCut Video Studio, web only</div></div>
+<div><div class="ph">
+<div class="pv tv"><i class="ti ti-player-play" style="font-size:24px" aria-hidden="true"></i></div>
+<div style="position:relative;height:40px;margin:6px 0">
+<div style="display:flex;gap:2px;height:100%"><div class="tv" style="flex:1;border-radius:4px"></div><div class="to" style="flex:1;border-radius:4px"></div><div class="tv" style="flex:1;border-radius:4px"></div><div class="ta" style="flex:1;border-radius:4px"></div><div class="to" style="flex:1;border-radius:4px"></div><div class="tv" style="flex:1;border-radius:4px"></div></div>
+<div style="position:absolute;left:16%;width:60%;top:-3px;bottom:-3px;border:2px solid var(--fill-accent);border-radius:6px"></div>
+<div id="head" style="position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--text-primary);left:40%"></div>
+</div>
+<label for="play" class="sr-only">Move the playhead</label>
+<input type="range" id="play" min="0" max="100" step="1" value="40" style="width:100%">
+<div style="margin-top:auto;display:flex;justify-content:space-around" class="mu"><i class="ti ti-scissors" style="font-size:20px" aria-hidden="true"></i><i class="ti ti-letter-t" style="font-size:20px" aria-hidden="true"></i><i class="ti ti-music" style="font-size:20px" aria-hidden="true"></i></div>
+</div><div class="cap">Thumb timeline</div><div class="src"><span class="dg"></span>CapCut mobile</div></div>
+</div>
+<script>
+(function(){var r=document.getElementById('play'),h=document.getElementById('head');
+r.addEventListener('input',function(){h.style.left=Math.round(Number(r.value))+'%';});})();
+</script>

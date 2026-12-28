@@ -1,0 +1,8 @@
+{
+  "name": "thumb-review",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hosted review site for the Thumb design system and mobile workspace screens, with pinned comments.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

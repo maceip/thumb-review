@@ -1,0 +1,21 @@
+<!-- @dsCard group="Android" height=560 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Screen — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Screen, {tone: 'sky', live: '41/60', width: 264, height: 500},
+      h(T.TopBar, {large: true, title: 'api-server', back: 'none', actions: 'search:Search'}),
+      h('div', {style: {padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 12, flex: 1}}, h(T.Card, {tone: 'hue'}, h('span', {className: 'title-3'}, 'Fix flaky login test'), h(T.Progress, {value: 68})), h(T.List, null, h(T.ListRow, {title: 'Rate limiter', chevron: true}), h(T.ListRow, {title: 'Upgrade deps', chevron: true}))),
+      h('div', {style: {padding: '0 12px 32px'}}, h(T.Composer, {placeholder: 'Describe the task'}))),
+    h(T.Screen, {tone: 'sky', back: 0.8, width: 264, height: 500},
+      h(T.TopBar, {title: 'Fix flaky login test'}),
+      h('div', {style: {padding: '0 20px', display: 'flex', flexDirection: 'column', gap: 12}}, h(T.Diff, {file: 'session.ts', lines: '-  const ttl = 30|+  const ttl = clock.now() + 30'})))
+  ));
+</script>
+</body>
+</html>

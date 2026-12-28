@@ -1,0 +1,50 @@
+<h2 class="sr-only">Coding on a phone: a list of agent runs with test status, a log folded by command with the failing test opened, and a stack of code changes to swipe through.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:340px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-secondary);text-align:center;margin-top:8px}
+.hd{font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rw{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;color:var(--text-primary);min-width:0}
+.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.cd{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.ok{background:var(--bg-success);color:var(--text-success)}
+.no{background:var(--bg-danger);color:var(--text-danger)}
+.cmp{margin-top:auto;display:flex;align-items:center;gap:8px;border:0.5px solid var(--border-strong);border-radius:20px;padding:8px 12px;color:var(--text-secondary)}
+.rd{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.sq{width:12px;height:12px;border-radius:3px}
+.mo{font-family:var(--font-mono);font-size:12px}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="hd"><span>api-server</span><i class="ti ti-git-branch ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="cd ac"><div style="font-weight:500">Fix flaky login test</div>
+<div style="display:flex;gap:4px"><span class="sq" style="background:var(--fill-success)"></span><span class="sq" style="background:var(--fill-success)"></span><span class="sq" style="background:var(--fill-success)"></span><span class="sq" style="background:var(--fill-success)"></span><span class="sq" style="background:var(--fill-success)"></span><span class="sq" style="background:var(--fill-danger)"></span><span class="sq" style="background:var(--fill-success)"></span><span class="sq" style="background:var(--border-strong)"></span></div></div>
+<div class="rw"><i class="ti ti-git-pull-request ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">Rate limiter</span><span style="width:8px;height:8px;border-radius:50%;background:var(--fill-success);flex:none"></span></div>
+<div class="rw"><i class="ti ti-git-pull-request ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">Upgrade deps</span><span style="width:8px;height:8px;border-radius:50%;background:var(--fill-warning);flex:none"></span></div>
+<div class="cmp"><i class="ti ti-plus ic" aria-hidden="true"></i><div class="sk" style="flex:1"></div><i class="ti ti-microphone ic" aria-hidden="true"></i></div>
+</div><div class="cap">Runs</div></div>
+<div><div class="ph">
+<div class="hd"><span class="x">Fix flaky login test</span></div>
+<div class="rw mo"><i class="ti ti-chevron-down ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">npm test</span><i class="ti ti-x ic" style="color:var(--text-danger)" aria-hidden="true"></i></div>
+<div class="cd no mo" style="gap:2px"><div>expected 200</div><div>got 401</div></div>
+<div class="rw mo"><i class="ti ti-chevron-right ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">git diff</span><i class="ti ti-check ic" style="color:var(--text-success)" aria-hidden="true"></i></div>
+<div class="cd ac" style="margin-top:auto;flex-direction:row;align-items:center;justify-content:center;border-radius:20px;padding:8px 12px"><i class="ti ti-device-mobile ic" aria-hidden="true"></i><span>Run on this phone</span></div>
+</div><div class="cap">Log, folded by command</div></div>
+<div><div class="ph">
+<div class="hd"><span>Changes</span><span style="display:flex;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:var(--text-primary)"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--border-strong)"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--border-strong)"></span></span></div>
+<div style="position:relative;flex:1">
+<div style="position:absolute;inset:12px 8px 0 8px;border:0.5px solid var(--border);border-radius:12px;background:var(--surface-1)"></div>
+<div style="position:absolute;inset:0 0 12px 0;border:0.5px solid var(--border-strong);border-radius:12px;background:var(--surface-2);padding:12px;display:flex;flex-direction:column;gap:8px;transform:rotate(-2deg)">
+<div class="mo" style="color:var(--text-secondary)">auth.ts</div>
+<div class="sk" style="width:80%"></div>
+<div class="no" style="height:10px;width:70%;border-radius:4px"></div>
+<div class="ok" style="height:10px;width:88%;border-radius:4px"></div>
+<div class="ok" style="height:10px;width:60%;border-radius:4px"></div>
+<div class="sk" style="width:75%"></div><div class="sk" style="width:50%"></div>
+</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="rd no"><i class="ti ti-x" style="font-size:18px" aria-hidden="true"></i></span><span style="display:flex;gap:4px;color:var(--text-secondary)"><i class="ti ti-arrow-left ic" aria-hidden="true"></i><i class="ti ti-arrow-right ic" aria-hidden="true"></i></span><span class="rd ok"><i class="ti ti-check" style="font-size:18px" aria-hidden="true"></i></span></div>
+</div><div class="cap">Swipe each change</div></div>
+</div>

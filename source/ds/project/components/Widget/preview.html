@@ -1,0 +1,18 @@
+<!-- @dsCard group="Android" height=400 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Widget — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h('span', {style: {display: 'contents', '--system-tint': '#f3d9c8', '--system-ink': '#5a2a10', '--system-wash': '#fbeee6', '--system-solid': '#a2491c'}},
+      h(T.Widget, {size: '2x2', tone: 'system', value: '3', label: 'need you'}),
+      h(T.Widget, {size: '4x2', tone: 'system', title: 'Fix flaky login test', text: 'Wants to push 3 commits', progress: 68, actions: 'Approve|Open'})),
+    h(T.Widget, {size: '4x1', tone: 'mint', ask: 'Ask about your inbox'}), h(T.Widget, {size: '2x2', tone: 'sky', value: '41/60', label: 'tests passed'})
+  ));
+</script>
+</body>
+</html>

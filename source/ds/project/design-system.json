@@ -1,0 +1,33 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T19:20:34Z"
+ },
+ "title": "Thumb",
+ "namespace": "Thumb",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Ryan MacArthur",
+  "at": "2026-12-27T12:19:07Z",
+  "via": "Claude",
+  "note": "Logo, empty-state art, widgets, Quick Settings tile, transitions, rail and two panes, system hue; Compose glass, motion and system-hue files under android/."
+ }
+}

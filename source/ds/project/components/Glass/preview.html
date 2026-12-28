@@ -1,0 +1,19 @@
+<!-- @dsCard group="Material" height=430 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Glass — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col tb-stage-busy"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h('div', {className: 'tb-busy', 'aria-hidden': true}, h('i', {style: {background: 'var(--sky-tint)'}}), h('i', {style: {background: 'var(--fill)'}}), h('i', {style: {background: 'var(--sun-tint)'}}), h('i', {style: {background: 'var(--rose-tint)'}})),
+    h(T.TopBar, {floating: true, title: 'api-server', subtitle: '3 runs', actions: 'search:Search|more:More'}),
+    h('div', {style: {display: 'flex', gap: 12, justifyContent: 'center'}}, h(T.Glass, {pad: true}, h(T.Button, {variant: 'ghost', icon: 'play', iconOnly: true, 'aria-label': 'Play'})), h(T.Button, {variant: 'glass'}, 'Glass button')),
+    h('div', {style: {display: 'flex', justifyContent: 'center'}}, h(T.Toolbar, {items: 'undo:Undo|scissors:Split|trash:Delete|-', active: 'Split', primary: 'Export'})),
+    h(T.Composer, {placeholder: 'Ask anything'})
+  ));
+</script>
+</body>
+</html>

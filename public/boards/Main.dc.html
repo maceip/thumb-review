@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile workspace sketches: start</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/thumb/tokens.css">
+<link rel="stylesheet" href="ds/thumb/components/bundle.css">
+<script src="ds/thumb/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.g-tile{display:flex;flex-direction:column;justify-content:space-between;height:232px;box-sizing:border-box;padding:var(--space-5);border-radius:var(--radius-xl);background:var(--hue-tint);color:var(--hue-ink);transition:transform var(--dur-state) var(--ease-out)}
+.g-tile:hover{transform:translateY(-4px)}
+.g-tile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.g-disc{width:var(--tap);height:var(--tap);border-radius:50%;background:var(--glass);display:grid;place-items:center}
+@media (prefers-reduced-motion: reduce){.g-tile{transition:none}.g-tile:hover{transform:none}}
+</style>
+</helmet>
+<div style="width: 1200px; height: 720px; box-sizing: border-box; background: var(--ground); color: var(--ink); padding: 56px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--font-sans)">
+<div style="display: flex; flex-direction: column; gap: var(--space-5)">
+<span class="tb-eyebrow">Mobile workspace</span>
+<h1 class="display" style="margin: 0; font-size: 88px; line-height: 88px">Six jobs. One thumb.</h1>
+<p class="body" style="margin: 0; max-width: 600px; font-size: 18px; line-height: 27px; color: var(--ink-2)">Each page is one kind of work on a phone. The top row is the flow, start to finish. The second row is the same work empty, working, blocked and failed. The note under each screen gives sizes, gestures and where the pattern comes from.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4)">
+<a href="code-1-tasks.dc.html" class="g-tile tb-hue-sky"><span class="g-disc"><x-import component-from-global-scope="Thumb.Icon" name="code" size="22"></x-import></span><span class="title-2">Code</span></a>
+<a href="writing-1-drafts.dc.html" class="g-tile tb-hue-lilac"><span class="g-disc"><x-import component-from-global-scope="Thumb.Icon" name="edit" size="22"></x-import></span><span class="title-2">Writing</span></a>
+<a href="inbox-1-queues.dc.html" class="g-tile tb-hue-mint"><span class="g-disc"><x-import component-from-global-scope="Thumb.Icon" name="inbox" size="22"></x-import></span><span class="title-2">Inbox</span></a>
+<a href="video-1-idea.dc.html" class="g-tile tb-hue-clay"><span class="g-disc"><x-import component-from-global-scope="Thumb.Icon" name="video" size="22"></x-import></span><span class="title-2">Video</span></a>
+<a href="data-1-questions.dc.html" class="g-tile tb-hue-sun"><span class="g-disc"><x-import component-from-global-scope="Thumb.Icon" name="chart" size="22"></x-import></span><span class="title-2">Data</span></a>
+<a href="talk-1-lock.dc.html" class="g-tile tb-hue-rose"><span class="g-disc"><x-import component-from-global-scope="Thumb.Icon" name="chat" size="22"></x-import></span><span class="title-2">Talk</span></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+return { yes: true };
+}
+}
+</script>
+</body>
+</html>

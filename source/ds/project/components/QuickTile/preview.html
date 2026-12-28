@@ -1,0 +1,17 @@
+<!-- @dsCard group="Android" height=190 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QuickTile — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h('span', {style: {display: 'contents', '--system-tint': '#cfe3d4', '--system-ink': '#143d24'}},
+      h(T.QuickTile, {label: 'Record notes', state: 'Off', icon: 'mic'}), h(T.QuickTile, {label: 'Record notes', state: 'Recording, 12:04', icon: 'mic', on: true, tone: 'system'}),
+      h(T.QuickTile, {label: 'Thumb', small: true}), h(T.QuickTile, {label: 'Thumb', small: true, on: true, tone: 'system'}))
+  ));
+</script>
+</body>
+</html>

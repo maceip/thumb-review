@@ -1,0 +1,18 @@
+<!-- @dsCard group="Brand" height=250 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Logo — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Logo, {size: 44}), h(T.Logo, {variant: 'mark', size: 40}),
+    h(T.Logo, {variant: 'icon', size: 72}), h(T.Logo, {variant: 'ink', size: 72}),
+    h('span', {style: {'--system-tint': '#f3d9c8', '--system-ink': '#5a2a10'}}, h(T.Logo, {variant: 'mono', tone: 'system', size: 72})),
+    h('span', {style: {'--system-tint': '#cfe3d4', '--system-ink': '#143d24'}}, h(T.Logo, {variant: 'mono', tone: 'system', size: 72}))
+  ));
+</script>
+</body>
+</html>

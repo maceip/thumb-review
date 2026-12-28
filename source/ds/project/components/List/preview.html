@@ -1,0 +1,20 @@
+<!-- @dsCard group="Containers" height=250 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>List — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.List, null,
+      h(T.ListRow, {title: 'Fix flaky login test', selected: true}, h(T.Tag, {dot: true}, 'Live')),
+      h(T.ListRow, {title: 'Rate limiter', subtitle: 'Waiting on you'}, h(T.Tag, {tone: 'sun'}, 'Review')),
+      h(T.ListRow, {title: 'Bone-in leg of lamb', value: '2.0 kg'}),
+      h(T.ListRow, {title: 'Open settings', chevron: true})),
+    h(T.List, {tone: 'ghost'}, h(T.ListRow, {title: 'Explain this repo', chevron: true}))
+  ));
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Media" height=110 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Waveform — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Waveform, {bars: 18, height: 48}), h('span', {style: {color: 'var(--rose-solid)'}}, h(T.Waveform, {bars: 11, height: 32, live: true}))
+  ));
+</script>
+</body>
+</html>

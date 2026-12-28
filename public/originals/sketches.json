@@ -1,0 +1,194 @@
+[
+ {
+  "n": 0,
+  "file": "widgets/00-eigent_style_app_mobile_split.svg",
+  "title": "eigent_style_app_mobile_split",
+  "kind": "svg",
+  "group": "First idea",
+  "caption": "**The split.** The phone starts, approves and reviews. Another machine runs the work."
+ },
+ {
+  "n": 1,
+  "file": "widgets/01-phone_workspace_three_screens.html",
+  "title": "phone_workspace_three_screens",
+  "kind": "html",
+  "group": "First idea",
+  "caption": "**A workspace on a phone, in three levels.** Left, the Space: a session running now, the files the agents produced, and a bar to start a task by text, camera or voice. Middle, one Session: point at something to steer, and drag the slider to step back through the run. Right, the Plan: drag tasks to reorder, and swipe a proposed change to keep or discard it."
+ },
+ {
+  "n": 2,
+  "file": "widgets/02-phone_workspace_code.html",
+  "title": "phone_workspace_code",
+  "kind": "html",
+  "group": "Round one: six kinds of work",
+  "caption": "**1. Code.** Left: agent runs on a repo, with a strip of test results. Middle: the terminal as a log folded per command, with the failing test opened. Right: changes as a card stack you swipe."
+ },
+ {
+  "n": 3,
+  "file": "widgets/03-phone_workspace_video.html",
+  "title": "phone_workspace_video",
+  "kind": "html",
+  "group": "Round one: six kinds of work",
+  "caption": "**2. Video.** Left: projects and a render in progress. Middle: trim with your thumb (the slider moves the playhead). Right: the agent asks for a missing shot and the phone films it."
+ },
+ {
+  "n": 4,
+  "file": "widgets/04-phone_workspace_data.html",
+  "title": "phone_workspace_data",
+  "kind": "html",
+  "group": "Round one: six kinds of work",
+  "caption": "**3. Data.** Left: saved questions. Middle: tap a bar to ask about it (the bars are live). Right: answers pinned into a board."
+ },
+ {
+  "n": 5,
+  "file": "widgets/05-phone_workspace_inbox_triage.html",
+  "title": "phone_workspace_inbox_triage",
+  "kind": "html",
+  "group": "Round one: six kinds of work",
+  "caption": "**4. Inbox and tickets.** Left: queues. Middle: one item with the agent's draft under it; swipe to send, defer or hand off. Right: repeated swipes turn into a rule you can switch on."
+ },
+ {
+  "n": 6,
+  "file": "widgets/06-phone_workspace_field_inspection.html",
+  "title": "phone_workspace_field_inspection",
+  "kind": "html",
+  "group": "Round one: six kinds of work",
+  "caption": "**5. Field work.** Left: today's jobs on a map. Middle: the camera tags what it sees. Right: the checklist fills in and the report drafts itself."
+ },
+ {
+  "n": 7,
+  "file": "widgets/07-phone_workspace_incident_response.html",
+  "title": "phone_workspace_incident_response",
+  "kind": "html",
+  "group": "Round one: six kinds of work",
+  "caption": "**6. Incident response.** Left: alerts by severity. Middle: drag the slider to watch the spread across hosts over time. Right: press and hold to isolate a machine."
+ },
+ {
+  "n": 8,
+  "file": "widgets/08-mobile_sketch_coverage_onet_work_activities.svg",
+  "title": "mobile_sketch_coverage_onet_work_activities",
+  "kind": "svg",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "Round two. Two things are new in how these are drawn:\n\n- **Every phone now carries a source line.** A filled green dot means a shipping app already does this, and names it. A hollow amber ring means it's my idea and untested.\n- **Coverage is measured, not guessed.** I scored the sketches against O*NET's 41 standard work activities.\n\n**Coverage map.** Each square is one work activity; hover for its name. Teal was touched in round one, purple is added this round, gray has nothing yet. The mapping is my judgment."
+ },
+ {
+  "n": 9,
+  "file": "widgets/09-phone_workspace_code_v2_sourced.html",
+  "title": "phone_workspace_code_v2_sourced",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**Revised: Code.** All three screens are now patterns that ship. Left: a list of agent tasks you start with one button (GitHub Mobile). Middle: the agent stops at a fork and you pick a path, with its screenshots and test results above (Codex in the ChatGPT app). Right: comment on one line of a change and send it back (Linear mobile). My swipe-per-change stack is gone; nothing shipped supports it."
+ },
+ {
+  "n": 10,
+  "file": "widgets/10-phone_workspace_inbox_v2_sourced.html",
+  "title": "phone_workspace_inbox_v2_sourced",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**Revised: Inbox.** Left: the inbox shrinks to the few items that need you, with everything else filed automatically (Superhuman). Middle: each reply arrives with alternative drafts to flip between before you swipe (Superhuman). Right: habits turning into rules is still my idea."
+ },
+ {
+  "n": 11,
+  "file": "widgets/11-phone_workspace_data_v2_sourced.html",
+  "title": "phone_workspace_data_v2_sourced",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**Revised: Data.** Shipping apps lead with a spoken question, not a chart. Left: ask out loud (Power BI mobile). Middle: the answer carries numbered references, and tapping one opens that chart (Power BI mobile). Right: tapping a point on the chart to ask about it is still mine; the bars are live."
+ },
+ {
+  "n": 12,
+  "file": "widgets/12-phone_video_editing_three_contenders.html",
+  "title": "phone_video_editing_three_contenders",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**Revised: Video, as three contenders.** This one is different: the three phones are rival designs for the same editing screen, because shipping products disagree. Left: describe the edit in chat (Captions). Middle: edit scene by scene on cards (CapCut Video Studio, which is web only today). Right: trim on a timeline with your thumb (CapCut mobile; the slider is live)."
+ },
+ {
+  "n": 13,
+  "file": "widgets/13-phone_workspace_incident_v2_sourced.html",
+  "title": "phone_workspace_incident_v2_sourced",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**Revised: Incident response.** The vendor's own framing gives the phone a narrower job than I drew. Left: acknowledge in one tap (PagerDuty). Middle: the agent works inside the incident channel and proposes a fix you can run (PagerDuty). Right: containment as a summary, a reason and a confirm, borrowed from CrowdStrike's desktop console; on a phone it's untested. My press-and-hold and spread slider are gone."
+ },
+ {
+  "n": 14,
+  "file": "widgets/14-phone_workspace_writing_voice_first.html",
+  "title": "phone_workspace_writing_voice_first",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "Now five kinds of work the taxonomy showed I'd missed.\n\n**New: Writing.** Left: dictate into whatever app you're in (Wispr Flow). Middle: filler words drop out and clean text lands (Wispr Flow). Right: rearrange a long piece by dragging its sections; that one is mine."
+ },
+ {
+  "n": 15,
+  "file": "widgets/15-phone_workspace_conversations_and_sales.html",
+  "title": "phone_workspace_conversations_and_sales",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**New: Conversations and sales.** Left: start recording an in-person meeting from the lock screen (Granola). Middle: you jot a few words and the notes fill in around them (Granola). Right: what you said becomes proposed changes to the customer record, which you confirm (Microsoft's Sales agent)."
+ },
+ {
+  "n": 16,
+  "file": "widgets/16-phone_workspace_expenses_exceptions_only.html",
+  "title": "phone_workspace_expenses_exceptions_only",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**New: Expenses.** The lesson here is that the best screen is the one you never see. Left: photograph a receipt and the fields fill in (Expensify). Middle: most charges match their receipts without you (Ramp). Right: you only see the exceptions, with a likely receipt already found in your photos (Ramp, per a user review)."
+ },
+ {
+  "n": 17,
+  "file": "widgets/17-phone_workspace_hands_on_repair.html",
+  "title": "phone_workspace_hands_on_repair",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**New: Hands-on repair.** This covers physical work, where the phone guides instead of doing. Left: point the camera and it names the part (Aquant, TechSee). Middle: one step at a time, read aloud so your hands stay free (TechSee, Vixxo). Right: photograph the finished job and it checks the work (TechSee)."
+ },
+ {
+  "n": 18,
+  "file": "widgets/18-phone_workspace_design_on_device.html",
+  "title": "phone_workspace_design_on_device",
+  "kind": "html",
+  "group": "Round two: sourced, revised, and five new kinds",
+  "caption": "**New: Design.** The phone's one unfair advantage is that it is the target device. Left: see the design running on the real screen (Figma's mobile app mirrors but doesn't edit). Middle: tap an element and say the change, with suggested edits offered (Adobe Express on mobile). Right: swipe between versions and keep one; generating versions ships on Figma's desktop canvas, not on a phone."
+ },
+ {
+  "n": 19,
+  "file": "widgets/19-phone_video_editor_width_left_for_clips.html",
+  "title": "phone_video_editor_width_left_for_clips",
+  "kind": "html",
+  "group": "Video, built from your plan",
+  "caption": "**1. Why your plan drops tracks.** Your measurement, drawn: the gray block is the track-header column, the green is what's left for clips on a phone."
+ },
+ {
+  "n": 20,
+  "file": "widgets/20-clip_editor_plan_script_look_clipper.html",
+  "title": "clip_editor_plan_script_look_clipper",
+  "kind": "html",
+  "group": "Video, built from your plan",
+  "caption": "**2. Your plan as three screens.** Left: Script, where an AI rewrite waits on its beat card until you keep, revise or reject it. Middle: Look, with the rundown strip as the only timeline and one row per role; tap the B-roll row and the action bar changes. Right: the clipper sheet covers only the layer list, so the preview stays put; drag the slider and the strip moves under a fixed playhead."
+ },
+ {
+  "n": 21,
+  "file": "widgets/21-phone_ai_edit_review_from_scarlet.html",
+  "title": "phone_ai_edit_review_from_scarlet",
+  "kind": "html",
+  "group": "Video, built from your plan",
+  "caption": "**3. Reviewing an AI edit, ported from Scarlet.** Left: one dot under the picture per change. Middle: flip Before and After to hear the cut against the original (the toggle is live), then decide. Right: changes that belong together get one decision, and when the agent has a question it replaces the buttons. Scarlet ships all of this on desktop with keyboard keys; on a phone it's untested."
+ },
+ {
+  "n": 22,
+  "file": "widgets/22-clipper_touch_gesture_map_true_scale.svg",
+  "title": "clipper_touch_gesture_map_true_scale",
+  "kind": "svg",
+  "group": "Video, built from your plan",
+  "caption": "**4. The clipper's touch map, at true scale.** The strip is drawn 360 px wide, a small phone. FableCut's 46 px edge zones are the coral bands: together they take a quarter of the strip, which is worth knowing before you copy the number."
+ },
+ {
+  "n": 23,
+  "file": "widgets/23-phone_video_three_more_patterns.html",
+  "title": "phone_video_three_more_patterns",
+  "kind": "html",
+  "group": "Video, built from your plan",
+  "caption": "**5. Three patterns your plan doesn't use yet.** Left: a magnifier appears above your finger when you place something on the picture, because the finger hides the target (FableCut). Middle: a note pinned to a stretch of time that flags itself when that stretch changes (WeftCut, desktop). Right: the phone as the place you watch the rough cut, paired by QR code, with playback up to 2x (MkBoard's Android companion)."
+ }
+]

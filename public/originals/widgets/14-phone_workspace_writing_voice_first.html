@@ -1,0 +1,45 @@
+<h2 class="sr-only">Writing on a phone: dictating into any app, speech cleaned of filler words into finished text, and reordering a long document by dragging its sections.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:330px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-primary);text-align:center;margin-top:8px}
+.src{font-size:11px;color:var(--text-secondary);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:5px}
+.dg{width:7px;height:7px;border-radius:50%;background:#1D9E75;flex:none}
+.da{width:7px;height:7px;border-radius:50%;border:2px solid #EF9F27;box-sizing:border-box;flex:none}
+.hd{font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rw{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;color:var(--text-primary);min-width:0}
+.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.mu{color:var(--text-secondary)}
+.wv{width:4px;border-radius:2px;background:var(--fill-accent)}
+.ap{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--bg-neutral);color:var(--text-secondary)}
+.cut{text-decoration:line-through;color:var(--text-danger)}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="hd"><span>Reply to Dana</span></div>
+<div style="display:flex;gap:8px"><span class="ap ac"><i class="ti ti-mail ic" aria-hidden="true"></i></span><span class="ap"><i class="ti ti-message ic" aria-hidden="true"></i></span><span class="ap"><i class="ti ti-file-text ic" aria-hidden="true"></i></span></div>
+<div class="sk" style="width:90%"></div><div class="sk" style="width:60%"></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding-bottom:6px">
+<div style="display:flex;align-items:center;gap:4px;height:36px"><div class="wv" style="height:12px"></div><div class="wv" style="height:26px"></div><div class="wv" style="height:34px"></div><div class="wv" style="height:16px"></div><div class="wv" style="height:30px"></div><div class="wv" style="height:20px"></div><div class="wv" style="height:10px"></div></div>
+<div class="ac" style="width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center"><i class="ti ti-microphone" style="font-size:24px" aria-hidden="true"></i></div>
+</div>
+</div><div class="cap">Talk into any app</div><div class="src"><span class="dg"></span>Wispr Flow</div></div>
+<div><div class="ph">
+<div class="hd"><span>Reply to Dana</span></div>
+<div style="font-size:13px;line-height:1.6" class="mu">So <span class="cut">um</span> I think we should<span class="cut">, like,</span> ship <span class="cut">on</span> Friday <span class="cut">you know</span></div>
+<div style="display:flex;justify-content:center" class="mu"><i class="ti ti-arrow-down" style="font-size:20px" aria-hidden="true"></i></div>
+<div style="border:0.5px solid var(--border-strong);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--text-primary);line-height:1.5">I think we should ship Friday.</div>
+<div class="ac" style="margin-top:auto;border-radius:20px;padding:7px 10px;font-size:12px;text-align:center">Send</div>
+</div><div class="cap">Filler out, clean text in</div><div class="src"><span class="dg"></span>Wispr Flow</div></div>
+<div><div class="ph">
+<div class="hd"><span>Launch memo</span><i class="ti ti-list ic mu" aria-hidden="true"></i></div>
+<div class="rw"><i class="ti ti-grip-vertical ic mu" aria-hidden="true"></i><span class="x">Summary</span></div>
+<div class="rw ac" style="border-color:var(--border-accent);transform:translate(8px,-3px)"><i class="ti ti-grip-vertical ic" aria-hidden="true"></i><span class="x">Risks</span></div>
+<div class="rw"><i class="ti ti-grip-vertical ic mu" aria-hidden="true"></i><span class="x">Timeline</span></div>
+<div class="rw"><i class="ti ti-grip-vertical ic mu" aria-hidden="true"></i><span class="x">Asks</span></div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:8px;border:0.5px solid var(--border-strong);border-radius:20px;padding:8px 12px" class="mu"><div class="sk" style="flex:1"></div><i class="ti ti-microphone ic" aria-hidden="true"></i></div>
+</div><div class="cap">Move sections, don't retype</div><div class="src"><span class="da"></span>Untested</div></div>
+</div>

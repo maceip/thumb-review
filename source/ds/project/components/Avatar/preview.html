@@ -1,0 +1,16 @@
+<!-- @dsCard group="Media" height=96 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Avatar — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Avatar, {initials: 'JL', tone: 'mint'}), h(T.Avatar, {initials: 'MK', tone: 'lilac'}), h(T.Avatar, {initials: 'PS', size: 'lg', tone: 'sun'}),
+    h('span', {className: 'tb-avatar-stack'}, h(T.Avatar, {initials: 'DW', size: 'sm', tone: 'sky'}), h(T.Avatar, {initials: 'RM', size: 'sm', tone: 'rose'}), h(T.Avatar, {initials: '+1', size: 'sm'}))
+  ));
+</script>
+</body>
+</html>

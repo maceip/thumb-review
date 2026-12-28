@@ -1,0 +1,52 @@
+<h2 class="sr-only">Incident response on a phone: alerts ranked by severity, a host graph with a time slider showing how far an intrusion has spread, and a containment screen with a press-and-hold isolate control.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:340px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-secondary);text-align:center;margin-top:8px}
+.hd{font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rw{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;color:var(--text-primary);min-width:0}
+.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.cd{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.no{background:var(--bg-danger);color:var(--text-danger)}
+.wn{background:var(--bg-warning);color:var(--text-warning)}
+.pb{height:4px;border-radius:2px;background:var(--border-accent)}
+.pb>div{height:4px;border-radius:2px;background:var(--fill-accent)}
+.nd{transition:fill .15s}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="hd"><span>On call</span><i class="ti ti-bell ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="rw no" style="border-color:transparent"><i class="ti ti-alert-triangle ic" aria-hidden="true"></i><span class="x">Odd login, build-07</span></div>
+<div class="rw wn" style="border-color:transparent"><i class="ti ti-database ic" aria-hidden="true"></i><span class="x">Disk at 91%</span></div>
+<div class="rw"><i class="ti ti-certificate ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">Cert expires soon</span></div>
+<div class="cd ac" style="margin-top:auto"><div style="font-weight:500">Tracing the login</div><div class="pb"><div style="width:40%"></div></div></div>
+</div><div class="cap">Alerts</div></div>
+<div><div class="ph">
+<div class="hd"><span>Blast radius</span></div>
+<div style="border:0.5px solid var(--border);border-radius:12px;padding:6px">
+<svg width="100%" viewBox="0 0 184 136" role="img" aria-label="Seven hosts joined to one central host"><g stroke="var(--border-strong)" stroke-width="1"><line x1="92" y1="68" x2="40" y2="30"/><line x1="92" y1="68" x2="144" y2="30"/><line x1="92" y1="68" x2="28" y2="98"/><line x1="92" y1="68" x2="156" y2="98"/><line x1="92" y1="68" x2="92" y2="120"/><line x1="92" y1="68" x2="92" y2="16"/></g>
+<circle class="nd" id="n0" cx="92" cy="68" r="11"/><circle class="nd" id="n1" cx="40" cy="30" r="9"/><circle class="nd" id="n2" cx="28" cy="98" r="9"/><circle class="nd" id="n3" cx="92" cy="120" r="9"/><circle class="nd" id="n4" cx="144" cy="30" r="9"/><circle class="nd" id="n5" cx="156" cy="98" r="9"/><circle class="nd" id="n6" cx="92" cy="16" r="9"/></svg>
+</div>
+<div id="cnt" aria-live="polite" aria-atomic="true" style="font-size:12px;color:var(--text-danger)">3 of 7 hosts touched</div>
+<label for="t" class="sr-only">Move through the incident timeline</label>
+<input type="range" id="t" min="1" max="7" step="1" value="3" style="width:100%;margin-top:auto">
+</div><div class="cap">Scrub the spread</div></div>
+<div><div class="ph">
+<div class="hd"><span>Contain</span></div>
+<div class="rw"><i class="ti ti-server ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x" style="font-family:var(--font-mono);font-size:12px">build-07</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0">
+<div style="width:84px;height:84px;border-radius:50%;border:4px solid var(--border-danger);border-top-color:var(--fill-danger);border-right-color:var(--fill-danger);box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--text-danger)"><i class="ti ti-lock" style="font-size:24px" aria-hidden="true"></i></div>
+<div style="font-size:12px;color:var(--text-danger)">Hold to isolate</div>
+</div>
+<div class="rw" style="margin-top:auto"><i class="ti ti-key ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">Rotate keys</span><i class="ti ti-chevron-right ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="rw"><i class="ti ti-phone ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">Page a human</span><i class="ti ti-chevron-right ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+</div><div class="cap">Hold to act</div></div>
+</div>
+<script>
+(function(){var r=document.getElementById('t'),c=document.getElementById('cnt');
+function draw(){var n=Math.round(Number(r.value));for(var i=0;i<7;i++){document.getElementById('n'+i).style.fill=(i<n)?'var(--fill-danger)':'var(--border-strong)';}c.textContent=n+' of 7 hosts touched';}
+r.addEventListener('input',draw);draw();})();
+</script>

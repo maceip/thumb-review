@@ -1,0 +1,15 @@
+<!-- @dsCard group="Data" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Stat — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Stat, {value: '53', unit: '°F', label: 'Seattle, mostly sunny'}), h(T.Card, {tone: 'ink', style: {minWidth: 180}}, h(T.Stat, {value: '4.2', unit: '%', label: 'Churn, week 6'}))
+  ));
+</script>
+</body>
+</html>

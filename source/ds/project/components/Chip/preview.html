@@ -1,0 +1,16 @@
+<!-- @dsCard group="Actions" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Chip — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Chip, {selected: true}, 'All'), h(T.Chip, null, 'Frame'), h(T.Chip, null, 'Wheels'), h(T.Chip, null, 'Drivetrain'),
+    h(T.Chip, {suggest: true}, 'Shorter'), h(T.Chip, {suggest: true, icon: 'spark'}, 'Add a greeting')
+  ));
+</script>
+</body>
+</html>

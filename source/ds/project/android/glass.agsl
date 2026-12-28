@@ -1,0 +1,97 @@
+// Thumb glass. One shader over the content layer draws every piece of floating glass at once.
+// AGSL (Android 13+, RuntimeShader). Sizes arrive in px; the host multiplies dp by density.
+//
+// For each pixel: find the nearest glass shape (rounded rectangles, merged by distance).
+// Outside all of them the content passes through untouched. Inside, the edge band bends the
+// content toward the middle of the shape (a lens about a fifth of the shape's height), the
+// body is softened and filled so text on it holds contrast, and a thin rim is lit from above.
+
+uniform shader content;
+uniform float count;        // shapes in use, 0 to 8
+uniform float4 rects[8];    // left, top, width, height
+uniform float radii[8];     // corner radius
+uniform float strong[8];    // 1 where the glass carries a line of reading text
+uniform float density;      // px per dp
+uniform float4 edgeTint;    // thin fill of the outer band (straight alpha)
+uniform float4 bodyTint;    // fill of the body
+uniform float4 strongTint;  // fill of the body under reading text
+uniform float4 rimLight;    // lit edge
+uniform float4 rimShade;    // far edge
+uniform float4 shadow;      // the float shadow under each piece
+
+float roundRect(float2 p, float2 halfSize, float r) {
+    float2 q = abs(p) - halfSize + r;
+    return length(max(q, float2(0.0))) + min(max(q.x, q.y), 0.0) - r;
+}
+
+// Signed distance to the union of the shapes: negative inside.
+float field(float2 xy) {
+    float d = 1000000.0;
+    for (int i = 0; i < 8; i++) {
+        if (float(i) < count) {
+            float2 halfSize = rects[i].zw * 0.5;
+            float r = min(radii[i], min(halfSize.x, halfSize.y));
+            d = min(d, roundRect(xy - (rects[i].xy + halfSize), halfSize, r));
+        }
+    }
+    return d;
+}
+
+half4 main(float2 xy) {
+    half4 base = content.eval(xy);
+    if (count < 0.5) { return base; }
+
+    // nearest shape: its height sets the bevel, its flag picks the fill
+    float d = 1000000.0;
+    float height = 0.0;
+    float isStrong = 0.0;
+    for (int i = 0; i < 8; i++) {
+        if (float(i) < count) {
+            float2 halfSize = rects[i].zw * 0.5;
+            float r = min(radii[i], min(halfSize.x, halfSize.y));
+            float di = roundRect(xy - (rects[i].xy + halfSize), halfSize, r);
+            if (di < d) { d = di; height = rects[i].w; isStrong = strong[i]; }
+        }
+    }
+    if (d >= 0.0) {
+        // outside: only the soft shadow the piece casts, dropped 6dp
+        float s = max(field(xy - float2(0.0, 6.0 * density)), 0.0);
+        float a = shadow.a * (1.0 - smoothstep(0.0, 22.0 * density, s));
+        return half4(mix(float3(base.rgb), shadow.rgb, a), base.a);
+    }
+
+    float depth = -d;
+    float bevel = clamp(height / 5.0, 5.0 * density, 14.0 * density);
+
+    // outward normal from the distance field
+    float2 n = float2(field(xy + float2(1.0, 0.0)) - field(xy - float2(1.0, 0.0)),
+                      field(xy + float2(0.0, 1.0)) - field(xy - float2(0.0, 1.0)));
+    float len = length(n);
+    n = len > 0.0001 ? n / len : float2(0.0);
+
+    // the lens: strongest at the rim, gone where the body starts
+    float t = clamp(1.0 - depth / bevel, 0.0, 1.0);
+    float2 at = xy - n * (t * t * bevel * 0.85);
+
+    // a low blur, five taps
+    float b = 2.0 * density;
+    half4 c = content.eval(at) * 0.36
+            + (content.eval(at + float2(b, 0.0)) + content.eval(at - float2(b, 0.0))
+             + content.eval(at + float2(0.0, b)) + content.eval(at - float2(0.0, b))) * 0.16;
+
+    // fill: thin in the edge band, fuller in the body
+    float body = smoothstep(0.0, 1.0, clamp(depth / (bevel * 1.2), 0.0, 1.0));
+    float4 inner = mix(bodyTint, strongTint, isStrong);
+    float4 fill = mix(edgeTint, inner, body);
+    float3 rgb = mix(float3(c.rgb), fill.rgb, fill.a);
+
+    // rim: lit from the top and leading side, shaded opposite
+    float lit = dot(n, normalize(float2(-0.45, -1.0)));
+    float edge = 1.0 - smoothstep(0.0, 1.25 * density, depth);
+    float4 rim = lit > 0.0 ? rimLight : rimShade;
+    rgb = mix(rgb, rim.rgb, edge * rim.a * abs(lit));
+
+    // one pixel of antialiasing against the untouched content
+    float aa = clamp(depth, 0.0, 1.0);
+    return half4(mix(float3(base.rgb), rgb, aa), 1.0);
+}

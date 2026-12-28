@@ -1,0 +1,117 @@
+/* Stand-in for the chat app's widget theme. The sketches were written against these names;
+   the chat supplies its own values, so shades here can differ slightly from what showed in chat. */
+:root{color-scheme:light dark;
+--surface-1:#f6f5f1;--surface-2:#ffffff;--bg-neutral:#f1efe8;
+--border:rgba(31,30,29,.14);--border-strong:rgba(31,30,29,.26);--border-stronger:rgba(31,30,29,.42);
+--text-primary:#1f1e1d;--text-secondary:#6b6a65;--p:#1f1e1d;--t:#6b6a65;
+--radius:8px;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--bg-accent:#e6f1fb;--text-accent:#0c447c;--border-accent:#b5d4f4;--fill-accent:#378add;--on-accent:#ffffff;
+--bg-success:#eaf3de;--text-success:#3b6d11;--border-success:#c0dd97;--fill-success:#639922;
+--bg-danger:#fcebeb;--text-danger:#a32d2d;--border-danger:#f7c1c1;--fill-danger:#e24b4a;
+--bg-warning:#faeeda;--text-warning:#854f0b;--fill-warning:#ef9f27;
+--bg-tint-violet:#eeedfe;--text-tint-violet:#3c3489;--bg-tint-aqua:#e1f5ee;--text-tint-aqua:#085041;
+--bg-tint-orange:#faece7;--text-tint-orange:#712b13;--bg-tint-green:#eaf3de;--text-tint-green:#27500a;
+--teal-f:#e1f5ee;--teal-s:#0f6e56;--teal-t:#085041;--purple-f:#eeedfe;--purple-s:#534ab7;--purple-t:#3c3489;
+--coral-f:#faece7;--coral-s:#993c1d;--coral-t:#712b13;--gray-f:#f1efe8;--gray-s:#5f5e5a;--gray-t:#444441}
+@media (prefers-color-scheme:dark){:root{
+--surface-1:#1f1e1d;--surface-2:#2a2927;--bg-neutral:#343331;
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.26);--border-stronger:rgba(255,255,255,.44);
+--text-primary:#f1efe8;--text-secondary:#b4b2a9;--p:#f1efe8;--t:#b4b2a9;
+--bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#185fa5;--fill-accent:#378add;
+--bg-success:#27500a;--text-success:#c0dd97;--border-success:#3b6d11;--fill-success:#97c459;
+--bg-danger:#791f1f;--text-danger:#f7c1c1;--border-danger:#a32d2d;--fill-danger:#e24b4a;
+--bg-warning:#633806;--text-warning:#fac775;--fill-warning:#ef9f27;
+--bg-tint-violet:#3c3489;--text-tint-violet:#cecbf6;--bg-tint-aqua:#085041;--text-tint-aqua:#9fe1cb;
+--bg-tint-orange:#712b13;--text-tint-orange:#f5c4b3;--bg-tint-green:#27500a;--text-tint-green:#c0dd97;
+--teal-f:#085041;--teal-s:#5dcaa5;--teal-t:#9fe1cb;--purple-f:#3c3489;--purple-s:#afa9ec;--purple-t:#cecbf6;
+--coral-f:#712b13;--coral-s:#f0997b;--coral-t:#f5c4b3;--gray-f:#444441;--gray-s:#b4b2a9;--gray-t:#d3d1c7}}
+html,body{margin:0;background:transparent}
+body{padding:2px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;color:var(--text-primary);-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;color:inherit}
+input[type=range]{accent-color:var(--fill-accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t{font-size:14px;fill:var(--p)}.th{font-size:14px;font-weight:500;fill:var(--p)}.ts{font-size:12px;fill:var(--t)}
+.box{fill:var(--surface-2);stroke:var(--border-strong)}
+.arr{fill:none;stroke:var(--t);stroke-width:1.5}
+.leader{stroke:var(--t);stroke-width:.5;stroke-dasharray:3 3}
+.node{cursor:pointer}
+rect.c-teal,.c-teal>rect{fill:var(--teal-f);stroke:var(--teal-s)}.c-teal .th,.c-teal .t{fill:var(--teal-t)}.c-teal .ts{fill:var(--teal-s)}
+rect.c-purple,.c-purple>rect{fill:var(--purple-f);stroke:var(--purple-s)}.c-purple .th,.c-purple .t{fill:var(--purple-t)}.c-purple .ts{fill:var(--purple-s)}
+rect.c-coral,.c-coral>rect{fill:var(--coral-f);stroke:var(--coral-s)}.c-coral .th,.c-coral .t{fill:var(--coral-t)}
+rect.c-gray,.c-gray>rect{fill:var(--gray-f);stroke:var(--gray-s)}.c-gray .th,.c-gray .t{fill:var(--gray-t)}
+/* Tabler Icons 3.62.0 (MIT), only the glyphs these sketches use */
+@font-face{font-family:"tabler-icons";src:url("fonts/tabler-subset.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+.ti{font-family:"tabler-icons"!important;speak:never;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased}
+.ti-alert-triangle:before{content:"\ea06"}
+.ti-archive:before{content:"\ea0b"}
+.ti-arrow-down:before{content:"\ea16"}
+.ti-arrow-down-left:before{content:"\ea13"}
+.ti-arrow-left:before{content:"\ea19"}
+.ti-arrow-right:before{content:"\ea1f"}
+.ti-bell:before{content:"\ea35"}
+.ti-building:before{content:"\ea4f"}
+.ti-calendar:before{content:"\ea53"}
+.ti-camera:before{content:"\ea54"}
+.ti-certificate:before{content:"\ed76"}
+.ti-chart-bar:before{content:"\ea59"}
+.ti-check:before{content:"\ea5e"}
+.ti-checks:before{content:"\ebaa"}
+.ti-chevron-down:before{content:"\ea5f"}
+.ti-chevron-left:before{content:"\ea60"}
+.ti-chevron-right:before{content:"\ea61"}
+.ti-clock:before{content:"\ea70"}
+.ti-database:before{content:"\ea88"}
+.ti-device-mobile:before{content:"\ea8a"}
+.ti-dots:before{content:"\ea95"}
+.ti-file-text:before{content:"\eaa2"}
+.ti-git-branch:before{content:"\eab2"}
+.ti-git-compare:before{content:"\eab4"}
+.ti-git-pull-request:before{content:"\eab6"}
+.ti-grip-vertical:before{content:"\ec01"}
+.ti-history:before{content:"\ebea"}
+.ti-home:before{content:"\eac1"}
+.ti-inbox:before{content:"\eac4"}
+.ti-key:before{content:"\eac7"}
+.ti-letter-t:before{content:"\ec63"}
+.ti-link:before{content:"\eade"}
+.ti-list:before{content:"\eb6b"}
+.ti-loader-2:before{content:"\f226"}
+.ti-lock:before{content:"\eae2"}
+.ti-mail:before{content:"\eae5"}
+.ti-map-pin:before{content:"\eae8"}
+.ti-message:before{content:"\eaef"}
+.ti-microphone:before{content:"\eaf0"}
+.ti-movie:before{content:"\eafa"}
+.ti-music:before{content:"\eafc"}
+.ti-pencil:before{content:"\eb04"}
+.ti-phone:before{content:"\eb09"}
+.ti-photo:before{content:"\eb0a"}
+.ti-photo-search:before{content:"\f364"}
+.ti-pin:before{content:"\ec9c"}
+.ti-player-play:before{content:"\ed46"}
+.ti-plug-off:before{content:"\f180"}
+.ti-plus:before{content:"\eb0b"}
+.ti-qrcode:before{content:"\eb11"}
+.ti-receipt:before{content:"\edfd"}
+.ti-refresh:before{content:"\eb13"}
+.ti-replace:before{content:"\ebc7"}
+.ti-robot:before{content:"\f00b"}
+.ti-ruler-measure:before{content:"\f291"}
+.ti-scissors:before{content:"\eb1b"}
+.ti-search:before{content:"\eb1c"}
+.ti-send:before{content:"\eb1e"}
+.ti-server:before{content:"\eb1f"}
+.ti-share:before{content:"\eb21"}
+.ti-square:before{content:"\eb2c"}
+.ti-stack-2:before{content:"\eef7"}
+.ti-table:before{content:"\eba1"}
+.ti-tag:before{content:"\10096"}
+.ti-terminal-2:before{content:"\ebef"}
+.ti-trash:before{content:"\eb41"}
+.ti-user:before{content:"\eb4d"}
+.ti-user-off:before{content:"\ecf9"}
+.ti-user-share:before{content:"\f9d8"}
+.ti-volume:before{content:"\eb51"}
+.ti-world:before{content:"\eb54"}
+.ti-x:before{content:"\eb55"}

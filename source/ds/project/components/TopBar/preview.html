@@ -1,0 +1,19 @@
+<!-- @dsCard group="Navigation" height=430 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TopBar — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h('div', {className: 'tb-stage-busy', style: {padding: 16, borderRadius: 24, height: 128, boxSizing: 'border-box', display: 'flex', alignItems: 'center'}},
+      h('div', {className: 'tb-busy', 'aria-hidden': true}, h('i', {style: {background: 'var(--sky-tint)'}}), h('i', {style: {background: 'var(--fill)'}})),
+      h('div', {style: {flex: 1, minWidth: 0}}, h(T.TopBar, {floating: true, title: 'Fix flaky login test', subtitle: 'api-server', actions: 'share:Share|more:More'}))),
+    h(T.TopBar, {large: true, title: 'Inbox', back: 'none', actions: 'search:Search'}),
+    h(T.TopBar, {title: 'Settings', back: 'close', backLabel: 'Close'})
+  ));
+</script>
+</body>
+</html>

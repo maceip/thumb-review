@@ -1,0 +1,16 @@
+<!-- @dsCard group="Agent" height=640 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ApprovalCard — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.ApprovalCard, {tone: 'sky', title: 'Push 3 commits', agent: 'Code agent, api-server', command: 'git push origin fix/login-timeout', facts: 'Where:origin/fix/login-timeout|Changes:3 files, +41 \u221212', risk: 'medium'}),
+    h(T.ApprovalCard, {tone: 'sky', title: 'Delete 214 rows', agent: 'Data agent, sales', command: 'DELETE FROM leads WHERE stale = true', facts: 'Where:production|Undo:None', risk: 'high', approve: 'Delete'})
+  ));
+</script>
+</body>
+</html>

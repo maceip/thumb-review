@@ -1,0 +1,15 @@
+<!-- @dsCard group="Media" height=200 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Icon — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    T.Icon.names.map(function (n) { return h('span', {key: n, title: n, style: {width: 40, height: 40, display: 'grid', placeItems: 'center', borderRadius: 12, background: 'var(--wash)'}}, h(T.Icon, {name: n, size: 22})); })
+  ));
+</script>
+</body>
+</html>

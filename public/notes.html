@@ -1,0 +1,102 @@
+<section id="map">
+<h2>What is here</h2>
+<p>One site holds the whole mobile workspace design. Comment on the thing itself: press Comment, click the spot, write.</p>
+<table>
+<tr><th>Section</th><th>Holds</th><th>State</th></tr>
+<tr><td>Start to Android surfaces</td><td>68 screens on 8 pages: six jobs, each as a flow with states, plus Android surfaces and the kit</td><td>Current</td></tr>
+<tr><td>Components</td><td>Thumb, the design system: 44 parts drawn live</td><td>Current</td></tr>
+<tr><td>Notes</td><td>Decisions, open questions, shell rules, reference apps</td><td>Current</td></tr>
+<tr><td>First sketches</td><td>The 24 first-round sketches as first drawn</td><td>Frozen</td></tr>
+</table>
+<p>The repo behind this site is the single source. It carries the screens, the design system, the scripts that generate both, and the Compose files under <code>source/ds/project/android</code>.</p>
+</section>
+
+<section id="review">
+<h2>How review works</h2>
+<ol>
+<li>Comment where the thing lives. A pin marks the spot; the count beside a title is for the whole screen.</li>
+<li>A comment that changes a rule (a token, a budget, a route) is recorded under Decisions before anything is rebuilt.</li>
+<li>Thumb changes first. Screens are regenerated from it, so a component fix lands on every screen that uses it.</li>
+<li>Resolve a thread when the change is on the site, and reopen it if the change missed.</li>
+</ol>
+</section>
+
+<section id="decisions">
+<h2>Decisions so far</h2>
+<ul>
+<li><b>Name.</b> Thumb, a working name.</li>
+<li><b>Logo.</b> An upright ink pill with a round hole near the top.</li>
+<li><b>Look.</b> White ground, ink text, hairline cards, pills. Six pastel hues: sky, mint, sun, lilac, clay, rose. A hue marks a place.</li>
+<li><b>Type.</b> Host Grotesk and Geist Mono.</li>
+<li><b>Glass.</b> Only on the floating layer. Content stays flat. Ink only on glass.</li>
+<li><b>Android.</b> 48 px touch targets, spring motion, press as a shape morph with no ripple, predictive back, two panes and a rail from 600 dp.</li>
+<li><b>Wallpaper colour.</b> Thumb's hues inside the app. System colours only on widgets, the Quick Settings tile and the themed icon.</li>
+<li><b>Jobs.</b> Code, writing, inbox, video, data, conversations.</li>
+</ul>
+</section>
+
+<section id="open">
+<h2>Open questions</h2>
+<ul>
+<li><b>Donor apps.</b> Thumb borrows one axis from each of four reference apps. Proposed and unconfirmed: Metrolist for shape and motion, Dayflow for colour and surface, hermex for type and density, flectar/mail for panes and navigation.</li>
+<li><b>Compose build.</b> The glass shader compiles and renders in Skia. The Kotlin around it has never been compiled.</li>
+<li><b>Device proof.</b> Nothing has run on a physical phone.</li>
+<li><b>Glass fallback.</b> The Safari and Firefox fallback has not been looked at.</li>
+<li><b>Shell budgets.</b> Depth, fan-out and action limits below are starting values.</li>
+</ul>
+</section>
+
+<section id="shell">
+<h2>Shell: routing and layout rules</h2>
+<p>Agent-written screens can only fill templates and send intents. Routes, window state and pane layout live in one locked module.</p>
+<ol>
+<li><b>Closed keys.</b> Every destination is a sealed type in <code>:shell</code>.</li>
+<li><b>Exits, not routes.</b> A screen gets <code>Exits&lt;K&gt;</code>, which opens only keys declared as its children. Switching between top-level places belongs to the shell's bar or rail.</li>
+<li><b>One window state.</b> A place, a stack of at most three, at most one sheet. Panes are derived from that state and the window width.</li>
+<li><b>Templates with budgets.</b> Five screen shapes: list, detail, editor, review, empty. One primary action, two visible secondary actions, no navigation links in content.</li>
+</ol>
+<pre><code>sealed interface Key
+sealed interface ChildOf&lt;P : Key&gt;
+
+data object Inbox   : Key
+data object Threads : Key, ChildOf&lt;Inbox&gt;
+data class  Thread(val id: String) : Key, ChildOf&lt;Threads&gt;
+data object Reply   : Key, ChildOf&lt;Thread&gt;
+
+class Exits&lt;K : Key&gt; internal constructor(private val send: (Intent) -&gt; Unit) {
+    fun &lt;C&gt; open(child: C) where C : Key, C : ChildOf&lt;K&gt; = send(Intent.Open(child))
+    fun back() = send(Intent.Back)
+}</code></pre>
+<p>What holds it, strongest first: feature modules cannot see the navigation or Material libraries; new routes mean editing one gated file; tests cap depth at three and children at four; lint bans raw sizes, colours and click handlers outside Thumb; a test fails any screen with more exits than its map entry.</p>
+</section>
+
+<section id="references">
+<h2>Reference apps</h2>
+<p>Picked from a live GitHub search on 27 Dec 2026 and judged on README screenshots. Nothing was installed.</p>
+<table>
+<tr><th>Desktop</th><th>Worth studying for</th></tr>
+<tr><td><a href="https://github.com/zed-industries/zed">zed</a></td><td>Density without noise</td></tr>
+<tr><td><a href="https://github.com/Koimsurai/Arke">Arke</a></td><td>Translucent chrome, inline preview pane</td></tr>
+<tr><td><a href="https://github.com/flectar/mail">flectar/mail</a></td><td>One design from phone column to three panes</td></tr>
+<tr><td><a href="https://github.com/gitbutlerapp/gitbutler">GitButler</a></td><td>A hard model made spatial: branch lanes</td></tr>
+<tr><td><a href="https://github.com/CapSoftware/Cap">Cap</a></td><td>A whole tool in one small floating panel</td></tr>
+<tr><td><a href="https://github.com/yazinsai/OpenOats">OpenOats</a></td><td>Paper-warm palette, permission onboarding</td></tr>
+<tr><td><a href="https://github.com/JerryZLiu/Dayflow">Dayflow</a></td><td>Soft glass with colour, a day as a timeline</td></tr>
+<tr><td><a href="https://github.com/files-community/Files">Files</a></td><td>Fluent done properly</td></tr>
+<tr><td><a href="https://github.com/CyberTimon/RapidRAW">RapidRAW</a></td><td>Pro editor layout in neutral dark</td></tr>
+<tr><td><a href="https://github.com/AprilNEA/OpenLogi">OpenLogi</a></td><td>Settings with zero decoration</td></tr>
+</table>
+<table>
+<tr><th>Mobile</th><th>Worth studying for</th></tr>
+<tr><td><a href="https://github.com/MetrolistGroup/Metrolist">Metrolist</a></td><td>Material 3 Expressive at full strength</td></tr>
+<tr><td><a href="https://github.com/JunkFood02/Seal">Seal</a></td><td>One input, options in a bottom sheet</td></tr>
+<tr><td><a href="https://github.com/nsh07/Tomato">Tomato</a></td><td>Charts in the expressive style</td></tr>
+<tr><td><a href="https://github.com/PimpinPumpkin/Vela">Vela</a></td><td>Floating controls and sheets over live content</td></tr>
+<tr><td><a href="https://github.com/msasikanth/twine">twine</a></td><td>Colour that follows the content, a floating pill of feeds</td></tr>
+<tr><td><a href="https://github.com/echo-loop/Echo-Loop">Echo-Loop</a></td><td>A loud flat-colour identity in Flutter</td></tr>
+<tr><td><a href="https://github.com/rafsoh/dimeApp">Dime</a></td><td>Number pad first, plain charts</td></tr>
+<tr><td><a href="https://github.com/Aidoku/Aidoku">Aidoku</a></td><td>Floating tab bar with detached search</td></tr>
+<tr><td><a href="https://github.com/Louis-CFM/coucou">coucou</a></td><td>An approval card that shows the exact command</td></tr>
+<tr><td><a href="https://github.com/uzairansaruzi/hermex">hermex</a></td><td>An agent session, diff and tasks on a phone</td></tr>
+</table>
+</section>

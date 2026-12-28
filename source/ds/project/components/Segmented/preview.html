@@ -1,0 +1,15 @@
+<!-- @dsCard group="Inputs" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Segmented — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Segmented, {options: 'Before|After', value: 'After'}), h(T.Segmented, {options: 'Idea|Script|Voice|Look|Share', value: 'Look', block: true, size: 'sm'})
+  ));
+</script>
+</body>
+</html>

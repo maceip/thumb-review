@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile workspace sketches: the originals</title>
+<meta name="claude:search" content="An archive of 24 phone interface sketches for running agent work from a mobile device, covering code, video, data, inbox, field work, incident response, writing, sales, expenses, repair and design. Each sketch runs live from its original code, with its caption, and the code can be viewed or copied. A sketchbook or pattern gallery of three-phone mockups.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--ground:#fff;--ink:#0e0e10;--ink2:#5a5a57;--line:#e7e7e4;--wash:#f4f4f2;--fill:#0e0e10;--onfill:#fff;
+--h0:#b6d6fb;--h0i:#0d3a7a;--h1:#b4e6c4;--h1i:#0d4a2a;--h2:#fae598;--h2i:#5a4300;--h3:#ddcffa;--h3i:#3a2480}
+@media (prefers-color-scheme:dark){:root{--ground:#0d0d0e;--ink:#f4f4f2;--ink2:#adadaa;--line:#2a2a2d;--wash:#1f1f22;--fill:#f4f4f2;--onfill:#0e0e10;
+--h0:#153a6b;--h0i:#cfe3fd;--h1:#14472b;--h1i:#c9f0d5;--h2:#4f3d05;--h2i:#fbeeb8;--h3:#3a2a73;--h3i:#e6dcfc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "Host Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:820px;margin:0 auto;padding:56px 20px 96px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top h1{font-size:44px;line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 0 16px;text-wrap:balance}
+.top p{margin:0 0 10px;color:var(--ink2);max-width:60ch}
+.top .go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin-top:10px;border-radius:999px;background:var(--fill);color:var(--onfill);text-decoration:none;font-weight:500}
+@media (max-width:560px){.top h1{font-size:34px}}
+</style>
+<header class="top">
+<h1>Mobile workspace sketches: the originals</h1>
+<p>Every sketch drawn in the chat, <span id="count">24</span> in all, running from its own untouched code. Each one is also a file in this artifact, under <code>widgets/</code>.</p>
+<p>Colours and icons come from a stand-in for the chat's theme, so a shade may differ slightly from what you saw there.</p>
+<a class="go" href="https://claude.ai/artifact/C56ritBZVMVZNuWfu8knL2">Open the detailed 60-screen set</a>
+</header>
+
+<style>
+.grp{margin:64px 0 8px;font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.sk{margin:20px 0 0;border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.sk-head{display:flex;gap:12px;align-items:flex-start}
+.sk-n{flex:none;min-width:34px;height:34px;padding:0 8px;border-radius:999px;display:grid;place-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--hue);color:var(--hue-ink)}
+.sk-cap{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.sk-cap b{color:var(--ink);font-weight:600}
+.sk iframe{display:block;width:100%;height:420px;border:0;background:transparent}
+.sk-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:var(--ink2)}
+.sk-foot code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.sk-btn{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--wash);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.sk-btn:focus-visible,.go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sk-code{margin:0;max-height:320px;overflow:auto;padding:14px;border-radius:16px;background:var(--wash);font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.sk-err{margin:0;color:var(--ink2)}
+</style>
+<div id="list" aria-live="polite"></div>
+<noscript><p>The sketches need scripts to run. Their code is in the files under widgets/.</p></noscript>
+
+</main>
+<script>
+(function () {
+  var list = document.getElementById("list");
+  var HEAD = '<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="host.css">' +
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+    '<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>' +
+    '<script>function sendPrompt(){}<\/script>';
+  function tail(n) {
+    return '<script>(function(){function post(){parent.postMessage({sketch:' + n + ',h:Math.ceil(document.documentElement.scrollHeight)},"*")}' +
+      'if(window.ResizeObserver){new ResizeObserver(post).observe(document.body)}addEventListener("load",post);setTimeout(post,60);setTimeout(post,600)})()<\/script>';
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // captions use **bold** only
+  function caption(p, src) {
+    src.split("\n\n").forEach(function (para, i) {
+      if (i) { p.appendChild(document.createElement("br")); p.appendChild(document.createElement("br")); }
+      para.split(/\*\*(.+?)\*\*/g).forEach(function (part, j) { if (part) p.appendChild(j % 2 ? el("b", null, part) : document.createTextNode(part)); });
+    });
+  }
+  var frames = {};
+  addEventListener("message", function (e) {
+    var d = e.data; if (!d || typeof d.sketch !== "number" || !frames[d.sketch]) return;
+    var h = Math.max(120, Math.min(1400, Number(d.h) || 0)); frames[d.sketch].style.height = h + "px";
+  });
+  function add(s, gi) {
+    var card = el("section", "sk"); card.style.setProperty("--hue", "var(--h" + gi + ")"); card.style.setProperty("--hue-ink", "var(--h" + gi + "i)");
+    var head = el("div", "sk-head"); head.appendChild(el("span", "sk-n", String(s.n)));
+    var cap = el("p", "sk-cap"); caption(cap, s.caption); head.appendChild(cap); card.appendChild(head);
+    var frame = el("iframe"); frame.title = s.title.replace(/_/g, " "); frame.loading = "lazy"; frames[s.n] = frame; card.appendChild(frame);
+    var foot = el("div", "sk-foot"), copy = el("button", "sk-btn", "Copy code"), show = el("button", "sk-btn", "Show code");
+    copy.type = show.type = "button"; show.setAttribute("aria-expanded", "false");
+    foot.appendChild(copy); foot.appendChild(show); foot.appendChild(el("code", null, s.file)); card.appendChild(foot);
+    var pre = el("pre", "sk-code"); pre.hidden = true; pre.tabIndex = 0; card.appendChild(pre);
+    list.appendChild(card);
+    return fetch(s.file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (code) {
+      frame.srcdoc = HEAD + code + tail(s.n);
+      pre.textContent = code;
+      show.addEventListener("click", function () { pre.hidden = !pre.hidden; show.textContent = pre.hidden ? "Show code" : "Hide code"; show.setAttribute("aria-expanded", String(!pre.hidden)); });
+      copy.addEventListener("click", function () {
+        var done = function (ok) { copy.textContent = ok ? "Copied" : "Select the code below"; if (!ok && pre.hidden) show.click(); setTimeout(function () { copy.textContent = "Copy code"; }, 1800); };
+        try { navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
+      });
+    }).catch(function () {
+      frame.remove(); copy.disabled = show.disabled = true;
+      card.insertBefore(el("p", "sk-err", "This sketch's file did not load here. Its code is saved as " + s.file + "."), foot);
+    });
+  }
+  fetch("sketches.json").then(function (r) { return r.json(); }).then(function (all) {
+    document.getElementById("count").textContent = String(all.length);
+    var groups = [], chain = Promise.resolve();
+    all.forEach(function (s) {
+      var first = groups.indexOf(s.group) < 0;
+      if (first) groups.push(s.group);
+      var gi = groups.indexOf(s.group) % 4;
+      chain = chain.then(function () { if (first) list.appendChild(el("h2", "grp", s.group)); return add(s, gi); });
+    });
+  }).catch(function () { list.appendChild(el("p", "sk-err", "The list of sketches did not load. The files are still saved under widgets/.")); });
+})();
+</script>
+</body>
+</html>

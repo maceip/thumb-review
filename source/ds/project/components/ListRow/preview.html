@@ -1,0 +1,20 @@
+<!-- @dsCard group="Containers" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ListRow — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.List, null,
+      h(T.ListRow, {avatar: 'JL', title: 'Refund request', subtitle: 'Order 4417'}, h(T.Tag, {tone: 'mint'}, 'Draft ready')),
+      h(T.ListRow, {icon: 'lock', title: 'Ask before deleting'}, h(T.Switch, {checked: true, label: 'Ask before deleting'})),
+      h(T.ListRow, {index: '03', title: 'Insight', tone: 'ink'}, h(T.Tag, null, 'Failed')),
+      h(T.ListRow, {title: 'auth.test.ts', mono: true}, h(T.Tag, null, 'New')),
+      h(T.ListRow, {title: 'Bump node to 24', muted: true}, h(T.Tag, {icon: 'check'}, 'Merged')))
+  ));
+</script>
+</body>
+</html>

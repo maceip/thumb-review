@@ -1,0 +1,53 @@
+<h2 class="sr-only">Conversations on a phone: recording started from the lock screen, short jotted notes expanded into full notes, and spoken updates turned into proposed customer-record changes to confirm.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:330px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-primary);text-align:center;margin-top:8px}
+.src{font-size:11px;color:var(--text-secondary);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:5px}
+.dg{width:7px;height:7px;border-radius:50%;background:#1D9E75;flex:none}
+.hd{font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.ok{background:var(--bg-success);color:var(--text-success)}
+.tv{background:var(--bg-tint-violet,var(--bg-neutral));color:var(--text-tint-violet,var(--text-secondary))}
+.mu{color:var(--text-secondary)}
+.wv{width:3px;border-radius:2px;background:var(--fill-danger)}
+.jt{font-size:13px;font-weight:500;color:var(--text-primary)}
+.fl{border-radius:var(--radius);padding:8px;display:flex;flex-direction:column;gap:5px}
+.fl>div{height:6px;border-radius:3px;background:var(--border-strong)}
+.fd{border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.old{text-decoration:line-through;color:var(--text-secondary)}
+.nw{border-radius:6px;padding:1px 6px}
+</style>
+<div class="g">
+<div><div class="ph" style="align-items:center">
+<i class="ti ti-lock" style="font-size:16px;color:var(--text-secondary);margin-top:6px" aria-hidden="true"></i>
+<div style="font-size:22px;font-weight:500;color:var(--text-primary)">9:41</div>
+<div class="sk" style="width:40%"></div>
+<div style="margin-top:auto;width:100%;box-sizing:border-box;border:0.5px solid var(--border-strong);border-radius:20px;padding:10px 12px;display:flex;align-items:center;gap:8px">
+<span style="width:8px;height:8px;border-radius:50%;background:var(--fill-danger);flex:none"></span>
+<div style="flex:1;display:flex;align-items:center;gap:3px;height:20px"><div class="wv" style="height:8px"></div><div class="wv" style="height:16px"></div><div class="wv" style="height:20px"></div><div class="wv" style="height:10px"></div><div class="wv" style="height:14px"></div><div class="wv" style="height:6px"></div><div class="wv" style="height:12px"></div></div>
+<span style="width:22px;height:22px;border-radius:6px;background:var(--bg-danger);display:flex;align-items:center;justify-content:center;flex:none"><span style="width:8px;height:8px;border-radius:2px;background:var(--fill-danger)"></span></span>
+</div>
+<div style="width:100%;box-sizing:border-box;background:var(--bg-neutral);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12px" class="mu"><i class="ti ti-plus ic" aria-hidden="true"></i>New note</div>
+</div><div class="cap">Start from the lock screen</div><div class="src"><span class="dg"></span>Granola</div></div>
+<div><div class="ph">
+<div class="hd"><span>Acme renewal</span></div>
+<div class="jt">Pricing pushback</div>
+<div class="fl tv"><div style="width:92%"></div><div style="width:70%"></div></div>
+<div class="jt">Wants pilot in Feb</div>
+<div class="fl tv"><div style="width:85%"></div><div style="width:55%"></div></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-primary)">
+<div style="display:flex;align-items:center;gap:8px"><i class="ti ti-square ic mu" aria-hidden="true"></i>Send pilot terms</div>
+<div style="display:flex;align-items:center;gap:8px"><i class="ti ti-square ic mu" aria-hidden="true"></i>Loop in legal</div>
+</div>
+</div><div class="cap">Jot a few words, get the rest</div><div class="src"><span class="dg"></span>Granola</div></div>
+<div><div class="ph">
+<div class="hd"><span>Acme renewal</span><i class="ti ti-building ic mu" aria-hidden="true"></i></div>
+<div class="fd"><span style="font-size:12px" class="mu">Stage</span><span><span class="old">Proposal</span> <i class="ti ti-arrow-right" style="font-size:14px" aria-hidden="true"></i> <span class="nw ok">Negotiation</span></span></div>
+<div class="fd"><span style="font-size:12px" class="mu">Close date</span><span><span class="old">Jan 15</span> <i class="ti ti-arrow-right" style="font-size:14px" aria-hidden="true"></i> <span class="nw ok">Feb 1</span></span></div>
+<div class="fd"><span style="font-size:12px" class="mu">Next step</span><span class="nw ok" style="align-self:flex-start">Send pilot terms</span></div>
+<div style="margin-top:auto;display:flex;gap:8px;align-items:center"><div class="ac" style="flex:1;border-radius:20px;padding:7px 10px;font-size:12px;text-align:center">Confirm</div><i class="ti ti-microphone" style="font-size:20px;color:var(--text-secondary)" aria-hidden="true"></i></div>
+</div><div class="cap">Confirm the record changes</div><div class="src"><span class="dg"></span>Microsoft Sales agent</div></div>
+</div>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Inputs" height=96 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Switch — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Switch, {checked: true, label: 'Ask before deleting'}), h(T.Switch, {label: 'Always allow in this repo'})
+  ));
+</script>
+</body>
+</html>

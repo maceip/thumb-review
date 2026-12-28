@@ -1,0 +1,17 @@
+<!-- @dsCard group="Containers" height=250 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SwipeRow — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.SwipeRow, {avatar: 'JL', title: 'Refund request', subtitle: 'Draft ready', leading: 'check:Send', trailing: 'trash:Discard', open: 'leading'}),
+    h(T.SwipeRow, {icon: 'code', title: 'Rate limiter', subtitle: 'Waiting on you', leading: 'check:Approve', trailing: 'close:Deny', open: 'trailing'}),
+    h(T.SwipeRow, {icon: 'doc', title: 'Q4 plan, section 2', subtitle: 'Drag me', leading: 'check:Keep', trailing: 'trash:Discard'})
+  ));
+</script>
+</body>
+</html>

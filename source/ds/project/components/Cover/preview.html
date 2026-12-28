@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thumb</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; height: 288px; overflow: hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .sky { fill: var(--sky-tint); }
+  .sun { fill: var(--sun-tint); }
+  .rose { fill: var(--rose-tint); }
+  .mint { fill: var(--mint-tint); }
+  .deep { fill: var(--fill); }
+  .cut { fill: var(--ground); }
+  .tip { fill: var(--on-fill); }
+  .words { position: absolute; left: var(--space-6); right: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; font-size: 120px; line-height: .9; font-weight: 600; letter-spacing: -0.045em; color: var(--ink); }
+  .tag { margin: var(--space-3) 0 0 6px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      sky-tint, sun-tint, rose-tint, mint-tint: four pills 88 wide (two tap targets), the pastels the system is known by · fill (ink) once, bleeding off the right edge: the one loud colour, kept to one block as in the UI
+  arrangement five upright pills on a space-4 gutter, alternately rising from the bottom edge and hanging from the top, each bleeding off its edge
+  pattern     discs, from "soft, large radii, built for a thumb": one tap-sized disc (44px, the tap token) cut out of the ground at the round end of every pill, where a thumb would land
+  scales      pill width 88 = 2 x tap, rx 44 = half the short side; gutters space-4; disc 44 = tap, inset 22 = half tap; first pill starts space-6 into the box
+-->
+<rect class="sky" x="24" y="88" width="88" height="260" rx="44"/>
+<rect class="sun" x="128" y="-60" width="88" height="252" rx="44"/>
+<rect class="rose" x="232" y="136" width="88" height="212" rx="44"/>
+<rect class="mint" x="336" y="-60" width="88" height="196" rx="44"/>
+<rect class="deep" x="440" y="56" width="88" height="292" rx="44"/>
+<circle class="cut" cx="68" cy="132" r="22"/>
+<circle class="cut" cx="172" cy="148" r="22"/>
+<circle class="cut" cx="276" cy="180" r="22"/>
+<circle class="cut" cx="380" cy="92" r="22"/>
+<circle class="tip" cx="484" cy="100" r="22"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Thumb</h1>
+<p class="tag">A quiet system for apps you run with one hand.</p>
+</div>
+</div>
+</body>
+</html>

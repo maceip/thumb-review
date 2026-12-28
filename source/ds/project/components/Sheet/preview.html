@@ -1,0 +1,16 @@
+<!-- @dsCard group="Containers" height=240 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sheet — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.Sheet, {floating: true}, h('div', {style: {display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}, h('span', {className: 'title-3'}, 'B-roll'), h(T.Tag, null, '4.2 s')),
+      h(T.Slider, {value: 62, label: 'Trim'}), h('div', {style: {display: 'flex', gap: 8}}, h(T.Chip, {size: 'sm', selected: true}, 'Snap'), h(T.Chip, {size: 'sm'}, 'Pinch to zoom')))
+  ));
+</script>
+</body>
+</html>

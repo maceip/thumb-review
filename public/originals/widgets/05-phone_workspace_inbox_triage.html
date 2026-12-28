@@ -1,0 +1,54 @@
+<h2 class="sr-only">Inbox and ticket triage on a phone: a list of queues, a card stack where each item carries the agent's draft reply and is swiped to send, defer or hand off, and a screen where repeated swipes become rules.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:340px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-secondary);text-align:center;margin-top:8px}
+.hd{font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rw{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;color:var(--text-primary);min-width:0}
+.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.cd{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.ok{background:var(--bg-success);color:var(--text-success)}
+.tv{background:var(--bg-tint-violet,var(--bg-neutral));color:var(--text-tint-violet,var(--text-secondary))}
+.ta{background:var(--bg-tint-aqua,var(--bg-neutral));color:var(--text-tint-aqua,var(--text-secondary))}
+.cmp{margin-top:auto;display:flex;align-items:center;gap:8px;border:0.5px solid var(--border-strong);border-radius:20px;padding:8px 12px;color:var(--text-secondary)}
+.pb{height:4px;border-radius:2px;background:var(--border-accent)}
+.pb>div{height:4px;border-radius:2px;background:var(--fill-accent)}
+.rd{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.ld{width:44px;height:6px;border-radius:3px;background:var(--bg-neutral);flex:none}
+.ld>div{height:6px;border-radius:3px;background:var(--border-stronger)}
+.sw{width:28px;height:16px;border-radius:8px;flex:none;display:flex;align-items:center;padding:2px;box-sizing:border-box}
+.sw>div{width:12px;height:12px;border-radius:50%;background:var(--surface-2)}
+.pill{font-size:12px;border-radius:12px;padding:3px 8px;display:inline-flex;align-items:center;gap:4px}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="hd"><span>Inbox</span><i class="ti ti-inbox ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="cd ac"><div style="font-weight:500">Drafting replies</div><div class="pb"><div style="width:55%"></div></div></div>
+<div class="rw"><span class="x">Support</span><div class="ld"><div style="width:80%"></div></div></div>
+<div class="rw"><span class="x">Invoices</span><div class="ld"><div style="width:35%"></div></div></div>
+<div class="rw"><span class="x">Hiring</span><div class="ld"><div style="width:15%"></div></div></div>
+<div class="cmp"><i class="ti ti-plus ic" aria-hidden="true"></i><div class="sk" style="flex:1"></div><i class="ti ti-microphone ic" aria-hidden="true"></i></div>
+</div><div class="cap">Queues</div></div>
+<div><div class="ph">
+<div class="hd"><span>Support</span></div>
+<div style="position:relative;flex:1">
+<div style="position:absolute;inset:12px 8px 0 8px;border:0.5px solid var(--border);border-radius:12px;background:var(--surface-1)"></div>
+<div style="position:absolute;inset:0 0 12px 0;border:0.5px solid var(--border-strong);border-radius:12px;background:var(--surface-2);padding:12px;display:flex;flex-direction:column;gap:8px;transform:rotate(2deg)">
+<div style="display:flex;align-items:center;gap:8px"><span class="rd ta" style="width:26px;height:26px;font-size:11px;font-weight:500">JL</span><span style="font-size:13px;font-weight:500;color:var(--text-primary)">Refund request</span></div>
+<div class="sk" style="width:90%"></div><div class="sk" style="width:65%"></div>
+<div class="cd ac" style="margin-top:auto;padding:8px 10px;gap:6px"><div style="display:flex;align-items:center;gap:6px;font-size:12px"><i class="ti ti-pencil ic" aria-hidden="true"></i>Draft</div><div style="height:6px;width:92%;border-radius:3px;background:var(--border-accent)"></div><div style="height:6px;width:70%;border-radius:3px;background:var(--border-accent)"></div></div>
+</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="rd" style="background:var(--bg-neutral);color:var(--text-secondary)"><i class="ti ti-clock" style="font-size:18px" aria-hidden="true"></i></span><span class="rd tv"><i class="ti ti-user-share" style="font-size:18px" aria-hidden="true"></i></span><span class="rd ok"><i class="ti ti-send" style="font-size:18px" aria-hidden="true"></i></span></div>
+</div><div class="cap">Swipe the stack</div></div>
+<div><div class="ph">
+<div class="hd"><span>Rules</span></div>
+<div class="cd tv"><div>You sent three refunds the same way.</div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="pill" style="background:var(--surface-2)"><i class="ti ti-mail ic" aria-hidden="true"></i>Refund</span><i class="ti ti-arrow-right ic" aria-hidden="true"></i><span class="pill" style="background:var(--surface-2)"><i class="ti ti-send ic" aria-hidden="true"></i>Send</span></div>
+<div style="display:flex;justify-content:flex-end"><div class="sw" style="background:var(--fill-accent);justify-content:flex-end" aria-hidden="true"><div></div></div></div></div>
+<div class="rw"><i class="ti ti-receipt ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">File invoices</span><div class="sw" style="background:var(--fill-accent);justify-content:flex-end" aria-hidden="true"><div></div></div></div>
+<div class="rw"><i class="ti ti-calendar ic" style="color:var(--text-secondary)" aria-hidden="true"></i><span class="x">Book interviews</span><div class="sw" style="background:var(--border-strong)" aria-hidden="true"><div></div></div></div>
+</div><div class="cap">Habits become rules</div></div>
+</div>

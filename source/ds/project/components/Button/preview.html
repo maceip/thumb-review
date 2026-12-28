@@ -1,0 +1,20 @@
+<!-- @dsCard group="Actions" height=180 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Button — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h('div', {style: {display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center'}},
+      h(T.Button, {variant: 'primary'}, 'Send'), h(T.Button, null, 'Edit'), h(T.Button, {variant: 'ghost'}, 'Later'),
+      h(T.Button, {variant: 'critical', icon: 'trash'}, 'Delete'), h(T.Button, {icon: 'mic', iconOnly: true, 'aria-label': 'Dictate'})),
+    h('div', {style: {display: 'flex', gap: 8, alignItems: 'center'}},
+      h(T.Button, {size: 'sm', variant: 'primary'}, 'Keep'), h(T.Button, {size: 'sm'}, 'Revise'), h(T.Button, {size: 'sm'}, 'Reject')),
+    h(T.Button, {variant: 'primary', size: 'lg', block: true, trailingIcon: 'arrow-right'}, 'Create pull request')
+  ));
+</script>
+</body>
+</html>

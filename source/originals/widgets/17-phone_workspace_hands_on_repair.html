@@ -1,0 +1,57 @@
+<h2 class="sr-only">Hands-on repair with a phone: a camera view that identifies a part, a single repair step shown on the image and read aloud, and a photo of the finished job being verified.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:330px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-primary);text-align:center;margin-top:8px}
+.src{font-size:11px;color:var(--text-secondary);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:5px}
+.dg{width:7px;height:7px;border-radius:50%;background:#1D9E75;flex:none}
+.hd{font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rw{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;color:var(--text-primary);min-width:0}
+.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.ok{background:var(--bg-success);color:var(--text-success)}
+.to{background:var(--bg-tint-orange,var(--bg-neutral));color:var(--text-tint-orange,var(--text-secondary))}
+.pill{font-size:12px;border-radius:12px;padding:3px 10px}
+.mu{color:var(--text-secondary)}
+.cn{position:absolute;width:14px;height:14px;border:0 solid var(--text-secondary)}
+.vf{position:relative;border-radius:12px;background:var(--bg-neutral)}
+.sg{flex:1;height:4px;border-radius:2px}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="hd"><span>Walk-in cooler</span><span class="pill ac">Live</span></div>
+<div class="vf" style="flex:1">
+<div class="cn" style="left:8px;top:8px;border-top-width:2px;border-left-width:2px"></div>
+<div class="cn" style="right:8px;top:8px;border-top-width:2px;border-right-width:2px"></div>
+<div class="cn" style="left:8px;bottom:8px;border-bottom-width:2px;border-left-width:2px"></div>
+<div class="cn" style="right:8px;bottom:8px;border-bottom-width:2px;border-right-width:2px"></div>
+<div style="position:absolute;left:14%;top:18%;width:34%;height:30%;border-radius:6px;background:var(--border-strong)"></div>
+<div style="position:absolute;left:54%;top:30%;width:30%;height:26%;border:2px solid #D85A30;border-radius:6px"></div>
+<span class="pill to" style="position:absolute;left:40%;top:62%">Start relay</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px" class="mu"><i class="ti ti-volume ic" aria-hidden="true"></i>Listening</div>
+</div><div class="cap">Show it the machine</div><div class="src"><span class="dg"></span>Aquant, TechSee</div></div>
+<div><div class="ph">
+<div class="hd"><span>Step 2 of 5</span></div>
+<div style="display:flex;gap:4px"><div class="sg" style="background:var(--fill-accent)"></div><div class="sg" style="background:var(--fill-accent)"></div><div class="sg" style="background:var(--border-strong)"></div><div class="sg" style="background:var(--border-strong)"></div><div class="sg" style="background:var(--border-strong)"></div></div>
+<div class="vf" style="height:112px">
+<div style="position:absolute;left:18%;top:22%;width:40%;height:50%;border-radius:6px;background:var(--border-strong)"></div>
+<div style="position:absolute;left:50%;top:38%;width:26px;height:26px;border:2px solid #D85A30;border-radius:50%"></div>
+<i class="ti ti-arrow-down-left" style="position:absolute;left:66%;top:14%;font-size:24px;color:#D85A30" aria-hidden="true"></i>
+</div>
+<div style="font-size:14px;font-weight:500;color:var(--text-primary)">Unplug the blue lead</div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px" class="mu"><span style="display:flex;align-items:center;gap:6px"><i class="ti ti-volume ic" aria-hidden="true"></i>Reading aloud</span><span style="display:flex;align-items:center;gap:6px"><i class="ti ti-microphone ic" aria-hidden="true"></i>Say "next"</span></div>
+</div><div class="cap">One step, hands free</div><div class="src"><span class="dg"></span>TechSee, Vixxo</div></div>
+<div><div class="ph">
+<div class="hd"><span>Finished</span></div>
+<div class="vf" style="height:112px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;left:18%;top:22%;width:40%;height:50%;border-radius:6px;background:var(--border-strong)"></div>
+<span class="ok" style="position:relative;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface-2)"><i class="ti ti-check" style="font-size:24px" aria-hidden="true"></i></span>
+</div>
+<div><span class="pill ok">Verified</span></div>
+<div class="sk" style="width:90%"></div><div class="sk" style="width:62%"></div>
+<div class="rw" style="margin-top:auto"><i class="ti ti-history ic mu" aria-hidden="true"></i><span class="x">Added to job history</span></div>
+</div><div class="cap">Prove it's done</div><div class="src"><span class="dg"></span>TechSee</div></div>
+</div>

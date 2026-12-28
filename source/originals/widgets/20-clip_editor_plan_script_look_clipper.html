@@ -1,0 +1,85 @@
+<h2 class="sr-only">Three screens of a track-free phone video editor: a script screen with beat cards and a pending AI rewrite, a look screen with a rundown strip, role rows and an action bar that follows the selection, and a clipper sheet whose filmstrip moves under a fixed playhead.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:9px;height:400px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-primary);text-align:center;margin-top:8px}
+.src{font-size:11px;color:var(--text-secondary);margin-top:2px;display:flex;align-items:center;justify-content:center;gap:5px}
+.dg{width:7px;height:7px;border-radius:50%;background:#1D9E75;flex:none}
+.da{width:7px;height:7px;border-radius:50%;border:2px solid #EF9F27;box-sizing:border-box;flex:none}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.ok{background:var(--bg-success);color:var(--text-success)}
+.no{background:var(--bg-danger);color:var(--text-danger)}
+.tv{background:var(--bg-tint-violet,var(--bg-neutral));color:var(--text-tint-violet,var(--text-secondary))}
+.mu{color:var(--text-secondary)}
+.rail{display:flex;justify-content:center;gap:10px}
+.rail>span{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--border-stronger);box-sizing:border-box}
+.rail>span.on{background:var(--fill-accent);border-color:var(--fill-accent)}
+.bc{border:0.5px solid var(--border);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.kd{font-size:11px;color:var(--text-secondary)}
+.pl{font-size:11px;border-radius:10px;padding:3px 8px}
+.pv{height:96px;border-radius:12px;display:flex;align-items:flex-end;padding:8px;box-sizing:border-box;position:relative}
+.rd{display:flex;gap:4px;height:16px}
+.rd>div{border-radius:4px;border:0.5px solid var(--border-strong)}
+.ll{height:138px;display:flex;flex-direction:column;gap:6px}
+.lr{flex:1;display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:13px;color:var(--text-primary);background:transparent;text-align:left;width:100%;box-sizing:border-box;min-height:0}
+.ab{display:flex;gap:6px;margin-top:auto}
+.ab>div{flex:1;border:0.5px solid var(--border-strong);border-radius:12px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--text-primary)}
+.fr{width:30px;height:44px;border-radius:4px;background:var(--surface-2);border:0.5px solid var(--border-strong);flex:none;box-sizing:border-box}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="rail"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+<div class="bc"><span class="kd">Hook</span><div class="sk" style="width:90%"></div><div class="sk" style="width:58%"></div></div>
+<div class="bc ac" style="border-color:var(--border-accent)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px">Context</span><span style="display:flex;border-radius:10px;overflow:hidden;font-size:11px"><span style="padding:2px 7px;background:var(--surface-2);color:var(--text-secondary)">Before</span><span style="padding:2px 7px;background:var(--fill-accent);color:var(--on-accent)">After</span></span></div>
+<div style="font-size:13px;line-height:1.4">Rates held for a third month.</div>
+<div style="display:flex;gap:5px"><span class="pl ok">Keep</span><span class="pl" style="background:var(--surface-2);color:var(--text-primary)">Revise</span><span class="pl no">Reject</span></div></div>
+<div class="bc"><span class="kd">Insight</span><div class="sk" style="width:82%"></div><div class="sk" style="width:66%"></div></div>
+<div class="bc"><span class="kd">Takeaway</span><div class="sk" style="width:74%"></div><div class="sk" style="width:40%"></div></div>
+</div><div class="cap">An AI rewrite waits on its card</div><div class="src"><span class="da"></span>Scarlet, desktop only</div></div>
+<div><div class="ph">
+<div class="rail"><span></span><span></span><span></span><span class="on"></span><span></span></div>
+<div class="pv tv"><i class="ti ti-player-play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px" aria-hidden="true"></i><div style="height:10px;width:55%;border-radius:3px;background:var(--surface-2)"></div></div>
+<div class="rd"><div style="flex:2"></div><div style="flex:3;border:2px solid var(--fill-accent);background:var(--bg-accent)"></div><div style="flex:4"></div><div style="flex:2"></div></div>
+<div class="ll">
+<div class="lr"><i class="ti ti-user ic mu" aria-hidden="true"></i>Anchor</div>
+<button class="lr" id="br" aria-pressed="false"><i class="ti ti-movie ic" aria-hidden="true"></i>B-roll</button>
+<div class="lr"><i class="ti ti-stack-2 ic mu" aria-hidden="true"></i>Overlays</div>
+<div class="lr"><i class="ti ti-letter-t ic mu" aria-hidden="true"></i>Captions</div>
+</div>
+<div class="ab" aria-live="polite"><div><i id="i1" class="ti ti-movie ic" aria-hidden="true"></i><span id="t1">B-roll</span></div><div><i id="i2" class="ti ti-stack-2 ic" aria-hidden="true"></i><span id="t2">Overlay</span></div><div><i id="i3" class="ti ti-letter-t ic" aria-hidden="true"></i><span id="t3">Captions</span></div></div>
+</div><div class="cap">No tracks, one row per role</div><div class="src"><span class="dg"></span>FableCut phone layout</div></div>
+<div><div class="ph">
+<div class="rail"><span></span><span></span><span></span><span class="on"></span><span></span></div>
+<div class="pv tv"><i class="ti ti-player-play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px" aria-hidden="true"></i><div style="height:10px;width:55%;border-radius:3px;background:var(--surface-2)"></div></div>
+<div class="rd"><div style="flex:2"></div><div style="flex:3;border:2px solid var(--fill-accent);background:var(--bg-accent)"></div><div style="flex:4"></div><div style="flex:2"></div></div>
+<div class="ll ac" style="border-radius:12px;padding:8px 10px;box-sizing:border-box;gap:8px">
+<div style="width:28px;height:4px;border-radius:2px;background:var(--border-accent);align-self:center"></div>
+<div style="font-size:12px;font-weight:500">B-roll</div>
+<div style="position:relative;height:44px;overflow:hidden;border-radius:6px">
+<div id="strip" style="display:flex;gap:2px;position:absolute;left:0;top:0;transform:translateX(-20px)">
+<div class="fr"></div><div class="fr"></div>
+<div style="display:flex;gap:2px;border-left:5px solid var(--fill-accent);border-right:5px solid var(--fill-accent);outline:2px solid var(--fill-accent);outline-offset:-2px;border-radius:5px"><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div></div>
+<div class="fr"></div><div class="fr"></div><div class="fr"></div>
+</div>
+<div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--text-primary)"></div>
+</div>
+<label for="sc" class="sr-only">Scrub the clip under the playhead</label>
+<input type="range" id="sc" min="0" max="100" step="1" value="50" style="width:100%">
+</div>
+<div class="ab"><div><i class="ti ti-scissors ic" aria-hidden="true"></i><span>Trim</span></div><div><i class="ti ti-replace ic" aria-hidden="true"></i><span>Replace</span></div><div><i class="ti ti-trash ic" aria-hidden="true"></i><span>Delete</span></div></div>
+</div><div class="cap">The strip moves, the playhead stays</div><div class="src"><span class="dg"></span>FableCut touch layer</div></div>
+</div>
+<script>
+(function(){
+var br=document.getElementById('br'),on=false;
+var A=[['ti-movie','B-roll'],['ti-stack-2','Overlay'],['ti-letter-t','Captions']],B=[['ti-scissors','Trim'],['ti-replace','Replace'],['ti-trash','Delete']];
+function draw(){var s=on?B:A;for(var k=0;k<3;k++){document.getElementById('i'+(k+1)).className='ti '+s[k][0]+' ic';document.getElementById('t'+(k+1)).textContent=s[k][1];}
+br.style.background=on?'var(--bg-accent)':'transparent';br.style.borderColor=on?'var(--fill-accent)':'var(--border)';br.style.color=on?'var(--text-accent)':'var(--text-primary)';br.setAttribute('aria-pressed',on?'true':'false');}
+br.addEventListener('click',function(){on=!on;draw();});draw();
+var sc=document.getElementById('sc'),st=document.getElementById('strip');
+function mv(){st.style.transform='translateX('+Math.round(60-Number(sc.value)*1.6)+'px)';}
+sc.addEventListener('input',mv);mv();
+})();
+</script>

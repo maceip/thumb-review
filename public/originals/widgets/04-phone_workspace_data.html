@@ -1,0 +1,52 @@
+<h2 class="sr-only">Data analysis on a phone: a list of saved questions, a bar chart where tapping a bar asks about that week, and a board of pinned answers.</h2>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--bg-neutral);border-radius:12px;padding:16px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:24px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;height:340px;min-width:0;box-sizing:border-box;overflow:hidden}
+.cap{font-size:12px;color:var(--text-secondary);text-align:center;margin-top:8px}
+.hd{font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rw{display:flex;align-items:center;gap:8px;border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:13px;color:var(--text-primary);min-width:0}
+.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{height:8px;border-radius:4px;background:var(--bg-neutral)}
+.cd{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.ic{font-size:16px}
+.ac{background:var(--bg-accent);color:var(--text-accent)}
+.tv{background:var(--bg-tint-violet,var(--bg-neutral));color:var(--text-tint-violet,var(--text-secondary))}
+.to{background:var(--bg-tint-orange,var(--bg-neutral));color:var(--text-tint-orange,var(--text-secondary))}
+.cmp{margin-top:auto;display:flex;align-items:center;gap:8px;border:0.5px solid var(--border-strong);border-radius:20px;padding:8px 12px;color:var(--text-secondary)}
+.pb{height:4px;border-radius:2px;background:var(--border-accent)}
+.pb>div{height:4px;border-radius:2px;background:var(--fill-accent)}
+.pill{font-size:12px;border-radius:12px;padding:3px 10px}
+.bar{flex:1;min-width:0;border:none;padding:0;border-radius:4px 4px 0 0;cursor:pointer}
+.bd{border:0.5px solid var(--border);border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px}
+</style>
+<div class="g">
+<div><div class="ph">
+<div class="hd"><span>Sales data</span><i class="ti ti-database ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="cd ac"><div style="font-weight:500">Why did churn jump?</div><div class="pb"><div style="width:70%"></div></div></div>
+<div class="rw"><span class="x">Revenue by week</span><svg width="44" height="16" viewBox="0 0 44 16" aria-hidden="true"><polyline points="0,12 8,10 15,11 22,6 30,8 37,3 44,5" fill="none" stroke="#1D9E75" stroke-width="1.5"/></svg></div>
+<div class="rw"><span class="x">Top accounts</span><svg width="44" height="16" viewBox="0 0 44 16" aria-hidden="true"><polyline points="0,4 8,6 15,5 22,9 30,8 37,12 44,11" fill="none" stroke="#7F77DD" stroke-width="1.5"/></svg></div>
+<div class="cmp"><i class="ti ti-plus ic" aria-hidden="true"></i><div class="sk" style="flex:1"></div><i class="ti ti-microphone ic" aria-hidden="true"></i></div>
+</div><div class="cap">Questions</div></div>
+<div><div class="ph">
+<div class="hd"><span>Churn by week</span></div>
+<div><span class="pill to" id="q" aria-live="polite" aria-atomic="true">Week 6: why?</span></div>
+<div style="display:flex;align-items:flex-end;gap:5px;height:110px">
+<button class="bar" style="height:30%" aria-label="Week 1"></button><button class="bar" style="height:36%" aria-label="Week 2"></button><button class="bar" style="height:34%" aria-label="Week 3"></button><button class="bar" style="height:40%" aria-label="Week 4"></button><button class="bar" style="height:44%" aria-label="Week 5"></button><button class="bar" style="height:100%" aria-label="Week 6"></button><button class="bar" style="height:70%" aria-label="Week 7"></button><button class="bar" style="height:52%" aria-label="Week 8"></button>
+</div>
+<div class="sk" style="width:92%"></div><div class="sk" style="width:64%"></div>
+<div style="display:flex;gap:6px;margin-top:auto"><span class="pill tv">By region</span><span class="pill tv">By plan</span></div>
+</div><div class="cap">Tap the spike</div></div>
+<div><div class="ph">
+<div class="hd"><span>Board</span><i class="ti ti-pin ic" style="color:var(--text-secondary)" aria-hidden="true"></i></div>
+<div class="bd"><svg width="100%" height="36" viewBox="0 0 140 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,28 20,24 40,26 60,14 80,18 100,6 120,10 140,4" fill="none" stroke="#1D9E75" stroke-width="2"/></svg></div>
+<div class="bd"><div style="width:36px;height:36px;border-radius:50%;border:6px solid var(--border-strong);border-top-color:#7F77DD;border-right-color:#7F77DD;box-sizing:border-box;flex:none"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="sk" style="width:80%"></div><div class="sk" style="width:55%"></div></div></div>
+<div class="bd to" style="border-color:transparent"><div style="font-size:22px;font-weight:500">4.2%</div><div style="font-size:12px">churn, week 6</div></div>
+<div style="margin-top:auto;display:flex;justify-content:flex-end;color:var(--text-secondary)"><i class="ti ti-share ic" aria-hidden="true"></i></div>
+</div><div class="cap">Pin answers to a board</div></div>
+</div>
+<script>
+(function(){var bs=document.querySelectorAll('.bar'),q=document.getElementById('q');
+function sel(n){for(var i=0;i<bs.length;i++){var on=i===n;bs[i].style.background=on?'#D85A30':'var(--border-strong)';bs[i].setAttribute('aria-pressed',on?'true':'false');}q.textContent='Week '+(n+1)+': why?';}
+for(var k=0;k<bs.length;k++){(function(i){bs[i].addEventListener('click',function(){sel(i);});})(k);}
+sel(5);})();
+</script>

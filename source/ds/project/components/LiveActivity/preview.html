@@ -1,0 +1,16 @@
+<!-- @dsCard group="Status" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>LiveActivity — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.LiveActivity, {title: 'Fix flaky login test', detail: 'Step 3 of 3', tone: 'sky'}, h(T.Button, {size: 'sm', icon: 'stop', iconOnly: true, 'aria-label': 'Stop'})),
+    h(T.LiveActivity, {title: 'Recording', detail: 'Acme renewal', tone: 'rose', material: 'glass'}, h(T.Waveform, {bars: 9, height: 24, live: true}))
+  ));
+</script>
+</body>
+</html>
