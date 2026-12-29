@@ -666,7 +666,7 @@
    "x": 0,
    "y": 884,
    "w": 390,
-   "text": "SOURCE  GitHub Mobile ships this: an agent task list, a start button on Home and live notifications for running sessions.\nSIZES  Rows 56 px high, full width. One primary button, 48 px, inside thumb reach.\nGESTURES  Tap a row to open it. Long-press a running task to stop it.\nPARTS  Tag for status, Button for start, LiveActivity for the task that keeps going. Three groups, in order of urgency: running, waiting on you, done.",
+   "text": "SOURCE  GitHub Mobile ships this: an agent task list, a start button on Home and live notifications for running sessions.\nSIZES  Rows 56 px high, full width. One primary button, 48 px, inside thumb reach.\nGESTURES  Tap a row to open it. Long-press a running task to stop it.\nPARTS  Tag for status, Button for start. The running row says which step it is on. Three groups, in order of urgency: running, waiting on you, done.",
    "size": "s",
    "page": "code",
    "fill": "green"
@@ -675,7 +675,7 @@
    "x": 470,
    "y": 884,
    "w": 390,
-   "text": "SOURCE  GitHub Mobile: tap +, choose a repo, type the prompt. Voice, screenshot and the limits block are my additions, untested.\nSIZES  Repo rows 56 px. Switches 52 x 32 px inside a 56 px row.\nGESTURES  Hold the composer to dictate. Share a screenshot into the app to start a brief.\nPARTS  Composer floats at the bottom, above the keyboard. Limits are set before the run, not during it.",
+   "text": "SOURCE  GitHub Mobile: tap +, choose a repo, type the prompt. Attachments and the limits block are my additions, untested.\nSIZES  Repo rows 56 px. Switches 52 x 32 px inside a 56 px row.\nGESTURES  Hold the composer to dictate. Share a screenshot into the app to start a brief. Tap an attachment to take it off.\nPARTS  Composer floats at the bottom, above the keyboard. Its plus is the one way to attach; what is attached shows as a chip. The picked repo has a tick as well as the tint. Limits are set before the run, not during it.",
    "size": "s",
    "page": "code",
    "fill": "green"
@@ -684,7 +684,7 @@
    "x": 940,
    "y": 884,
    "w": 390,
-   "text": "SOURCE  Codex in the ChatGPT app streams terminal output, test results and screenshots to the phone. Folding the log by command is mine, untested.\nSIZES  One row per command, 56 px. An open row shows six lines at most, then scrolls.\nGESTURES  Tap a command to fold or unfold. Tap a test dot to jump to its output.\nPARTS  Tag for result. No typing here: this is a log, not a terminal.",
+   "text": "SOURCE  Codex in the ChatGPT app streams terminal output, test results and screenshots to the phone. Folding the log by command is mine, untested.\nSIZES  One row per command, 56 px. An open row shows six lines at most, then scrolls. Thumbnails 96 px high.\nGESTURES  Tap a command to fold or unfold. Tap a test mark to jump to its output. Tap a thumbnail to open it full screen.\nPARTS  Tag for result. The counts under the test marks are the key: dot passed, cross failed, ring skipped. No typing here: this is a log, not a terminal.",
    "size": "s",
    "page": "code",
    "fill": "green"
@@ -693,7 +693,7 @@
    "x": 1410,
    "y": 884,
    "w": 390,
-   "text": "SOURCE  Codex in the ChatGPT app: the agent finds two approaches and you pick one from the phone.\nSIZES  Option cards full width, 96 px or more. Evidence tiles 64 px.\nGESTURES  Tap a card to select, then confirm. One tap never commits.\nPARTS  The selected option takes the page tint, the other stays a hairline card. Always offer a third way out.",
+   "text": "SOURCE  Codex in the ChatGPT app: the agent finds two approaches and you pick one from the phone.\nSIZES  Option cards full width, 96 px or more. Evidence thumbnails 84 px high.\nGESTURES  Tap a card to select, then confirm. One tap never commits. The button always names the card that is picked.\nPARTS  OptionCards. The selected option takes the page tint and a tick, the other stays a hairline card. Always offer a third way out.",
    "size": "s",
    "page": "code",
    "fill": "green"
@@ -702,7 +702,7 @@
    "x": 1880,
    "y": 884,
    "w": 390,
-   "text": "SOURCE  Linear mobile: review code changes and comment on specific lines.\nSIZES  Each line gets a 48 px hit row even if drawn 10 px high. The comment sits directly under its line.\nGESTURES  Tap a line to comment. Hold to dictate. Swipe sideways for the next file.\nPARTS  Diff: plus and minus mark added and removed lines, so colour is never the only signal. Dots at top right count files.",
+   "text": "SOURCE  Linear mobile: review code changes and comment on specific lines.\nSIZES  Each line gets a 48 px hit row even if drawn 10 px high. The comment sits directly under its line.\nGESTURES  Tap a line to comment. Hold to dictate. Swipe sideways for the next file.\nPARTS  Diff: plus and minus mark added and removed lines, so colour is never the only signal. One card per file: a grey strip marks the lines skipped between two changes, and a comment sits inside, under its line.",
    "size": "s",
    "page": "code",
    "fill": "green"
@@ -711,7 +711,7 @@
    "x": 2350,
    "y": 884,
    "w": 390,
-   "text": "SOURCE  GitHub Mobile: create a pull request from a finished session. The hand-off row is mine, untested.\nSIZES  Check rows 56 px. One primary button.\nGESTURES  Tap a check to see why it passed or failed.\nPARTS  The dashed row marks the exit to a bigger screen.",
+   "text": "SOURCE  GitHub Mobile: create a pull request from a finished session. The hand-off row is mine, untested.\nSIZES  Check rows 56 px. One primary button.\nGESTURES  Tap a check to see why it passed or failed. Tap Your review to settle the open note first.\nPARTS  The dashed row marks the exit to a bigger screen. An open note does not block the button; the line above it says what happens to the note.",
    "size": "s",
    "page": "code",
    "fill": "green"
@@ -738,7 +738,7 @@
    "x": 940,
    "y": 2668,
    "w": 390,
-   "text": "SOURCE  GitHub Mobile: approve tool calls from the phone. Leash shows a risk level with each request.\nSTATE  Blocked. Show the exact command and what it touches.\nSIZES  Two buttons, 48 px, side by side, the same width. Deny is never hidden.\nGESTURES  No swipe to approve a delete. Deny is a tap; approving is a hold of about a second.\nPARTS  ApprovalCard, risk high.",
+   "text": "SOURCE  GitHub Mobile: approve tool calls from the phone. Leash shows a risk level with each request.\nSTATE  Blocked. Show the exact command and what it touches.\nSIZES  Two buttons, 48 px, side by side, the same width. Deny is never hidden.\nGESTURES  No swipe to approve a delete. Deny is a tap; approving is a hold of about a second.\nPARTS  ApprovalCard, risk high. No Always allow here: a standing yes would cancel the hold.",
    "size": "s",
    "page": "code",
    "fill": "green"
@@ -747,7 +747,7 @@
    "x": 1410,
    "y": 2668,
    "w": 390,
-   "text": "STATE  Failed. Say what is safe first, show the one line that failed, then offer ways out.\nSIZES  Exit rows 56 px.\nUntested.",
+   "text": "STATE  Failed. Say what is safe first, show the one line that failed, then offer ways out. After two failures the other path leads and Retry is one of the rows.\nSIZES  Exit rows 56 px.\nUntested.",
    "size": "s",
    "page": "code",
    "fill": "orange"

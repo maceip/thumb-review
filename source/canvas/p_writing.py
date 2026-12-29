@@ -69,7 +69,7 @@ add("writing-5-review.dc.html", P, 0, 4, "5 Review", screen("Review", E, "05",
     "PARTS  Dots at top right: black kept, coloured waiting, hollow rejected.", shipped=False)
 
 add("writing-6-send.dc.html", P, 0, 5, "6 Send", screen("Send", E, "06",
-    row("Mail to Dana", tag("Ready"), on=True, left=av("DW")) + row("Slack, #launch") + row("Copy the text") +
+    row("Mail to Dana", tag("Ready"), on=True, left=av("DW"), pick=True) + row("Slack, #launch", pick=True) + row("Copy the text", pick=True) +
     row("Export as a doc", ARR, dashed=True) +
     lab("Preview") + card(sk(94, 82, 60, 76), tone="soft"),
     foot(btn("Send", "primary", ic="arrow-up"))),

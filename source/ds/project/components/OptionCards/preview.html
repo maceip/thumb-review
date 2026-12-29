@@ -1,0 +1,16 @@
+<!-- @dsCard group="Agent" height=360 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>OptionCards — preview</title>
+<style>html, body { margin: 0; background: var(--ground); }</style></head>
+<body>
+<div id="root" class="tb-stage tb-stage-col"></div>
+<script>
+  var T = window.Thumb, h = React.createElement, F = React.Fragment;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
+    h(T.OptionCards, {tone: 'sky', choice: 'preview-options', label: 'Two ways forward', options: 'Mock the clock:Small change. Hides the cause.:3 files,Low risk|Rewrite the token cache:Bigger change. Fixes the cause.:6 files,Needs review'}),
+    h(T.Button, {variant: 'primary', block: true, choice: 'preview-options', trailingIcon: 'arrow-right'}, 'Mock the clock')
+  ));
+</script>
+</body>
+</html>

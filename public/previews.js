@@ -30,7 +30,8 @@ window.THUMB_PREVIEWS = {
   ); }},
   "Chip": {group: "Actions", height: 120, cls: "tb-stage", render: function (T, h, F) { return h(F, null,
     h(T.Chip, {single: true, selected: true}, 'All'), h(T.Chip, {single: true}, 'Frame'), h(T.Chip, {single: true}, 'Wheels'), h(T.Chip, {single: true}, 'Drivetrain'),
-    h(T.Chip, {suggest: true}, 'Shorter'), h(T.Chip, {suggest: true, icon: 'spark'}, 'Add a greeting')
+    h(T.Chip, {suggest: true}, 'Shorter'), h(T.Chip, {suggest: true, icon: 'spark'}, 'Add a greeting'),
+    h(T.Chip, {removable: true, icon: 'doc'}, 'auth.test.ts')
   ); }},
   "Composer": {group: "Inputs", height: 230, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
     h(T.Composer, {placeholder: 'Describe the task'}), h(T.Composer, {value: 'Fix the flaky login test'}), h(T.Composer, {listening: true})
@@ -99,6 +100,10 @@ window.THUMB_PREVIEWS = {
   ); }},
   "MiniBars": {group: "Data", height: 180, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
     h(T.MiniBars, {values: '30,36,34,40,44,100,70,52', selected: 5, tone: 'sun', label: 'Churn by week, week 6 highest'})
+  ); }},
+  "OptionCards": {group: "Agent", height: 360, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
+    h(T.OptionCards, {tone: 'sky', choice: 'preview-options', label: 'Two ways forward', options: 'Mock the clock:Small change. Hides the cause.:3 files,Low risk|Rewrite the token cache:Bigger change. Fixes the cause.:6 files,Needs review'}),
+    h(T.Button, {variant: 'primary', block: true, choice: 'preview-options', trailingIcon: 'arrow-right'}, 'Mock the clock')
   ); }},
   "Progress": {group: "Status", height: 96, cls: "tb-stage tb-stage-col", render: function (T, h, F) { return h(F, null,
     h(T.Progress, {value: 66, label: 'Two of three steps'}), h(T.Progress, {value: 40, tone: 'sky', label: 'Drafting'}),

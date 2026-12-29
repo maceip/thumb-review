@@ -94,7 +94,7 @@ add("video-5-clipper.dc.html", P, 0, 4, "5 Clipper", screen("Clipper", E, "05",
 add("video-6-share.dc.html", P, 0, 5, "6 Share", screen("Share", E, "06",
     stage(4) + pv(170, "40 s") +
     card(rowx(tx("Exporting", "title"), tag("Keeps going if you leave", "done"), extra="justify-content: space-between;"), prog(62), tone="soft") +
-    row("Save to this phone", on=True) + row("Post as a short") + row("Send a link", ARR, dashed=True),
+    row("Save to this phone", on=True, pick=True) + row("Post as a short", pick=True) + row("Send a link", ARR, dashed=True),
     foot(btn("Share", "primary", ic="share"))),
     "SOURCE  Your plan: export runs as a foreground job that survives leaving the screen, from the same compiled description the preview plays.\n"
     "SIZES  Progress 6 px. Destination rows 56 px.\n"

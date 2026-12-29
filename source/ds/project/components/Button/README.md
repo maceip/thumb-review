@@ -12,4 +12,4 @@ You provide: the label (verb first, sentence case, two words if you can), `varia
 
 Do not put two primary buttons on one screen. Do not write "Submit" or "OK": say what happens ("Send", "Create pull request").
 
-Every button answers a tap. Stop, play, pause and mic swap icon and name. Others show what happened for two seconds: Send becomes Sent. Set the words with `done`; pass `onClick` to take over.
+Every button answers a tap. Stop, play, pause and mic swap icon and name. Others show what happened for two seconds: Send becomes Sent. Set the words with `done`; pass `onClick` to take over. Under OptionCards, give both the same `choice` and the button names the picked option.
