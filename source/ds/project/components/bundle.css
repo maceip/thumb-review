@@ -128,6 +128,20 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); -webkit-font
 .tb-row-trail { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
 .tb-row-value { font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tb-row-chev { color: var(--ink-3); }
+/* In a list you pick from, the picked row carries a tick as well as the tint. Every row keeps the space, so nothing moves. */
+.tb-row-pick::after { content: ""; width: 20px; height: 20px; flex-shrink: 0; background: currentColor; opacity: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.tb-row-pick.tb-row-selected::after { opacity: 1; }
+
+/* OptionCards */
+.tb-options { display: flex; flex-direction: column; gap: var(--space-3); }
+.tb-option { display: flex; flex-direction: column; gap: 6px; padding: var(--space-4); border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); font-family: var(--font-sans); text-align: left; cursor: pointer; transition: background-color var(--dur-state) var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.tb-option-on { background: var(--hue-tint, var(--wash-strong)); color: var(--hue-ink, var(--ink)); box-shadow: none; }
+.tb-option:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tb-option-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 24px; }
+.tb-option-name { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.tb-option-text { font-size: 15px; line-height: 20px; color: var(--ink-2); }
+.tb-option-on .tb-option-text { color: inherit; }
+.tb-option-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .tb-row-selected .tb-row-chev, .tb-row-ink .tb-row-chev { color: inherit; }
 
 /* ---- Stepper ---- */
@@ -313,6 +327,8 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); -webkit-font
 .tb-approval-titles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .tb-approval-title { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
 .tb-approval-meta { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+.tb-approval-word { white-space: nowrap; }
+.tb-approval-risk { display: flex; margin-top: 6px; }
 .tb-approval-what { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--wash); font-family: var(--font-mono); font-size: 13px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .tb-approval-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--space-4); margin: 0; font-size: 14px; line-height: 20px; }
 .tb-approval-facts dt { color: var(--ink-2); }
@@ -339,6 +355,11 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); -webkit-font
 .tb-diff-line > b { width: 10px; flex-shrink: 0; text-align: center; font-weight: 600; }
 .tb-diff-add { background: var(--mint-wash); color: var(--mint-ink); }
 .tb-diff-del { background: var(--critical-wash); color: var(--critical); }
+/* A note or a gap stays put while long lines scroll sideways under the same edge. */
+.tb-diff-gap, .tb-diff-note { position: sticky; left: 0; box-sizing: border-box; font-family: var(--font-sans); }
+.tb-diff-gap { margin: var(--space-2) 0; padding: 4px var(--space-4) 4px 34px; background: var(--wash); color: var(--ink-2); font-size: 12px; line-height: 16px; }
+.tb-diff-note { display: flex; flex-direction: column; gap: 2px; margin: 6px var(--space-4) 6px 34px; padding: 10px var(--space-3); border-radius: var(--radius-xs); background: var(--hue-wash, var(--wash)); color: var(--ink); font-size: 15px; line-height: 20px; }
+.tb-diff-note-who { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); font-size: 12px; line-height: 16px; font-weight: 500; }
 
 /* ---- Scrubber ---- */
 .tb-scrub-wrap { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans); }

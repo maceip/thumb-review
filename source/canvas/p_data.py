@@ -104,7 +104,7 @@ add("data-s2-working.dc.html", P, 1, 1, "Working", state_screen("WORKING", "Data
 
 add("data-s3-blocked.dc.html", P, 1, 2, "Blocked", state_screen("BLOCKED", "Data state", "Which revenue?",
     "Two numbers go by that name.",
-    row("Booked", tag("Sales"), on=True) + row("Recognized", tag("Finance")) + row("Remember my choice", tog(True, "Remember my choice")),
+    row("Booked", tag("Sales"), on=True, pick=True) + row("Recognized", tag("Finance"), pick=True) + row("Remember my choice", tog(True, "Remember my choice")),
     foot(btn("Use booked", "primary", arrow=True))),
     "STATE  Blocked on an ambiguous word. Offer the two meanings, never guess.\nSIZES  Rows 56 px.\nUntested.", shipped=False)
 

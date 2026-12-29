@@ -39,8 +39,8 @@ def chp(t, selected=False, suggest=False, sm=False, icon_name=None, single=False
     return X("Chip", t, single=YES if single else None, selected=YES if selected else None, suggest=YES if suggest else None, size="sm" if sm else None, icon=icon_name)
 
 VAR = {"primary": "primary", "solid": "primary", "inverse": "secondary", "ghost": "secondary", "secondary": "secondary", "critical": "critical", "text": "ghost"}
-def btn(t, variant="solid", size="md", arrow=False, ic=None, grow=False, sync=None):
-    b = X("Button", t, sync=sync, variant=VAR[variant], size=size, block=YES, icon=ic, trailing_icon="arrow-right" if arrow else None)
+def btn(t, variant="solid", size="md", arrow=False, ic=None, grow=False, sync=None, choice=None):
+    b = X("Button", t, sync=sync, choice=choice, variant=VAR[variant], size=size, block=YES, icon=ic, trailing_icon="arrow-right" if arrow else None)
     return f'<div class="g-btn{" g-grow" if grow or VAR[variant] == "primary" else ""}">{b}</div>'
 
 def ibtn(ic, name, variant="secondary", size="md", sync=None):
@@ -64,11 +64,11 @@ def col(*items, gap=12, extra=""):
 def rowx(*items, gap=8, extra=""):
     return f'<div class="g-row" style="display: flex; align-items: center; gap: {gap}px; {extra}">{"".join(items)}</div>'
 
-def row(t, right="", on=False, ink=False, dashed=False, left="", extra="", cls="", div=False, sub="", muted=False, over=""):
+def row(t, right="", on=False, ink=False, dashed=False, left="", extra="", cls="", div=False, sub="", muted=False, over="", pick=False):
     muted = muted or "text-muted" in extra
     lift = "transform" in extra
     kind = "lift" if lift else ("ghost" if dashed else "plain")
-    c = "tb-row" + (" tb-row-selected tb-on-tint" if on else "") + (" tb-row-ink tb-on-ink" if ink else "") + (" tb-row-muted" if muted else "")
+    c = "tb-row" + (" tb-row-selected tb-on-tint" if on else "") + (" tb-row-ink tb-on-ink" if ink else "") + (" tb-row-muted" if muted else "") + (" tb-row-pick" if pick else "")
     lead = f'<span class="tb-row-lead">{left}</span>' if left else ""
     subs = f'<span class="tb-row-sub">{sub}</span>' if sub else ""
     trail = f'<span class="tb-row-trail">{right}</span>' if right else ""
@@ -122,6 +122,17 @@ def squares(states):
     cells = "".join(f'<span style="width: 10px; height: 10px; border-radius: 50%; {m[s]}"></span>' for s in states)
     return f'<div aria-hidden="true" style="display: flex; gap: 6px">{cells}</div>'
 
+def tests(states):
+    """Test marks in run order, then a count that doubles as the key. Each result has its own shape, so colour is never the only signal."""
+    svg = lambda inner, c: f'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="color: {c}; flex-shrink: 0">{inner}</svg>'
+    m = {"pass": svg('<circle cx="6" cy="6" r="5" fill="currentColor"/>', "var(--ink)"),
+         "fail": svg('<path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>', "var(--critical)"),
+         "skip": svg('<circle cx="6" cy="6" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>', "var(--line-strong)")}
+    words = {"pass": "passed", "fail": "failed", "skip": "skipped"}
+    key = "".join(f'<span style="display: inline-flex; align-items: center; gap: 6px{"; color: var(--critical); font-weight: 600" if s == "fail" else ""}">{m[s]}{states.count(s)} {words[s]}</span>' for s in ("pass", "fail", "skip") if s in states)
+    return (f'<div aria-hidden="true" style="display: flex; gap: 6px">{"".join(m[s] for s in states)}</div>'
+            f'<div class="callout" style="display: flex; flex-wrap: wrap; gap: 4px 16px">{key}</div>')
+
 def diff(lines):
     m = {"n": ("&nbsp;", "var(--wash-strong)"), "r": ("&minus;", "var(--rose-tint)"), "a": ("+", "var(--mint-tint)")}
     out = []
@@ -150,6 +161,32 @@ def said(t, *more): return f'<div class="tb-bubble tb-toned" style="display: fle
 
 def tile(t, on=False, h=64): return f'<div style="flex: 1 1 0">{X("Media", height=h, label=t, tone="hue" if on else "none")}</div>'
 
+# Small drawn stand-ins for what the agent captured, so a thumbnail can be judged at its real size.
+def shot_page(px=9):
+    """The sign-in page the test opens, showing the error."""
+    field = f'<span style="display: block; height: {px * 1.5:g}px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line-strong); padding: 0 4px; font-size: {px - 2}px; line-height: {px * 1.5:g}px; color: var(--ink-2)">%s</span>'
+    return (f'<span style="display: flex; flex-direction: column; gap: {px * .45:g}px; width: 100%; box-sizing: border-box; padding: {px}px; font-size: {px}px; line-height: 1.2; text-align: left; color: var(--ink)">'
+            f'<span style="font-weight: 600; font-size: {px + 2}px">Sign in</span>'
+            f'<span style="color: var(--critical); font-weight: 600">Session expired</span>{field % "dana@acme.co"}{field % "••••••••"}'
+            f'<span style="height: {px * 1.6:g}px; border-radius: 3px; background: var(--fill); color: var(--on-fill); font-size: {px - 1}px; line-height: {px * 1.6:g}px; text-align: center">Continue</span></span>')
+
+def shot_browser():
+    """The same moment in a browser: address bar and the response."""
+    dots = "".join('<span style="width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong)"></span>' for _ in range(3))
+    return (f'<span style="display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; color: var(--ink)">'
+            f'<span style="display: flex; align-items: center; gap: 3px; padding: 6px 8px; background: var(--wash-strong)">{dots}<span class="mono" style="flex: 1 1 auto; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--surface); font-size: 8px; line-height: 13px">localhost:3000/me</span></span>'
+            f'<span class="mono" style="display: block; padding: 8px 10px; font-size: 9px; line-height: 14px"><span style="color: var(--critical); font-weight: 600">401 Unauthorized</span><br>{{ "error":<br>&nbsp;&nbsp;"token expired" }}</span></span>')
+
+def shot_text(*lines):
+    """Lines of a log or a test report. A line that starts with ! is the one that failed."""
+    out = "".join(f'<span style="display: block{"; color: var(--critical); font-weight: 600" if l[0] == "!" else ""}">{l.lstrip("!")}</span>' for l in lines)
+    return f'<span class="mono" style="display: block; width: 100%; height: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 10px; line-height: 14px; text-align: left; white-space: nowrap; color: var(--ink)">{out}</span>'
+
+def thumb(name, inner, alt, h=96):
+    """A captured picture with its caption under it. Neutral: nothing here is a selection."""
+    pic = X("Media", inner, height=h, tone="none", aria_label=alt, style="place-items: start; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line)")
+    return f'<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px">{pic}<span class="footnote" style="color: var(--ink-2)">{name}</span></div>'
+
 def foot(*items, pad=True): return f'<div class="g-foot">{"".join(items)}</div>'
 
 def composer(ph, **p): return f'<div class="g-foot">{X("Composer", placeholder=ph, **p)}</div>'
@@ -177,7 +214,7 @@ ART = {"sky": "code", "lilac": "writing", "mint": "inbox", "clay": "video", "sun
 def sentence(s): return s[:1] + s[1:].lower() if s else s
 
 def state_screen(title, eyebrow, line, sub, body="", footer=""):
-    art = X("EmptyArt", kind=ART.get(HUE, "done"), tone="hue", size="150") if title == "EMPTY" else ""
+    art = X("EmptyArt", kind=ART.get(HUE, "done"), tone="hue", size="150", align="start") if title == "EMPTY" else ""
     inner = art + tx(sub, "body", "var(--ink-2)") + body
     return screen(sentence(line), title.capitalize(), "", inner, footer, state=True)
 

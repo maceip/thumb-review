@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Thumb","components":[{"name":"Button"},{"name":"Chip"},{"name":"Tag"},{"name":"Icon"},{"name":"Card"},{"name":"List"},{"name":"ListRow"},{"name":"Stepper"},{"name":"Check"},{"name":"Switch"},{"name":"Segmented"},{"name":"Slider"},{"name":"Progress"},{"name":"Bubble"},{"name":"Composer"},{"name":"TabBar"},{"name":"Sheet"},{"name":"Avatar"},{"name":"Eyebrow"},{"name":"Stat"},{"name":"Skeleton"},{"name":"Waveform"},{"name":"MiniBars"},{"name":"Sparkline"},{"name":"Media"},{"name":"LiveActivity"},{"name":"Field"},{"name":"Toast"},{"name":"Glass"},{"name":"TopBar"},{"name":"Toolbar"},{"name":"ApprovalCard"},{"name":"Diff"},{"name":"Scrubber"},{"name":"Dialog"},{"name":"Menu"},{"name":"SwipeRow"},{"name":"Screen"},{"name":"LiveUpdate"},{"name":"Logo"},{"name":"EmptyArt"},{"name":"Widget"},{"name":"QuickTile"},{"name":"Transition"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Thumb","components":[{"name":"Button"},{"name":"Chip"},{"name":"Tag"},{"name":"Icon"},{"name":"Card"},{"name":"List"},{"name":"ListRow"},{"name":"OptionCards"},{"name":"Stepper"},{"name":"Check"},{"name":"Switch"},{"name":"Segmented"},{"name":"Slider"},{"name":"Progress"},{"name":"Bubble"},{"name":"Composer"},{"name":"TabBar"},{"name":"Sheet"},{"name":"Avatar"},{"name":"Eyebrow"},{"name":"Stat"},{"name":"Skeleton"},{"name":"Waveform"},{"name":"MiniBars"},{"name":"Sparkline"},{"name":"Media"},{"name":"LiveActivity"},{"name":"Field"},{"name":"Toast"},{"name":"Glass"},{"name":"TopBar"},{"name":"Toolbar"},{"name":"ApprovalCard"},{"name":"Diff"},{"name":"Scrubber"},{"name":"Dialog"},{"name":"Menu"},{"name":"SwipeRow"},{"name":"Screen"},{"name":"LiveUpdate"},{"name":"Logo"},{"name":"EmptyArt"},{"name":"Widget"},{"name":"QuickTile"},{"name":"Transition"}]} */
 (function () {
   "use strict";
   var React = window.React;
@@ -171,14 +171,15 @@
   /* ---------- Button ----------
      A button always answers a tap. Transport icons and words swap (stop and play, play and pause, mic and stop);
      anything else says what happened for two seconds ("Send" becomes "Sent"). Pass onClick to take over: then the
-     button only shows what it is given. `done` sets the words; `sync` ties a button to a LiveActivity with the same id. */
+     button only shows what it is given. `done` sets the words; `sync` ties a button to a LiveActivity with the same id.
+     `choice` ties it to OptionCards with the same id: the button then reads the name of the option that is picked. */
   var SWAP = { stop: ["play", "Resume"], pause: ["play", "Resume"], play: ["pause", "Pause"], mic: ["stop", "Stop"] };
   var WORDS = { Stop: "Resume", Pause: "Resume", Resume: "Pause", Play: "Pause", Start: "Stop", Record: "Stop" };
   var PAST = { Send: "Sent", Later: "Saved", Edit: "Editing", Retry: "Retrying", Revise: "Revising", Reject: "Rejected", Keep: "Kept", "Try again": "Trying", Share: "Shared",
     "New task": "Added", "Not now": "Skipped", "You pick": "Picking", "Re-voice it": "Voicing", Close: "Closed", "Check daily": "Checking daily", Cancel: "Cancelled", Redo: "Redone",
     "Redo beat": "Redoing", "Make it a rule": "Rule made", "They agreed": "Agreed", "Use it": "Used", "Looks right": "Confirmed", "Keep the rest": "Kept", Confirm: "Confirmed",
     "Ask again": "Asking", Undo: "Undone", Approve: "Approved", Deny: "Denied", Open: "Opening", Delete: "Deleted", Discard: "Discarded", Export: "Exported",
-    "Create pull request": "Created", "Keep them": "Kept", Rename: "Renamed", "Copy link": "Copied", Replace: "Replaced" };
+    "Create pull request": "Created", "Try the other path": "Switching", "Keep them": "Kept", Rename: "Renamed", "Copy link": "Copied", Replace: "Replaced" };
   function past(t) { return PAST[t] || t; }
   var bus = {};
   function useSync(id, init) {   // true while running; shared by everything with the same id
@@ -199,10 +200,11 @@
     var variant = p.variant || "secondary", size = p.size || "md", iconOnly = bool(p.iconOnly);
     var isz = size === "sm" ? 16 : size === "xl" ? 28 : 20;
     var text = typeof p.children === "string" ? p.children : Array.isArray(p.children) && p.children.every(function (c) { return typeof c === "string"; }) ? p.children.join("") : null;
+    var pick = useSync(p.choice, text); if (p.choice) text = pick[0];
     var swap = !p.onClick && (SWAP[p.icon] || (!p.icon && WORDS[text] && [null, WORDS[text]])) || null;
     var idle = p.icon === "mic";   // a mic waits; the others are already running
     var sy = useSync(p.sync, !idle), on = sy[0] !== idle, fl = useFlash(), did = fl[0], w = React.useRef(0);
-    var icon = p.icon, kids = p.children, name = label(p);
+    var icon = p.icon, kids = p.choice ? text : p.children, name = label(p);
     if (swap && !on) { icon = swap[0]; kids = swap[1]; if (name) name = swap[1] + (/^Stop |^Pause /.test(name) ? name.replace(/^\w+/, "") : ""); }
     if (did) { icon = "check"; kids = p.done || (text ? past(text) : kids); }
     function click(e) {
@@ -222,8 +224,9 @@
 
   /* ---------- Chip ---------- */
   // Tap to pick, tap again to drop. `single` chips in one row clear each other. `suggest` chips act once and show a tick.
+  // A `removable` chip is something attached: tapping it takes it off and leaves an Undo in its place.
   function Chip(p) {
-    var st = React.useState(bool(p.selected)), on = p.onClick ? bool(p.selected) : st[0], set = st[1], ref = React.useRef(null), fl = useFlash(), suggest = bool(p.suggest), single = bool(p.single);
+    var st = React.useState(bool(p.selected)), on = p.onClick ? bool(p.selected) : st[0], set = st[1], ref = React.useRef(null), fl = useFlash(), suggest = bool(p.suggest), single = bool(p.single), rem = bool(p.removable), gs = React.useState(false), gone = gs[0];
     React.useEffect(function () {
       var row = ref.current && ref.current.parentElement; if (!single || !row) return;
       function f(e) { if (e.detail !== ref.current) set(false); }
@@ -235,6 +238,10 @@
       if (single) { set(true); ref.current.parentElement.dispatchEvent(new CustomEvent("tb-pick", { detail: ref.current })); return; }
       set(!on);
     }
+    if (rem) return h("button", {
+      type: "button", ref: ref, "aria-label": gone ? "Put it back" : "Remove " + (label(p) || p.children),
+      className: cx("tb-chip tb-chip-removable", gone && "tb-chip-suggest", p.size === "sm" && "tb-chip-sm", p.className), onClick: function () { gs[1](!gone); if (p.onRemove && !gone) p.onRemove(); }
+    }, gone ? h(Icon, { name: "undo", size: 16 }) : p.icon ? h(Icon, { name: p.icon, size: 16 }) : null, gone ? "Undo remove" : p.children, gone ? null : h(Icon, { name: "close", size: 16 }));
     var icon = fl[0] ? "check" : p.icon;
     return h("button", {
       type: "button", ref: ref, "aria-pressed": suggest ? undefined : on,
@@ -271,7 +278,7 @@
     else if (p.index) lead = h("span", { className: "mono", style: { opacity: .6 } }, p.index);
     return h("div", {
       role: "listitem", tabIndex: bool(p.static) ? undefined : 0,
-      className: cx("tb-row", selected && "tb-row-selected tb-on-tint", ink && "tb-row-ink tb-on-ink", bool(p.muted) && "tb-row-muted", bool(p.strike) && "tb-row-strike", p.className), onClick: p.onClick,
+      className: cx("tb-row", selected && "tb-row-selected tb-on-tint", ink && "tb-row-ink tb-on-ink", bool(p.pick) && "tb-row-pick", bool(p.muted) && "tb-row-muted", bool(p.strike) && "tb-row-strike", p.className), onClick: p.onClick,
       onKeyDown: bool(p.static) ? undefined : function (e) { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.currentTarget.click(); } }
     },
       lead ? h("span", { className: "tb-row-lead" }, lead) : null,
@@ -293,6 +300,26 @@
       var was = row.parentElement.querySelector(":scope > .tb-row-selected"); if (!was || was === row || row.classList.contains("tb-row-ink")) return;
       was.classList.remove("tb-row-selected", "tb-on-tint"); row.classList.add("tb-row-selected", "tb-on-tint");
     });
+  }
+
+  /* ---------- OptionCards ----------
+     Two or three ways forward, one picked. A tap picks and never commits: the button below does that, and with the
+     same `choice` id it reads the picked option's name. `options` is "Name:One line:tag,tag|..." */
+  function OptionCards(p) {
+    var opts = list(p.options).map(function (o) { var f = o.split(":"); return { name: f[0], text: f[1], tags: f[2] ? f[2].split(",") : [] }; });
+    var st = useSync(p.choice, p.value || (opts[0] && opts[0].name)), sel = st[0], box = React.useRef(null);
+    function pick(n) { st[1](n); if (p.onChange) p.onChange(n); }
+    function key(e, i) {
+      var d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      e.preventDefault(); var n = (i + d + opts.length) % opts.length; pick(opts[n].name); box.current.children[n].focus();
+    }
+    return h("div", { ref: box, role: "radiogroup", "aria-label": label(p) || p.label || "Options", className: cx("tb-options", toneClass(p.tone), p.className) }, opts.map(function (o, i) {
+      var on = o.name === sel;
+      return h("button", { key: o.name, type: "button", role: "radio", "aria-checked": on, tabIndex: on ? 0 : -1, className: cx("tb-option", on && "tb-option-on tb-on-tint"), onClick: function () { pick(o.name); }, onKeyDown: function (e) { key(e, i); } },
+        h("span", { className: "tb-option-head" }, h("span", { className: "tb-option-name" }, o.name), on ? h(Icon, { name: "check", size: 20 }) : null),
+        o.text ? h("span", { className: "tb-option-text" }, o.text) : null,
+        o.tags.length ? h("span", { className: "tb-option-tags" }, o.tags.map(function (t) { return h(Tag, { key: t }, t); })) : null);
+    }));
   }
 
   /* ---------- Stepper ---------- */
@@ -570,11 +597,12 @@
     function up() { if (timer.current) clearTimeout(timer.current); timer.current = null; setHolding(false); }
     React.useEffect(function () { return up; }, []);
     var facts = list(p.facts).map(function (f) { var i = f.indexOf(":"); return i < 0 ? ["", f] : [f.slice(0, i), f.slice(i + 1)]; });
+    var who = p.agent ? String(p.agent).split(" ").map(function (w, i) { return [i ? " " : null, h("span", { key: i, className: "tb-approval-word" }, w)]; }) : null;   // a repo name never breaks at its hyphen
     return h("section", { className: cx("tb-approval", toneClass(p.tone), p.className), "aria-label": label(p) || "Approval needed" },
       h("div", { className: "tb-approval-head" },
         h("span", { className: "tb-approval-who" }, h(Icon, { name: p.icon || "shield", size: 20 })),
-        h("div", { className: "tb-approval-titles" }, h("span", { className: "tb-approval-title" }, p.title), p.agent ? h("span", { className: "tb-approval-meta" }, p.agent) : null),
-        h(Tag, { tone: risk[0] }, p.riskLabel || risk[1])),
+        h("div", { className: "tb-approval-titles" }, h("span", { className: "tb-approval-title" }, p.title), who ? h("span", { className: "tb-approval-meta" }, who) : null,
+          h("span", { className: "tb-approval-risk" }, h(Tag, { tone: risk[0] }, p.riskLabel || risk[1])))),
       p.command ? h("pre", { className: "tb-approval-what" }, p.command) : null,
       facts.length ? h("dl", { className: "tb-approval-facts" }, facts.map(function (f, i) { return [h("dt", { key: "t" + i }, f[0]), h("dd", { key: "d" + i }, f[1])]; })) : null,
       p.children,
@@ -591,14 +619,17 @@
 
   /* ---------- Diff ---------- */
   function Diff(p) {
-    // lines: "+added|-removed| context" (first character is the mark)
+    // lines: "+added|-removed| context" (first character is the mark). "@22 lines unchanged" is a gap between two changes in the
+    // same file; ">You:Keep this" is a comment on the line above it, with who wrote it before the colon.
     var rows = Array.isArray(p.lines) ? p.lines : String(p.lines == null ? "" : p.lines).split("|"), add = 0, del = 0;   // not trimmed: a leading space marks a context line
     rows.forEach(function (l) { if (l.charAt(0) === "+") add++; else if (l.charAt(0) === "-") del++; });
     return h("figure", { className: cx("tb-diff", p.className), style: { margin: 0 }, "aria-label": label(p) || ("Changes to " + (p.file || "file")) },
       h("figcaption", { className: "tb-diff-head" }, h(Icon, { name: "doc", size: 18 }), h("span", { className: "tb-diff-file" }, p.file),
         h("span", { className: "tb-diff-n tb-diff-n-add" }, "+" + (p.added != null ? p.added : add)), h("span", { className: "tb-diff-n tb-diff-n-del" }, "\u2212" + (p.removed != null ? p.removed : del)), p.children),
       h("div", { className: "tb-diff-body", tabIndex: 0, role: "group", "aria-label": "Changed lines" }, rows.map(function (l, i) {
-        var m = l.charAt(0), kind = m === "+" ? "add" : m === "-" ? "del" : "ctx";
+        var m = l.charAt(0), kind = m === "+" ? "add" : m === "-" ? "del" : "ctx", at;
+        if (m === "@") return h("div", { key: i, className: "tb-diff-gap" }, l.slice(1) || "\u2026");
+        if (m === ">") { at = l.indexOf(":"); return h("div", { key: i, className: "tb-diff-note", role: "note" }, h("span", { className: "tb-diff-note-who" }, h(Icon, { name: "chat", size: 14 }), at > 0 ? l.slice(1, at) : "Comment"), h("span", null, l.slice(at + 1 || 1))); }
         return h("div", { key: i, className: cx("tb-diff-line", kind !== "ctx" && "tb-diff-" + kind) }, h("b", { "aria-label": kind === "add" ? "added" : kind === "del" ? "removed" : undefined }, kind === "add" ? "+" : kind === "del" ? "\u2212" : " "), h("span", null, l.slice(1)));
       })));
   }
@@ -728,9 +759,11 @@
     offline: function () { return [h("g", { key: 0, transform: "rotate(-90 80 60)" }, pill("w", 62, 8, 36, 104, true)), h("path", { key: 1, className: "s", d: "M62 22l36 0", strokeDasharray: "2 10" })]; },
     done: function () { return [h("circle", { key: 0, className: "a", cx: 80, cy: 48, r: 36 }), h("path", { key: 1, className: "s", d: "M64 49l11 11 22-23" })]; }
   };
+  var ART_LEFT = { code: 26, writing: 28, inbox: 34, video: 30, data: 34, talk: 30, offline: 28, done: 44 };   // where each drawing's ink starts
+  // `align="start"` trims the space on the left, so the drawing sits on the text edge above and below it.
   function EmptyArt(p) {
-    var size = Number(p.size) || 160, f = ART[p.kind] || ART.done;
-    return h("svg", { className: cx("tb-art", toneClass(p.tone), p.className), width: size, height: Math.round(size * .6), viewBox: "0 0 160 96", role: "img", "aria-label": label(p) || p.label || "" }, f());
+    var size = Number(p.size) || 160, f = ART[p.kind] || ART.done, x = p.align === "start" ? ART_LEFT[p.kind] || ART_LEFT.done : 0;
+    return h("svg", { className: cx("tb-art", toneClass(p.tone), p.className), width: +(size * (160 - x) / 160).toFixed(2), height: Math.round(size * .6), viewBox: x + " 0 " + (160 - x) + " 96", role: "img", "aria-label": label(p) || p.label || "" }, f());
   }
   EmptyArt.kinds = Object.keys(ART);
 
@@ -768,7 +801,7 @@
   }
 
   window.Thumb = Object.assign(window.Thumb || {}, {
-    Button: Button, Chip: Chip, Tag: Tag, Icon: Icon, Card: Card, List: List, ListRow: ListRow, Stepper: Stepper, Check: Check,
+    Button: Button, Chip: Chip, Tag: Tag, Icon: Icon, Card: Card, List: List, ListRow: ListRow, OptionCards: OptionCards, Stepper: Stepper, Check: Check,
     Switch: Switch, Segmented: Segmented, Slider: Slider, Progress: Progress, Bubble: Bubble, Composer: Composer, TabBar: TabBar,
     Sheet: Sheet, Avatar: Avatar, Eyebrow: Eyebrow, Stat: Stat, Skeleton: Skeleton, Waveform: Waveform, MiniBars: MiniBars,
     Sparkline: Sparkline, Media: Media, LiveActivity: LiveActivity, Field: Field, Toast: Toast,

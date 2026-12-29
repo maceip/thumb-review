@@ -9,7 +9,8 @@
   var T = window.Thumb, h = React.createElement, F = React.Fragment;
   ReactDOM.createRoot(document.getElementById('root')).render(h(F, null,
     h(T.Chip, {single: true, selected: true}, 'All'), h(T.Chip, {single: true}, 'Frame'), h(T.Chip, {single: true}, 'Wheels'), h(T.Chip, {single: true}, 'Drivetrain'),
-    h(T.Chip, {suggest: true}, 'Shorter'), h(T.Chip, {suggest: true, icon: 'spark'}, 'Add a greeting')
+    h(T.Chip, {suggest: true}, 'Shorter'), h(T.Chip, {suggest: true, icon: 'spark'}, 'Add a greeting'),
+    h(T.Chip, {removable: true, icon: 'doc'}, 'auth.test.ts')
   ));
 </script>
 </body>
